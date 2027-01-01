@@ -1,0 +1,23 @@
+name: Suggestion
+description: Suggest an improvement to the flow or a template
+title: "Suggestion: "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Phase or file
+      placeholder: "Design, or templates/data-flow.md"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What gets in the way
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What you would change
+    validations:
+      required: true

@@ -4,6 +4,8 @@ Templates and process notes for starting and running a software project. They ar
 
 AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
 
+Ideas to improve the flow are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Contents
 
 In the order of the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.puml)), which shows who does what from request to operation.

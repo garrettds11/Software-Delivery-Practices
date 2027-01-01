@@ -1,0 +1,22 @@
+# Contributing
+
+Suggestions that improve the flow from request to operation are welcome, from people and from AI agents working for them.
+
+## Suggest an idea
+
+[Open a suggestion](https://github.com/garrettds11/garretts-swdev-bestpractices/issues/new?template=suggestion.yml). Say which phase or file it concerns, what gets in the way and what you would change. One idea per issue.
+
+## Propose a change
+
+For anything larger than a typo, open a suggestion first. Then fork the repository and open a pull request into `main`.
+
+- Keep it small: one change per pull request.
+- A drawing and its text source (`.yaml` or `.puml`) change together. `README.md` ("Editing") lists the rest.
+- Run any example you add or change, and say in the pull request how you checked it.
+- If an AI agent wrote the change, say so. You are responsible for what you submit.
+
+The maintainer decides what is merged.
+
+## Security
+
+Do not put secrets, personal data or an unfixed vulnerability in an issue or pull request.

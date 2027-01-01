@@ -2,6 +2,8 @@
 
 This is reference material for your work on **another project**. Read it and apply it there. Do not edit, commit to or add files to this repository.
 
+If the person wants to suggest an improvement to this material, draft it by following `CONTRIBUTING.md`, and post it only when they ask.
+
 ## What to use, and when
 
 | When you are asked to | Read | Produce, in the target project |
