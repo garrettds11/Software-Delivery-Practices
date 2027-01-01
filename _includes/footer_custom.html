@@ -1,0 +1,23 @@
+{%- comment -%} Previous and next buttons. They follow the menu order (nav_order in _config.yml). {%- endcomment -%}
+{%- assign ordered = site.html_pages | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
+{%- for p in ordered -%}
+  {%- if p.url == page.url -%}
+    {%- assign here = forloop.index0 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if here -%}
+  {%- assign before = here | minus: 1 -%}
+  {%- assign after = here | plus: 1 -%}
+  <nav class="d-flex flex-justify-between flex-wrap mb-4" aria-label="Previous and next page">
+    <span>
+      {%- if here > 0 -%}
+        <a class="btn btn-outline" rel="prev" href="{{ ordered[before].url | relative_url }}">&larr; Previous: {{ ordered[before].title }}</a>
+      {%- endif -%}
+    </span>
+    <span>
+      {%- if after < ordered.size -%}
+        <a class="btn btn-outline" rel="next" href="{{ ordered[after].url | relative_url }}">Next: {{ ordered[after].title }} &rarr;</a>
+      {%- endif -%}
+    </span>
+  </nav>
+{%- endif -%}
