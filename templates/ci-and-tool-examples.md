@@ -137,8 +137,7 @@ pipeline {
 | .NET | `dotnet format` | `dotnet test` |
 | Rust | `rustfmt`, Clippy | `cargo test` |
 | Shell / PowerShell | ShellCheck, PSScriptAnalyzer | Bats, Pester |
-
-Browser tests: Playwright or Cypress.
+| **Browser (end-to-end), any language** | (use the language's row) | Playwright, Cypress |
 
 ## Security tools
 
