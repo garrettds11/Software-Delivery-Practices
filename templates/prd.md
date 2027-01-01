@@ -8,7 +8,7 @@
 
 ## **How to use it**
 
-1. **Get your own copy:** save the [Markdown](https://raw.githubusercontent.com/garrettds11/Software-Delivery-Practices/main/templates/prd.md) into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
+1. **Get your own copy:** <a href="prd.md" download>download the Markdown</a> into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
 2. **Fill it in.** If you used the optional [application intake](intake.md), its answers cover users (section 1), features (5) and constraints (8).
 3. **Number the requirements** in section 7 (`REQ-001`, `REQ-002`) and trace them in the [RTM](rtm.md).
 4. **Make it yours:** add, drop or rename sections to fit the project. Mark what you do not know yet as open instead of guessing.

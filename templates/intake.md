@@ -7,7 +7,7 @@ An optional worksheet for picking a starting stack before you write requirements
 ## Use it for your project
 
 - **Fill it in:** use the [intake tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html), then copy or download your answers.
-- **Get your own copy:** save the [Markdown](https://raw.githubusercontent.com/garrettds11/Software-Delivery-Practices/main/templates/intake.md) into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
+- **Get your own copy:** <a href="intake.md" download>download the Markdown</a> into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
 - **Make it yours:** change the questions, answers, defaults and decision rules to fit your team. Keep existing IDs and give new questions new ones, so older answers still line up.
 - **Rebuild the tool** after editing your copy in a fork: `python3 scripts/build_intake_tool.py`.
 

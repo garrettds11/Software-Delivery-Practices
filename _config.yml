@@ -5,6 +5,7 @@ markdown: kramdown
 kramdown:
   input: GFM
 
+# Also switches on the header button in _includes/components/aux_nav.html.
 aux_links:
   GitHub: https://github.com/garrettds11/Software-Delivery-Practices
 
