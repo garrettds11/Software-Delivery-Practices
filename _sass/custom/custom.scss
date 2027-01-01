@@ -7,3 +7,19 @@
   padding-left: 0.75rem;
   font-size: 0.75rem;
 }
+
+// GitHub links in the header and under the menu.
+.gh-mark { vertical-align: text-bottom; }
+.github-button {
+  display: inline-flex; align-items: center; gap: 0.4rem; align-self: center;
+  margin-right: 1rem; padding: 0.4rem 0.8rem; border-radius: 6px;
+  background: #111827; color: #fff !important; font-weight: 600; white-space: nowrap; text-decoration: none;
+}
+.github-button:hover { background: #374151; }
+.footer-links { list-style: none; margin: 0 0 1rem; padding: 0; }
+.footer-links li { margin: 0.25rem 0; }
+.footer-links li::before { display: none; }
+.footer-links .gh-mark { width: 14px; height: 14px; }
+// Centre the button in the header bar, and keep it off the edge in the phone menu.
+.aux-nav .aux-nav-list .aux-nav-list-item { display: flex !important; align-items: center; height: 100%; }
+.github-button { margin-left: 0.75rem; margin-top: 0.25rem; margin-bottom: 0.25rem; }
