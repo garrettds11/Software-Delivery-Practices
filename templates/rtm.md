@@ -2,7 +2,7 @@
 
 Traces each requirement **forward**: where it came from, what builds it and what proves it. Use it with the [code traceability matrix](ctm.md), which traces the other way.
 
-![Traceability map: requirements and code](../diagrams/traceability-map.png)
+[![Traceability map: requirements and code](../diagrams/traceability-map.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg)
 
 ## How to use it
 

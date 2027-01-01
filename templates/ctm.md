@@ -2,7 +2,7 @@
 
 Traces code **backward**: why each part exists and what tests it. It is a register of all code, so code that no requirement asks for, added by mistake or on purpose, is visible. It also shows what a change can affect. Use it with the [requirements traceability matrix](rtm.md).
 
-See the [traceability map](../diagrams/traceability-map.png) for how this works with the RTM.
+See the [traceability map](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) for how this works with the RTM.
 
 ## How to use it
 

@@ -82,7 +82,7 @@ feature   one issue, started from dev    <- the tests of what changes
 
 **Branch names:** `feat/{{issue}}-short-name`, `fix/...`, `docs/...`, `chore/...`. Delete a branch once it is merged.
 
-![Branch model: feature branches into dev, dev into main](../diagrams/1-branch-model.png)
+[![Branch model: feature branches into dev, dev into main](../diagrams/1-branch-model.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/1-branch-model.png)
 
 ### Alternate: trunk
 
@@ -120,15 +120,15 @@ Rules that hold at every gate:
 
 ### Feature into `dev`
 
-![Flow of a feature into dev](../diagrams/2-feature-into-dev.png)
+[![Flow of a feature into dev](../diagrams/2-feature-into-dev.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png)
 
 ### `dev` into `main`
 
-![Flow of dev into main](../diagrams/3-dev-into-main.png)
+[![Flow of dev into main](../diagrams/3-dev-into-main.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png)
 
 ### Urgent fix
 
-![Flow of an urgent fix](../diagrams/5-urgent-fix.png)
+[![Flow of an urgent fix](../diagrams/5-urgent-fix.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
 
 ---
 
@@ -177,7 +177,7 @@ Both are started by CI and show their result beside the pull request. A command 
 
 "Without one" covers a repository that is only on your computer, and a host that has no CI of its own. Nothing starts a test by itself there, so whoever makes the change runs it.
 
-![Decision tree for where a test runs](../diagrams/4-where-tests-run.png)
+[![Decision tree for where a test runs](../diagrams/4-where-tests-run.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png)
 
 ### Alternates
 

@@ -8,31 +8,33 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 | What | Use it to |
 |---|---|
-| [Software delivery sequence](planning/software-delivery-sequence.png) ([PlantUML source](planning/software-delivery-sequence.puml)) | See who does what from request to operation |
-| [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
+| [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.puml)) | See who does what from request to operation |
+| [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
 | [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
 | [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
 | [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
 | [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
-| [ITSM intake example](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
+| [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
 
 ## Starting a new project
 
-1. **Orient** with the [software delivery sequence](planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](planning/app-planning-process.svg) too.
+1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.svg) too.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
-## Default workflow
+## How it fits together
 
-`feature` → `dev` → `main`. Each issue gets its own branch, quick checks and a review guard `dev`, and the full test suite guards `main`.
+[![Delivery pipeline](diagrams/delivery-pipeline.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/delivery-pipeline.svg)
 
-![Branch model](diagrams/1-branch-model.png)
+Build and Integrate follow `feature` → `dev` → `main`. Each issue gets its own branch, quick checks and a review guard `dev`, and the full test suite guards `main`.
 
-More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into main](diagrams/3-dev-into-main.png) · [where tests run](diagrams/4-where-tests-run.png) · [urgent fix](diagrams/5-urgent-fix.png)
+[![Branch model](diagrams/1-branch-model.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/1-branch-model.png)
+
+More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) · [security findings](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg) · [feature into dev](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png) · [dev into main](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png) · [where tests run](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png) · [urgent fix](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
 
 ## Layout
 
@@ -40,11 +42,11 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 templates/   PRD, branch/CI policy, RTM, CTM, work tracking, code security and CI examples
   exports/   HTML and PDF copies of the PRD template
 planning/    delivery sequence and ITSM intake example (PlantUML and renders)
-diagrams/    branch and CI figures, traceability map and security lifecycle
+diagrams/    pipeline, branch, traceability and security diagrams
 ```
 
 ## Editing
 
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
-- The traceability map and security lifecycle repeat rules from the CTM, RTM and code security templates, including fix times. Change them together, then run `plantuml -tpng diagrams/*.puml`.
+- The SVG files in `diagrams/` are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
 - After editing a `.puml` file in `planning/`, render it again: `plantuml -tpng planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.
