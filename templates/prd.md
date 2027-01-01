@@ -1,6 +1,6 @@
 > This is a simple PRD format to get a project in flight quickly whether it is new or preexisting. For a new project, write the "As-Is" sections as the intended v1.
 
-**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [API design](api.md) · [work tracking](work-tracking.md)
+**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [application intake](intake.md) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [API design](api.md) · [work tracking](work-tracking.md)
 
 ---
 
