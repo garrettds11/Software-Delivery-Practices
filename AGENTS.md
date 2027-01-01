@@ -9,7 +9,7 @@ This is reference material for your work on **another project**. Read it and app
 | Take a new request from idea to first code | `planning/app-planning-process.puml` | Intake summary, PRD, API spec if needed, backlog, repository skeleton |
 | Write or update requirements | `templates/prd.md` | A PRD |
 | Trace requirements to code and tests | `templates/rtm.md` and `templates/ctm.md` | An RTM and a CTM, updated in the same change as the code |
-| Plan or organize a backlog | `templates/work-tracking.md` | Issues and milestones, plus features and epics only if the work needs them. Ask before creating them in a tracker |
+| Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` | An agents file, CI setup and bot cycles, as its section 11 describes |
 
 For a new project, start with the planning process, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.

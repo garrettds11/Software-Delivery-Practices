@@ -10,9 +10,9 @@ Traces each requirement **forward**: where it came from, what builds it and what
 
 ## Matrix
 
-| ID | Requirement | Source | Design | Issue | Code | Tests | Status |
+| ID | Requirement | Source | Design | Work item | Code | Tests | Status |
 |---|---|---|---|---|---|---|---|
-| REQ-{{NNN}} | The system SHALL {{behavior}} | {{PRD section, ticket or person}} | {{design doc, API operation or ADR}} | {{#N}} | {{module or path}} | {{test names or IDs}} | {{status}} |
+| REQ-{{NNN}} | The system SHALL {{behavior}} | {{PRD section, ticket or person}} | {{design doc, API operation or ADR}} | {{work item ID}} | {{module or path}} | {{test names or IDs}} | {{status}} |
 
 **Status:** `Proposed`, `Approved`, `In progress`, `Implemented`, `Verified`, `Dropped`. `Verified` means its tests passed on the commit being released.
 

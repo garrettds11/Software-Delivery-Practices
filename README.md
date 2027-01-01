@@ -13,7 +13,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
 | [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
-| [Work tracking framework](templates/work-tracking.md) | Organize work in GitHub issues and milestones, and extend it to Jira features and epics |
+| [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
 
 ## Starting a new project
 
