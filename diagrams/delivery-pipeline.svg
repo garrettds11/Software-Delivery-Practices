@@ -1,23 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="490" viewBox="0 0 1180 490" font-family="'Segoe UI', -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Delivery pipeline">
-<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d8a4e"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9770e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>
-<rect width="1180" height="490" fill="#ffffff"/>
-<text x="30" y="52" font-size="30" fill="#111827" font-weight="700" text-anchor="start">Delivery pipeline</text>
-<text x="30" y="84" font-size="18" fill="#4b5563" font-weight="400" text-anchor="start">From request to operation</text>
-<rect x="60" y="130" width="220" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/><text x="170.0" y="174.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">1 Intake</text><text x="170.0" y="200.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">Capture the request</text>
-<rect x="340" y="130" width="220" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/><text x="450.0" y="174.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">2 Requirements</text><text x="450.0" y="200.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">PRD with REQ IDs</text>
-<rect x="620" y="130" width="220" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/><text x="730.0" y="174.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">3 Design</text><text x="730.0" y="200.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">Only what is needed</text>
-<rect x="900" y="130" width="220" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/><text x="1010.0" y="174.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">4 Plan</text><text x="1010.0" y="200.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">Work items and setup</text>
-<rect x="60" y="300" width="220" height="96" rx="12" fill="#e9f2fc" stroke="#2f6fb3" stroke-width="2.5"/><text x="170.0" y="344.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">5 Build</text><text x="170.0" y="370.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">feature → dev</text>
-<rect x="340" y="300" width="220" height="96" rx="12" fill="#fdf3e1" stroke="#b9770e" stroke-width="2.5"/><text x="450.0" y="344.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">6 Integrate</text><text x="450.0" y="370.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">dev → main</text>
-<rect x="620" y="300" width="220" height="96" rx="12" fill="#e6f6ea" stroke="#2d8a4e" stroke-width="2.5"/><text x="730.0" y="344.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">7 Release</text><text x="730.0" y="370.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">When wanted</text>
-<rect x="900" y="300" width="220" height="96" rx="12" fill="#f3f4f6" stroke="#4b5563" stroke-width="2.5"/><text x="1010.0" y="344.0" font-size="21" fill="#111827" font-weight="600" text-anchor="middle">8 Operate</text><text x="1010.0" y="370.0" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">Run and learn</text>
-<path d="M280 178H340" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M280 348H340" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M560 178H620" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M560 348H620" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M840 178H900" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M840 348H900" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M1010 226V263H170V300" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)"/>
-<path d="M1010 396V436H30V178H60" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="7 6"/>
-<text x="590" y="462" font-size="16" fill="#4b5563" font-weight="400" text-anchor="middle">Feedback starts the next request</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" font-family="'Segoe UI', -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Delivery pipeline">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d8a4e"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9770e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>
+<rect width="1280" height="420" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" fill="#111827" font-weight="700" text-anchor="start">Delivery pipeline</text>
+<text x="40" y="82" font-size="17" fill="#4b5563" font-weight="400" text-anchor="start">One path from request to operation</text>
+<rect x="22" y="150" width="607" height="190" rx="14" fill="#f3f4f6"/>
+<text x="325.5" y="176" font-size="17" fill="#4b5563" font-weight="700" text-anchor="middle">Define</text>
+<rect x="650" y="150" width="136" height="190" rx="14" fill="#e9f2fc"/>
+<text x="718.0" y="176" font-size="17" fill="#2f6fb3" font-weight="700" text-anchor="middle">Issues</text>
+<rect x="807" y="150" width="136" height="190" rx="14" fill="#fdf3e1"/>
+<text x="875.0" y="176" font-size="17" fill="#b9770e" font-weight="700" text-anchor="middle">Gate</text>
+<rect x="964" y="150" width="293" height="190" rx="14" fill="#e6f6ea"/>
+<text x="1110.5" y="176" font-size="17" fill="#2d8a4e" font-weight="700" text-anchor="middle">Ship and run</text>
+<path d="M90 220H247" fill="none" stroke="#4b5563" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M247 220H404" fill="none" stroke="#4b5563" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404 220H561" fill="none" stroke="#4b5563" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M561 220H718" fill="none" stroke="#2f6fb3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M718 220H875" fill="none" stroke="#b9770e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M875 220H1032" fill="none" stroke="#2d8a4e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1032 220H1189" fill="none" stroke="#2d8a4e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="220" r="15" fill="#ffffff" stroke="#4b5563" stroke-width="5"/><text x="90" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">1</text>
+<text x="90" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Intake</text>
+<text x="90" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Capture the</text>
+<text x="90" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">request</text>
+<circle cx="247" cy="220" r="15" fill="#ffffff" stroke="#4b5563" stroke-width="5"/><text x="247" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">2</text>
+<text x="247" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Requirements</text>
+<text x="247" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">PRD with</text>
+<text x="247" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">REQ IDs</text>
+<circle cx="404" cy="220" r="15" fill="#ffffff" stroke="#4b5563" stroke-width="5"/><text x="404" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">3</text>
+<text x="404" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Design</text>
+<text x="404" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Only what</text>
+<text x="404" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">is needed</text>
+<circle cx="561" cy="220" r="15" fill="#ffffff" stroke="#4b5563" stroke-width="5"/><text x="561" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">4</text>
+<text x="561" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Plan</text>
+<text x="561" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Work items</text>
+<text x="561" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">and setup</text>
+<circle cx="718" cy="220" r="15" fill="#ffffff" stroke="#2f6fb3" stroke-width="5"/><text x="718" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">5</text>
+<text x="718" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Build</text>
+<text x="718" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">feature</text>
+<text x="718" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">into dev</text>
+<circle cx="875" cy="220" r="15" fill="#ffffff" stroke="#b9770e" stroke-width="5"/><text x="875" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">6</text>
+<text x="875" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Integrate</text>
+<text x="875" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">dev</text>
+<text x="875" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">into main</text>
+<circle cx="1032" cy="220" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/><text x="1032" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">7</text>
+<text x="1032" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Release</text>
+<text x="1032" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">When</text>
+<text x="1032" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">wanted</text>
+<circle cx="1189" cy="220" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/><text x="1189" y="225" font-size="13" fill="#111827" font-weight="700" text-anchor="middle">8</text>
+<text x="1189" y="266" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Operate</text>
+<text x="1189" y="292" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Run and</text>
+<text x="1189" y="311" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">learn</text>
+<path d="M1189 340V375H90V344" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="6 6"/>
+<text x="640" y="398" font-size="15" fill="#4b5563" font-weight="400" text-anchor="middle">What you learn in operation starts the next request</text>
 </svg>
