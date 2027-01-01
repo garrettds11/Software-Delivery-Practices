@@ -128,16 +128,45 @@ pipeline {
 
 ## Quick check tools by language
 
-| Language | Format and lint | Tests |
-|---|---|---|
-| Python | Ruff | pytest |
-| JavaScript / TypeScript | Prettier, ESLint, `tsc` | Vitest, Jest |
-| Go | `gofmt`, golangci-lint | `go test` |
-| Java | Spotless, Checkstyle | JUnit |
-| .NET | `dotnet format` | `dotnet test` |
-| Rust | `rustfmt`, Clippy | `cargo test` |
-| Shell / PowerShell | ShellCheck, PSScriptAnalyzer | Bats, Pester |
-| **Browser (end-to-end), any language** | (use the language's row) | Playwright, Cypress |
+| Language | Build or compile | Format and lint | Tests |
+|---|---|---|---|
+| C / C++ | GCC, Clang, MSVC (with CMake) | clang-format, clang-tidy | CTest, GoogleTest |
+| Python | (interpreted; type check with mypy or Pyright) | Ruff | pytest |
+| JavaScript / TypeScript | `tsc` (TypeScript) | Prettier, ESLint | Vitest, Jest |
+| Go | `go build` | `gofmt`, golangci-lint | `go test` |
+| Java | `javac` (with Maven or Gradle) | Spotless, Checkstyle | JUnit |
+| .NET | `dotnet build` | `dotnet format` | `dotnet test` |
+| Rust | `cargo build` | `rustfmt`, Clippy | `cargo test` |
+| Shell / PowerShell | (interpreted) | ShellCheck, PSScriptAnalyzer | Bats, Pester |
+| Terraform / OpenTofu | `validate` | `fmt`, TFLint | `terraform test`, `tofu test` |
+| **Browser (end-to-end), any language** | (use the language's row) | (use the language's row) | Playwright, Cypress |
+
+## Linters for other files
+
+| File | Linter |
+|---|---|
+| Markdown | markdownlint |
+| YAML | yamllint |
+| GitHub Actions workflows | actionlint |
+| Dockerfile | Hadolint |
+| SQL | SQLFluff |
+| CSS | Stylelint |
+| HTML | HTMLHint |
+
+## Terraform or OpenTofu quick check
+
+Use this as `scripts/quick.sh` for infrastructure code at the root of the repository. The build machine must already have the tool installed; if it does not, the CI example needs an added setup step. For OpenTofu, replace `terraform` with `tofu`.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+terraform fmt -check -recursive
+terraform init -backend=false -input=false
+terraform validate
+```
+
+This script has not been run.
 
 ## Security tools
 
@@ -148,5 +177,11 @@ pipeline {
 | Static analysis | CodeQL, Semgrep, Bandit (Python) |
 | Containers and infrastructure code | Trivy, Grype (containers), Checkov (infrastructure) |
 | Dynamic testing | ZAP |
+
+To scan a project's dependencies with OSV-Scanner (version 2), run this from its root. It reads lock files and manifests:
+
+```bash
+osv-scanner scan source -r .
+```
 
 Security tools run with access to your code, so pin them by commit or image digest like any other dependency.
