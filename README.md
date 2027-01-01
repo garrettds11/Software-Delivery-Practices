@@ -11,6 +11,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.puml)) | See who does what from request to operation |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
+| [Testing template](templates/testing.md) | Write unit tests and decide what to cover, with working examples |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
 | [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
 | [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
@@ -22,7 +23,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.svg) too.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
-3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the checks from the [code security template](templates/code-security.md).
+3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
@@ -39,7 +40,7 @@ More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestp
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, RTM, CTM, work tracking, code security and CI examples
+templates/   PRD, branch/CI policy, testing, security, CI examples, RTM, CTM and work tracking
   exports/   HTML and PDF copies of the PRD template
 planning/    delivery sequence and ITSM intake example (PlantUML and renders)
 diagrams/    pipeline, branch, traceability and security diagrams

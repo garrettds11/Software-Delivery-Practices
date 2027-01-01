@@ -11,6 +11,7 @@ This is reference material for your work on **another project**. Read it and app
 | Trace requirements to code and tests | `templates/rtm.md` and `templates/ctm.md` | An RTM and a CTM, updated in the same change as the code |
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` | An agents file, CI setup and bot cycles, as its section 11 describes |
+| Write or change tests | `templates/testing.md` | Tests in the project's own framework. Never weaken, skip or delete a test to make it pass |
 | Write or review code, or set up CI | `templates/code-security.md` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
 | Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
