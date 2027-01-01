@@ -20,7 +20,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 ## Starting a new project
 
-1. **Orient** with the [software delivery sequence](planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase.
+1. **Orient** with the [software delivery sequence](planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](planning/app-planning-process.svg) too.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
