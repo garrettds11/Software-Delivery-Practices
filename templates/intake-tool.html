@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Generated from intake.md by scripts/build_intake_tool.py. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application intake tool</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 2rem 1rem; line-height: 1.6; color: #111827; }
+  a { color: #6d28d9; }
+  details { margin: 1.25rem 0; border: 1px solid #e6e6e6; border-radius: .5rem; padding: .5rem 1rem; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: .25rem 0; }
+  fieldset { border: 0; border-top: 1px solid #eee; margin: 0; padding: .75rem 0; }
+  legend { font-weight: 600; padding-top: .75rem; }
+  label { display: inline-block; margin-right: 1rem; }
+  input[type=text] { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem; padding: .4rem .6rem; border: 1px solid #ccc; border-radius: .4rem; }
+  pre { white-space: pre-wrap; background: #f9fafb; border: 1px solid #ececec; border-radius: .5rem; padding: .75rem; }
+  textarea { width: 100%; min-height: 14rem; box-sizing: border-box; padding: .5rem; border: 1px solid #ccc; border-radius: .5rem; font-family: monospace; }
+  button { background: #111827; color: #fff; border: 0; padding: .45rem .8rem; border-radius: 6px; cursor: pointer; margin-right: .5rem; }
+  .hint { color: #6b7280; font-size: .9rem; margin: .25rem 0; }
+  .snackbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 1.25rem; background: #111827; color: #fff; padding: .5rem .9rem; border-radius: 6px; display: none; }
+</style>
+</head>
+<body>
+<p><a href="https://garrettds11.github.io/Software-Delivery-Practices/templates/intake.html">&larr; Application intake: rules and how to change the questions</a></p>
+<h1>Application intake tool</h1>
+<p>Fill in what you know, then copy or download your answers. Nothing you type is sent or saved, so keep a copy before you close the page.</p>
+
+<details>
+  <summary>Rather be asked? Use an LLM</summary>
+  <p>Give an assistant this prompt and the <a href="https://garrettds11.github.io/Software-Delivery-Practices/templates/intake.html">intake page</a>.</p>
+  <pre id="prompt">Run the intake. Ask me one section at a time. Where a question has a default, state it and
+let me keep or change it. Then apply the decision rules and write the results. Say which
+rule led to each choice. Do not guess an answer; mark it open.</pre>
+  <button type="button" id="copy-prompt">Copy prompt</button>
+</details>
+
+<form id="intake" onsubmit="return false">
+<details data-title="1. Users and product" open><summary>1. Users and product</summary><fieldset data-id="IN-01" data-label="Primary device?"><legend>IN-01 Primary device?</legend><label><input type="radio" name="IN-01" value="mobile"> mobile</label><label><input type="radio" name="IN-01" value="desktop"> desktop</label><label><input type="radio" name="IN-01" value="both"> both</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-02" data-label="Will users install an app?"><legend>IN-02 Will users install an app?</legend><label><input type="radio" name="IN-02" value="must install"> must install</label><label><input type="radio" name="IN-02" value="prefer web"> prefer web</label><label><input type="radio" name="IN-02" value="unsure (validate)"> unsure (validate)</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-03" data-label="Connectivity?"><legend>IN-03 Connectivity?</legend><label><input type="radio" name="IN-03" value="always online"> always online</label><label><input type="radio" name="IN-03" value="intermittent"> intermittent</label><label><input type="radio" name="IN-03" value="offline-first (works offline, syncs later)"> offline-first (works offline, syncs later)</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-04" data-label="What kind of app? (all that apply)"><legend>IN-04 What kind of app? (all that apply)</legend><label><input type="checkbox" name="IN-04" value="real-time"> real-time</label><label><input type="checkbox" name="IN-04" value="forms and data entry"> forms and data entry</label><label><input type="checkbox" name="IN-04" value="media-heavy"> media-heavy</label><label><input type="checkbox" name="IN-04" value="location-aware"> location-aware</label><label><input type="checkbox" name="IN-04" value="secure data (health, money, personal)"> secure data (health, money, personal)</label><label><input type="checkbox" name="IN-04" value="enterprise backend"> enterprise backend</label><label><input type="checkbox" name="IN-04" value="other"> other</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-05" data-label="Who uses it? (all that apply)"><legend>IN-05 Who uses it? (all that apply)</legend><label><input type="checkbox" name="IN-05" value="consumers"> consumers</label><label><input type="checkbox" name="IN-05" value="businesses"> businesses</label><label><input type="checkbox" name="IN-05" value="internal team"> internal team</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset></details>
+<details data-title="2. Version 1 features" open><summary>2. Version 1 features</summary><p class="hint">Mark what version 1 requires and give each a measurable target.</p><fieldset data-id="IN-06" data-label="Sign-in" data-kind="feature"><legend>IN-06 Sign-in</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: 95% of sign-ins finish within 1 s, 99% succeed"></fieldset><fieldset data-id="IN-07" data-label="User data storage" data-kind="feature"><legend>IN-07 User data storage</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: Store and retrieve within 200 ms"></fieldset><fieldset data-id="IN-08" data-label="Offline use" data-kind="feature"><legend>IN-08 Offline use</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: Read-only offline, syncs within 30 s of reconnecting"></fieldset><fieldset data-id="IN-09" data-label="Push notifications" data-kind="feature"><legend>IN-09 Push notifications</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: 95% delivered within 5 s"></fieldset><fieldset data-id="IN-10" data-label="Payments" data-kind="feature"><legend>IN-10 Payments</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: Card data never touches our servers (PCI SAQ A)"></fieldset><fieldset data-id="IN-11" data-label="Real-time sync" data-kind="feature"><legend>IN-11 Real-time sync</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: Updates arrive within 250 ms"></fieldset><fieldset data-id="IN-12" data-label="File uploads" data-kind="feature"><legend>IN-12 File uploads</legend><label><input type="checkbox"> Required for version 1</label><input type="text" placeholder="Target, for example: 95% of {{typical file size}} uploads finish within 10 s at 5 Mbps"></fieldset></details>
+<details data-title="3. Delivery and budget" open><summary>3. Delivery and budget</summary><p class="hint">The defaults favor a fast first release. Change any of them, and record why.</p><fieldset data-id="IN-13" data-label="Time to first release (MVP)?"><legend>IN-13 Time to first release (MVP)?</legend><label><input type="radio" name="IN-13" value="2–4 days" checked> 2–4 days</label><label><input type="radio" name="IN-13" value="2–4 weeks"> 2–4 weeks</label><label><input type="radio" name="IN-13" value="1–3 months"> 1–3 months</label><label><input type="radio" name="IN-13" value="6+ months"> 6+ months</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-14" data-label="Rank the performance priorities"><legend>IN-14 Rank the performance priorities</legend><p class="hint">Choices: high throughput, fast cold start, fast UI</p><input type="text" value="High throughput, then fast cold start, then fast UI"></fieldset><fieldset data-id="IN-15" data-label="Budget for the MVP, after it, and at scale?"><legend>IN-15 Budget for the MVP, after it, and at scale?</legend><p class="hint">Choices: very low, moderate, invest</p><input type="text" value="Very low, then moderate, then invest"></fieldset></details>
+<details data-title="4. User experience" open><summary>4. User experience</summary><fieldset data-id="IN-16" data-label="Main goal?"><legend>IN-16 Main goal?</legend><label><input type="radio" name="IN-16" value="simplicity"> simplicity</label><label><input type="radio" name="IN-16" value="speed for power users"> speed for power users</label><label><input type="radio" name="IN-16" value="guidance"> guidance</label><label><input type="radio" name="IN-16" value="immersion"> immersion</label><label><input type="radio" name="IN-16" value="density"> density</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-17" data-label="Where is it used? (all that apply)"><legend>IN-17 Where is it used? (all that apply)</legend><label><input type="checkbox" name="IN-17" value="one hand"> one hand</label><label><input type="checkbox" name="IN-17" value="two hands"> two hands</label><label><input type="checkbox" name="IN-17" value="tablet"> tablet</label><label><input type="checkbox" name="IN-17" value="desktop"> desktop</label><label><input type="checkbox" name="IN-17" value="TV or kiosk"> TV or kiosk</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-18" data-label="Look?"><legend>IN-18 Look?</legend><label><input type="radio" name="IN-18" value="minimal"> minimal</label><label><input type="radio" name="IN-18" value="bold"> bold</label><label><input type="radio" name="IN-18" value="elegant"> elegant</label><label><input type="radio" name="IN-18" value="technical"> technical</label><label><input type="radio" name="IN-18" value="brutalist"> brutalist</label><label><input type="radio" name="IN-18" value="soft"> soft</label><label><input type="radio" name="IN-18" value="or reference links"> or reference links</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-19" data-label="Complexity?"><legend>IN-19 Complexity?</legend><label><input type="radio" name="IN-19" value="one main workflow"> one main workflow</label><label><input type="radio" name="IN-19" value="2–3 modes"> 2–3 modes</label><label><input type="radio" name="IN-19" value="multi-tool workspace"> multi-tool workspace</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-20" data-label="Performance limits? (all that apply)"><legend>IN-20 Performance limits? (all that apply)</legend><label><input type="checkbox" name="IN-20" value="60 fps animation"> 60 fps animation</label><label><input type="checkbox" name="IN-20" value="low-end phones"> low-end phones</label><label><input type="checkbox" name="IN-20" value="all screen sizes"> all screen sizes</label><label><input type="checkbox" name="IN-20" value="full offline use"> full offline use</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-21" data-label="Accessibility? (all that apply)"><legend>IN-21 Accessibility? (all that apply)</legend><label><input type="checkbox" name="IN-21" value="WCAG AA (minimum)"> WCAG AA (minimum)</label><label><input type="checkbox" name="IN-21" value="WCAG AAA"> WCAG AAA</label><label><input type="checkbox" name="IN-21" value="screen reader"> screen reader</label><label><input type="checkbox" name="IN-21" value="high contrast"> high contrast</label><label><input type="checkbox" name="IN-21" value="dyslexia-friendly type"> dyslexia-friendly type</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-22" data-label="Input? (all that apply)"><legend>IN-22 Input? (all that apply)</legend><label><input type="checkbox" name="IN-22" value="tap"> tap</label><label><input type="checkbox" name="IN-22" value="gestures"> gestures</label><label><input type="checkbox" name="IN-22" value="click"> click</label><label><input type="checkbox" name="IN-22" value="keyboard"> keyboard</label><label><input type="checkbox" name="IN-22" value="voice"> voice</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-23" data-label="Platform look?"><legend>IN-23 Platform look?</legend><label><input type="radio" name="IN-23" value="native components"> native components</label><label><input type="radio" name="IN-23" value="identical everywhere"> identical everywhere</label><label><input type="radio" name="IN-23" value="feels native"> feels native</label><label><input type="radio" name="IN-23" value="brand-first"> brand-first</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset></details>
+<details data-title="5. Team" open><summary>5. Team</summary><fieldset data-id="IN-24" data-label="Current skills? (all that apply)"><legend>IN-24 Current skills? (all that apply)</legend><p class="hint">Choices: JavaScript or TypeScript, Java or Kotlin, Swift, Go, Python, Rust, learning</p><input type="text" value="Learning, with AI assistance"></fieldset><fieldset data-id="IN-25" data-label="How to choose a language?"><legend>IN-25 How to choose a language?</legend><p class="hint">Choices: least friction to the MVP, best tool for each job, one language everywhere</p><input type="text" value="Least friction, then best tool; one language only if it costs neither"></fieldset></details>
+<details data-title="6. Non-functional needs" open><summary>6. Non-functional needs</summary><p class="hint">Answer each yes, no or later.</p><fieldset data-id="IN-26" data-label="Regulated or personal data. If yes, name the rules (HIPAA, PCI, GDPR, other)"><legend>IN-26 Regulated or personal data. If yes, name the rules (HIPAA, PCI, GDPR, other)</legend><label><input type="radio" name="IN-26" value="yes"> yes</label><label><input type="radio" name="IN-26" value="no"> no</label><label><input type="radio" name="IN-26" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-27" data-label="Encryption of data stored on the device"><legend>IN-27 Encryption of data stored on the device</legend><label><input type="radio" name="IN-27" value="yes"> yes</label><label><input type="radio" name="IN-27" value="no"> no</label><label><input type="radio" name="IN-27" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-28" data-label="Audit logs and analytics"><legend>IN-28 Audit logs and analytics</legend><label><input type="radio" name="IN-28" value="yes"> yes</label><label><input type="radio" name="IN-28" value="no"> no</label><label><input type="radio" name="IN-28" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-29" data-label="Users in several regions"><legend>IN-29 Users in several regions</legend><label><input type="radio" name="IN-29" value="yes"> yes</label><label><input type="radio" name="IN-29" value="no"> no</label><label><input type="radio" name="IN-29" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-30" data-label="Long-term maintenance"><legend>IN-30 Long-term maintenance</legend><label><input type="radio" name="IN-30" value="yes"> yes</label><label><input type="radio" name="IN-30" value="no"> no</label><label><input type="radio" name="IN-30" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset><fieldset data-id="IN-31" data-label="Native apps in the future"><legend>IN-31 Native apps in the future</legend><label><input type="radio" name="IN-31" value="yes"> yes</label><label><input type="radio" name="IN-31" value="no"> no</label><label><input type="radio" name="IN-31" value="later"> later</label><input type="text" placeholder="Notes or another answer (optional)"></fieldset></details>
+</form>
+
+<h2>Your answers</h2>
+<textarea id="out" aria-label="Your answers in Markdown"></textarea>
+<p><button type="button" id="copy">Copy answers</button><button type="button" id="download">Download .md</button></p>
+<div class="snackbar" role="status"></div>
+
+<script>
+(function () {
+  var form = document.getElementById('intake'), out = document.getElementById('out');
+  function answers() {
+    var lines = ['# Application intake answers', '',
+      'Apply the decision rules at https://garrettds11.github.io/Software-Delivery-Practices/templates/intake.html and record the results.'];
+    form.querySelectorAll('details').forEach(function (section) {
+      lines.push('', '## ' + section.dataset.title, '');
+      section.querySelectorAll('fieldset').forEach(function (f) {
+        var text = f.querySelector('input[type=text]').value.trim(), value;
+        var picked = Array.prototype.map.call(f.querySelectorAll('input:checked'), function (i) { return i.value; });
+        if (f.dataset.kind === 'feature') {
+          value = picked.length ? 'required, target: ' + (text || 'open') : 'not required';
+        } else {
+          value = picked.concat(text ? [text] : []).join(', ') || 'open';
+        }
+        lines.push('- ' + f.dataset.id + ' ' + f.dataset.label + ' → ' + value);
+      });
+    });
+    return lines.join('\n') + '\n';
+  }
+  function update() { out.value = answers(); }
+  function say(message) {
+    var bar = document.querySelector('.snackbar');
+    bar.textContent = message;
+    bar.style.display = 'block';
+    setTimeout(function () { bar.style.display = 'none'; }, 2500);
+  }
+  function copy(text) {
+    if (!navigator.clipboard) { say('Copy failed: select the text and copy it'); return; }
+    navigator.clipboard.writeText(text).then(
+      function () { say('Copied'); },
+      function () { say('Copy failed: select the text and copy it'); });
+  }
+  form.addEventListener('input', update);
+  document.getElementById('copy').onclick = function () { copy(out.value); };
+  document.getElementById('copy-prompt').onclick = function () { copy(document.getElementById('prompt').textContent); };
+  document.getElementById('download').onclick = function () {
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([out.value], { type: 'text/markdown' }));
+    link.download = 'intake-answers.md';
+    link.click();
+  };
+  update();
+})();
+</script>
+</body>
+</html>

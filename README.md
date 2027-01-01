@@ -12,7 +12,7 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 
 | Phase | Use | To |
 |---|---|---|
-| 1. Intake | [Application intake](templates/intake.md) · [ITSM intake example](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.puml)) | Decide what to build and pick a starting stack; see ticket-based intake if you use it |
+| 1. Intake | [Application intake](templates/intake.md) ([tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html)) · [ITSM intake example](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.puml)) | Decide what to build and pick a starting stack; see ticket-based intake if you use it |
 | 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
 | 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) · [API design](templates/api.md) | Show where data moves, what can go wrong and how systems call each other |
 | 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
@@ -25,6 +25,10 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
+
+## Make it yours
+
+Copy what you need into your own project and change it: fork the repository, or save single files. Templates are [CC0](LICENSE-TEMPLATES), so no credit is needed. Start with the [application intake](templates/intake.md) (there is a [fill-in tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html)) and the [PRD](templates/prd.md); each says how to use and adapt it.
 
 ## How it fits together
 
@@ -43,11 +47,13 @@ People can read the drawings; agents can read the text source beside each one in
 ```
 templates/   intake, PRD, branch/CI policy, data flow, threat model, API design, testing, security, CI examples, RTM, CTM and work tracking
   exports/   HTML and PDF copies of the PRD template
+scripts/     builds the intake tool from intake.md
 diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 ```
 
 ## Editing
 
+- `templates/intake-tool.html` is generated. After editing `templates/intake.md`, run `python3 scripts/build_intake_tool.py`; the Pages build fails if you forget.
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
 - Each drawing in `diagrams/` without a `.puml` source has a `.yaml` spec for machines. Change the drawing and its spec together.
 - The pipeline, traceability and security SVG files are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.

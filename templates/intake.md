@@ -4,6 +4,13 @@ Answer these before writing requirements. The answers pick a starting stack and 
 
 **Related:** delivery sequence phase 1, Intake ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [API design](api.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [branch and CI policy](branch-and-ci-policy.md)
 
+## Use it for your project
+
+- **Fill it in:** use the [intake tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html), then copy or download your answers.
+- **Get your own copy:** save the [Markdown](https://raw.githubusercontent.com/garrettds11/Software-Delivery-Practices/main/templates/intake.md) into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
+- **Make it yours:** change the questions, answers, defaults and decision rules to fit your team. Keep existing IDs and give new questions new ones, so older answers still line up.
+- **Rebuild the tool** after editing your copy in a fork: `python3 scripts/build_intake_tool.py`.
+
 ## Run it with an LLM
 
 Give the assistant this page and say:
@@ -45,7 +52,7 @@ The defaults favor a fast first release. Change any of them, and record why.
 | ID | Question | Answers | Default |
 |---|---|---|---|
 | IN-13 | Time to first release (MVP)? | 2–4 days, 2–4 weeks, 1–3 months, 6+ months | 2–4 days |
-| IN-14 | Rank the performance priorities | high throughput, fast cold start, fast UI | In that order |
+| IN-14 | Rank the performance priorities | high throughput, fast cold start, fast UI | High throughput, then fast cold start, then fast UI |
 | IN-15 | Budget for the MVP, after it, and at scale? | very low, moderate, invest | Very low, then moderate, then invest |
 
 ## 4. User experience

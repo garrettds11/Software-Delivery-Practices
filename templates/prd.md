@@ -6,6 +6,15 @@
 
 # **📄 PRODUCT REQUIREMENTS DOCUMENT (PRD) TEMPLATE**
 
+## **How to use it**
+
+1. **Get your own copy:** save the [Markdown](https://raw.githubusercontent.com/garrettds11/Software-Delivery-Practices/main/templates/prd.md) into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
+2. **Fill it in.** Start from your [application intake](intake.md) answers: users go in section 1, features in section 5, constraints in section 8.
+3. **Number the requirements** in section 7 (`REQ-001`, `REQ-002`) and trace them in the [RTM](rtm.md).
+4. **Make it yours:** add, drop or rename sections to fit the project. Mark what you do not know yet as open instead of guessing.
+
+---
+
 ## **Headings overview**
 
 * [1. Product Overview](#1-product-overview)
