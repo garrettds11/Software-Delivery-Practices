@@ -57,9 +57,11 @@ defaults:
     values: {title: "Testing", nav_order: 11}
   - scope: {path: "templates/ctm.md"}
     values: {title: "Code traceability (CTM)", nav_order: 12}
+  - scope: {path: "GLOSSARY.md"}
+    values: {title: "Glossary", nav_order: 13}
   - scope: {path: "AGENTS.md"}
-    values: {render_with_liquid: false, title: "For AI agents", nav_order: 13}
+    values: {render_with_liquid: false, title: "For AI agents", nav_order: 14}
   - scope: {path: "CONTRIBUTING.md"}
-    values: {render_with_liquid: false, title: "Contributing", nav_order: 14}
+    values: {render_with_liquid: false, title: "Contributing", nav_order: 15}
   - scope: {path: "ALTERNATIVES.md"}
-    values: {render_with_liquid: false, title: "Alternatives", nav_order: 15}
+    values: {render_with_liquid: false, title: "Alternatives", nav_order: 16}

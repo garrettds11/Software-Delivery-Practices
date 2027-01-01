@@ -2,6 +2,8 @@
 
 Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
 
+Together they cover the DevOps lifecycle, including continuous integration and continuous delivery (CI/CD). Acronyms are spelled out in the [glossary](GLOSSARY.md).
+
 AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
 
 Ideas to improve the flow are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For other approaches, see [alternatives and related projects](ALTERNATIVES.md).
