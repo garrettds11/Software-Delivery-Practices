@@ -4,7 +4,7 @@ Templates and process notes for starting and running a software project. They ar
 
 AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
 
-Ideas to improve the flow are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Ideas to improve the flow are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For other approaches, see [alternatives and related projects](ALTERNATIVES.md).
 
 ## Contents
 
