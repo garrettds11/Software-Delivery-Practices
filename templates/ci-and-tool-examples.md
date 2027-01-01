@@ -17,7 +17,20 @@ Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code secur
 
 ## The same quick check in four places
 
-Each one only calls `scripts/quick.sh`, so the project can move between services. Change only the `{{DOUBLE_BRACES}}` values and leave the fields as they are.
+Each one only calls `scripts/quick.sh`, so the project can move between services. 
+
+**How to use an example**
+
+1. Copy one CI example into the file named in the table above.
+2. Replace each `{{NAME}}`, braces included, with a value from the table below. Keep any quotes around it.
+3. Change nothing else in the CI file.
+4. Add `scripts/quick.sh` as described below. The script shown works for Python only; for another language its commands must be rewritten.
+5. Search your copy for `{{`. Nothing should be left.
+6. Open a test pull request, and one that should fail. The setup is not proven until both behave as expected.
+
+If you do not know a value, or the example does not fit the project, stop and ask. Do not guess or add fields.
+
+**What has been checked:** the Python script was run on a small sample project. The GitHub, GitLab and Azure examples passed a structure check with sample values. The Jenkins example was not checked. None has been run on a CI service.
 
 | Value | Put in it | Example |
 |---|---|---|
@@ -59,7 +72,7 @@ permissions:
   contents: read
 jobs:
   quick:
-    if: ${{ !github.event.pull_request.draft }}
+    if: github.event.pull_request.draft == false
     runs-on: "{{RUNNER}}"
     timeout-minutes: {{MINUTES}}
     steps:
@@ -88,7 +101,7 @@ trigger: none
 pr:
   branches:
     include: ["{{BRANCH}}"]
-  drafts: false
+  drafts: "false"
 pool:
   vmImage: "{{VM_IMAGE}}"
 jobs:
