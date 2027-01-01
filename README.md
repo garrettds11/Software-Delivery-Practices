@@ -1,4 +1,4 @@
-# garretts-swdev-bestpractices
+# Software Delivery Practices
 
 Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
 
