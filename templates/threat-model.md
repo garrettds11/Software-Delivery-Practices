@@ -2,7 +2,7 @@
 
 Finds what can go wrong before it is built. Use it when the project handles money, personal data or access for others. Fix times and security checks are in the [code security template](code-security.md).
 
-**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [data flow](data-flow.md) · [API design](api.md) · [code security](code-security.md) · [work tracking](work-tracking.md) · [testing](testing.md)
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [data flow](data-flow.md) · [API design](api.md) · [code security](code-security.md) · [work tracking](work-tracking.md) · [testing](testing.md)
 
 ## Steps
 
@@ -60,7 +60,7 @@ pytm's findings are candidates, not a review. This starter declares no controls,
 
 For the password reset data flow. The severities are examples.
 
-[![Threat model diagram: password reset](../diagrams/threat-model-password-reset.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-password-reset.svg)
+[![Threat model diagram: password reset](../diagrams/threat-model-password-reset.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/threat-model-password-reset.svg)
 
 Spec: [`threat-model-password-reset.yaml`](../diagrams/threat-model-password-reset.yaml).
 
@@ -77,7 +77,7 @@ Spec: [`threat-model-password-reset.yaml`](../diagrams/threat-model-password-res
 
 For the [sign-in data flow](data-flow.md#sign-in-and-sign-out).
 
-[![Threat model diagram: sign-in and sign-out](../diagrams/threat-model-sign-in.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-sign-in.svg)
+[![Threat model diagram: sign-in and sign-out](../diagrams/threat-model-sign-in.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/threat-model-sign-in.svg)
 
 Spec: [`threat-model-sign-in.yaml`](../diagrams/threat-model-sign-in.yaml).
 
@@ -91,7 +91,7 @@ Spec: [`threat-model-sign-in.yaml`](../diagrams/threat-model-sign-in.yaml).
 
 For the [enrollment data flow](data-flow.md#mfa-enrollment).
 
-[![Threat model diagram: MFA enrollment](../diagrams/threat-model-mfa-enrollment.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-mfa-enrollment.svg)
+[![Threat model diagram: MFA enrollment](../diagrams/threat-model-mfa-enrollment.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/threat-model-mfa-enrollment.svg)
 
 Spec: [`threat-model-mfa-enrollment.yaml`](../diagrams/threat-model-mfa-enrollment.yaml).
 

@@ -2,9 +2,9 @@
 
 Traces code **backward**: why each part exists and what tests it. It is a register of all code, so code that no requirement asks for, added by mistake or on purpose, is visible. It also shows what a change can affect. Use it with the [requirements traceability matrix](rtm.md).
 
-See the [traceability map](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) ([spec for agents](../diagrams/traceability-map.yaml)) for how this works with the RTM.
+See the [traceability map](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/traceability-map.svg) ([spec for agents](../diagrams/traceability-map.yaml)) for how this works with the RTM.
 
-**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [testing](testing.md) · [code security](code-security.md)
+**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [testing](testing.md) · [code security](code-security.md)
 
 ## How to use it
 

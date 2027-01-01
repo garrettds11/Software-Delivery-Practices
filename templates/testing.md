@@ -2,7 +2,7 @@
 
 How to write tests and how much is enough. When each test runs, and which results block a merge, is set in the [branch and CI policy](branch-and-ci-policy.md) (sections 4 and 5).
 
-**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [RTM](rtm.md) · [API design](api.md) · [CI and tool examples](ci-and-tool-examples.md)
+**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [RTM](rtm.md) · [API design](api.md) · [CI and tool examples](ci-and-tool-examples.md)
 
 ## Kinds of test
 

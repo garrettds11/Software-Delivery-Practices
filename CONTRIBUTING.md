@@ -4,9 +4,9 @@ Suggestions that improve the flow from request to operation are welcome, from pe
 
 ## Suggest an idea
 
-[Open a suggestion](https://github.com/garrettds11/garretts-swdev-bestpractices/issues/new?template=suggestion.yml). Say which phase or file it concerns, what gets in the way and what you would change. One idea per issue.
+[Open a suggestion](https://github.com/garrettds11/Software-Delivery-Practices/issues/new?template=suggestion.yml). Say which phase or file it concerns, what gets in the way and what you would change. One idea per issue.
 
-Still thinking it through, or have a question? Start in [Discussions](https://github.com/garrettds11/garretts-swdev-bestpractices/discussions).
+Still thinking it through, or have a question? Start in [Discussions](https://github.com/garrettds11/Software-Delivery-Practices/discussions).
 
 ## Propose a change
 
