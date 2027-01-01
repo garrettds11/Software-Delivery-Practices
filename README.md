@@ -6,20 +6,15 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 ## Contents
 
-| What | Use it to |
-|---|---|
-| [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.puml)) | See who does what from request to operation |
-| [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
-| [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
-| [Data flow template](templates/data-flow.md) | Show what data moves where, with three worked examples |
-| [Threat model template](templates/threat-model.md) | Find what can go wrong in a design, and decide what to do |
-| [Testing template](templates/testing.md) | Write unit tests and decide what to cover, with working examples |
-| [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
-| [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
-| [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
-| [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
-| [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
-| [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
+In the order of the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.puml)), which shows who does what from request to operation.
+
+| Phase | Use | To |
+|---|---|---|
+| 1. Intake | [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | See a ticket-based intake, if you use one |
+| 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
+| 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) | Show where data moves and what can go wrong |
+| 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
+| 5–6. Build and integrate | [Testing](templates/testing.md) · [CTM](templates/ctm.md) | Test the code and trace it back to requirements |
 
 ## Starting a new project
 
@@ -39,7 +34,7 @@ Build and Integrate follow `feature` → `dev` → `main`. Each issue gets its o
 
 More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) · [security findings](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg) · [feature into dev](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png) · [dev into main](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png) · [where tests run](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png) · [urgent fix](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
 
-People can read the drawings; agents can read the text source beside each one (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)) in `diagrams/` (PlantUML or YAML). Each template starts with a **Related** line that links its delivery phase and companion templates.
+People can read the drawings; agents can read the text source beside each one in [`diagrams/`](diagrams/) (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)). Each template starts with a **Related** line that links its delivery phase and companion templates.
 
 ## Layout
 
