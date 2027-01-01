@@ -1,0 +1,21 @@
+drawing: delivery-pipeline.svg
+title: Delivery pipeline
+summary: One path from request to operation
+nodes:
+  intake: {label: Intake, detail: Capture the request, group: Define}
+  requirements: {label: Requirements, detail: PRD with REQ IDs, group: Define}
+  design: {label: Design, detail: Only what is needed, group: Define}
+  plan: {label: Plan, detail: Work items and setup, group: Define}
+  build: {label: Build, detail: feature into dev, group: Issues}
+  integrate: {label: Integrate, detail: dev into main, group: Gate}
+  release: {label: Release, detail: When wanted, group: Ship and run}
+  operate: {label: Operate, detail: Run and learn, group: Ship and run}
+edges:
+  - {from: intake, to: requirements}
+  - {from: requirements, to: design}
+  - {from: design, to: plan}
+  - {from: plan, to: build}
+  - {from: build, to: integrate}
+  - {from: integrate, to: release}
+  - {from: release, to: operate}
+  - {from: operate, to: intake, action: "what you learn starts the next request"}

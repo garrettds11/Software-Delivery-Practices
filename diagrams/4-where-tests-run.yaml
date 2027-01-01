@@ -1,0 +1,22 @@
+drawing: 4-where-tests-run.png
+title: Where a test runs
+summary: Default choices. Change them to fit the project
+nodes:
+  changes: {label: "Does the test change the machine it runs on?", type: decision}
+  ci: {label: "Is there a CI service for this repository?", type: decision}
+  quick: {label: "Is it a quick check?", type: decision}
+  budget: {label: "Does it fit the CI budget?", type: decision}
+  throwaway: {label: Throwaway machine, detail: "Virtual machine or remotely-hosted, never one in use"}
+  own: {label: "Your own computer, or add a CI service", detail: "By hook or command, until something can run it for you"}
+  linux: {label: Remotely-hosted Linux runner, detail: On every pull request into dev}
+  remote: {label: Remotely-hosted runners, detail: "On the pull request into main, for each system"}
+  local: {label: "Locally-hosted runner, or by command", detail: "One full run at a time. Never for forks of a public repo"}
+edges:
+  - {from: changes, to: throwaway, when: "yes"}
+  - {from: changes, to: ci, when: "no"}
+  - {from: ci, to: quick, when: "yes"}
+  - {from: ci, to: own, when: "no"}
+  - {from: quick, to: linux, when: "yes"}
+  - {from: quick, to: budget, when: "no"}
+  - {from: budget, to: remote, when: "yes"}
+  - {from: budget, to: local, when: "no"}

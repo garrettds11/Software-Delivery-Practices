@@ -1,0 +1,27 @@
+drawing: 3-dev-into-main.png
+title: Dev into main
+summary: Runs once for a batch of issues. Main is untouched until everything passed
+nodes:
+  freeze: {label: Freeze dev, detail: About five issues}
+  pr: {label: Pull request, detail: from dev into main}
+  full: {label: Full tests, detail: on every supported system}
+  full_passed: {label: "Passed?", type: decision}
+  installs: {label: "Installing or updating changed?", type: decision}
+  machine: {label: Machine-changing tests, detail: on a throwaway machine}
+  machine_passed: {label: "Passed?", type: decision}
+  fix: {label: "Fix it, or take it out", detail: on a feature branch into dev}
+  merge: {label: Merge into main, detail: The issues close}
+  release: {label: "Release, if wanted", detail: Unfreeze dev}
+edges:
+  - {from: freeze, to: pr}
+  - {from: pr, to: full}
+  - {from: full, to: full_passed}
+  - {from: full_passed, to: installs, when: "yes"}
+  - {from: full_passed, to: fix, when: "no"}
+  - {from: installs, to: machine, when: "yes"}
+  - {from: installs, to: merge, when: "no"}
+  - {from: machine, to: machine_passed}
+  - {from: machine_passed, to: merge, when: "yes"}
+  - {from: machine_passed, to: fix, when: "no"}
+  - {from: fix, to: freeze}
+  - {from: merge, to: release}

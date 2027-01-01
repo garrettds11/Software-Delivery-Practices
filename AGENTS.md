@@ -29,4 +29,4 @@ For a new project, start with the delivery sequence, then the PRD, then the bran
 
 ## Reading order and formats
 
-Use the Markdown and PlantUML files. `templates/exports/`, the SVG and PNG files are renderings, and `diagrams/` illustrates the templates. None of them adds rules.
+Use the Markdown, PlantUML and YAML files; you do not need the images. Each drawing in `diagrams/` has a `.yaml` file of the same name listing its nodes and edges. Where one differs from a template, the template wins. `templates/exports/`, SVG and PNG files are for people.

@@ -1,0 +1,14 @@
+drawing: 1-branch-model.png
+title: Branch model
+summary: Many small merges into dev, one well-tested merge into main
+nodes:
+  main: {label: main, detail: Passed every test}
+  dev: {label: dev, detail: Finished issues}
+  feature: {label: feature, detail: "One issue each, with focused tests"}
+  release: {label: Release}
+edges:
+  - {from: main, to: dev, action: "dev starts from main"}
+  - {from: dev, to: feature, action: "branch for one issue"}
+  - {from: feature, to: dev, action: merge, gate: "Quick checks and review"}
+  - {from: dev, to: main, action: merge, gate: "Full tests on every system"}
+  - {from: main, to: release}

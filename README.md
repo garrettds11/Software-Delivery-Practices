@@ -49,5 +49,6 @@ diagrams/    pipeline, branch, traceability and security diagrams
 ## Editing
 
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
+- Each drawing in `diagrams/` has a `.yaml` spec for machines. Change the drawing and its spec together.
 - The SVG files in `diagrams/` are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
 - After editing a `.puml` file in `planning/`, render it again: `plantuml -tpng planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.
