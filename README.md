@@ -1,1 +1,39 @@
 # garretts-swdev-bestpractices
+
+Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
+
+## Contents
+
+| What | Use it to |
+|---|---|
+| [App planning process](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | Take a request through intake, design and handoff to the first development stage |
+| [PRD template](templates/prd.md) ([HTML](templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
+| [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
+
+## Starting a new project
+
+1. **Plan** with the [planning process](planning/app-planning-process.svg). The diagram uses a "Markdown File Library App" as its example request.
+2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
+3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project.
+
+## Default workflow
+
+`feature` → `dev` → `main`. Each issue gets its own branch, quick checks and a review guard `dev`, and the full test suite guards `main`.
+
+![Branch model](diagrams/1-branch-model.png)
+
+More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into main](diagrams/3-dev-into-main.png) · [where tests run](diagrams/4-where-tests-run.png) · [urgent fix](diagrams/5-urgent-fix.png)
+
+## Layout
+
+```
+templates/   PRD and branch/CI policy templates
+  exports/   HTML and PDF copies of the PRD template
+planning/    app planning process (PlantUML source and rendered SVG)
+diagrams/    figures used by the branch and CI policy
+```
+
+## Editing
+
+- `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
+- After editing `planning/app-planning-process.puml`, render the SVG again: `plantuml -tsvg planning/app-planning-process.puml`.
