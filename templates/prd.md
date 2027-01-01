@@ -1,10 +1,25 @@
-> Standard PRD Template (Industry Standard)
+> This is a simple PRD format to get a project in flight quickly whether it is new or preexisting. For a new project, write the "As-Is" sections as the intended v1.
 
-**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [work tracking](work-tracking.md)
+**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [API design](api.md) · [work tracking](work-tracking.md)
 
 ---
 
 # **📄 PRODUCT REQUIREMENTS DOCUMENT (PRD) TEMPLATE**
+
+## **Headings overview**
+
+* [1. Product Overview](#1-product-overview)
+* [2. Current State Summary (As-Is)](#2-current-state-summary-as-is)
+* [3. Goals & Non-Goals](#3-goals--non-goals)
+* [4. Users & Use Cases](#4-users--use-cases)
+* [5. Product Features (As-Is)](#5-product-features-as-is)
+* [6. Architecture (As-Is)](#6-architecture-as-is)
+* [7. Requirements (As-Is Behavior)](#7-requirements-as-is-behavior)
+* [8. Technical Constraints](#8-technical-constraints)
+* [9. Risks & Issues](#9-risks--issues)
+* [10. Future Considerations (Out of Scope)](#10-future-considerations-out-of-scope)
+
+---
 
 ## **1. Product Overview**
 

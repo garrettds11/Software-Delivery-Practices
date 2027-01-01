@@ -14,7 +14,7 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/g
 |---|---|---|
 | 1. Intake | [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | See a ticket-based intake, if you use one |
 | 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
-| 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) | Show where data moves and what can go wrong |
+| 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) · [API design](templates/api.md) | Show where data moves, what can go wrong and how systems call each other |
 | 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
 | 5–6. Build and integrate | [Testing](templates/testing.md) · [CTM](templates/ctm.md) | Test the code and trace it back to requirements |
 
@@ -41,7 +41,7 @@ People can read the drawings; agents can read the text source beside each one in
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, data flow, threat model, testing, security, CI examples, RTM, CTM and work tracking
+templates/   PRD, branch/CI policy, data flow, threat model, API design, testing, security, CI examples, RTM, CTM and work tracking
   exports/   HTML and PDF copies of the PRD template
 diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 ```

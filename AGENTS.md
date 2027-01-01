@@ -14,6 +14,7 @@ If the person wants to suggest an improvement to this material, draft it by foll
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` and `diagrams/1-branch-model.yaml` to `5-urgent-fix.yaml` | An agents file, CI setup and bot cycles, as its section 11 describes |
 | Design how data moves | `templates/data-flow.md`; examples in `diagrams/data-flow-*.yaml` | Element and flow tables, and a drawing if wanted |
+| Design or change an HTTP API | `templates/api.md` and `templates/openapi-starter.yaml` | An OpenAPI description, written or changed before the code |
 | Model threats | `templates/threat-model.md`; examples in `diagrams/threat-model-*.yaml`, and `threat-model-password-reset.py` for pytm | A threat table on the data flow. Never accept a risk yourself |
 | Write or change tests | `templates/testing.md` | Tests in the project's own framework. Never weaken, skip or delete a test to make it pass |
 | Write or review code, or set up CI | `templates/code-security.md` and `diagrams/security-finding-lifecycle.yaml` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
