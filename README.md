@@ -36,7 +36,7 @@ Build and Integrate follow `feature` → `dev` → `main`. Each issue gets its o
 
 More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) · [security findings](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg) · [feature into dev](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png) · [dev into main](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png) · [where tests run](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png) · [urgent fix](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
 
-People can read the drawings; agents can read the text source beside each one in `diagrams/` (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)). Each template starts with a **Related** line that links its delivery phase and companion templates.
+People can read the drawings; agents can read the text source beside each one in [`diagrams/`](diagrams/) (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)). Each template starts with a **Related** line that links its delivery phase and companion templates.
 
 ## Layout
 
@@ -52,7 +52,6 @@ diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 - Each drawing in `diagrams/` without a `.puml` source has a `.yaml` spec for machines. Change the drawing and its spec together.
 - The pipeline, traceability and security SVG files are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
 - After editing a `.puml` file in `diagrams/`, render it again: `plantuml -tsvg diagrams/software-delivery-sequence.puml` or `plantuml -tsvg diagrams/app-planning-process.puml`.
-- The site is built by `.github/workflows/pages.yml`. Give a new page its title and menu position in `_config.yml`, and keep `render_with_liquid: false` on it so `{{PLACEHOLDERS}}` survive.
 
 ## License
 
