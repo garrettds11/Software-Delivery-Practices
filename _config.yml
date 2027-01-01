@@ -20,6 +20,7 @@ include:
 exclude:
   - planning
   - vendor
+  - scripts
 
 # Titles and menu order live here so the Markdown files stay free of front matter.
 # render_with_liquid: false keeps {{PLACEHOLDERS}} as written. It is set only for the
