@@ -178,10 +178,4 @@ This script has not been run.
 | Containers and infrastructure code | Trivy, Grype (containers), Checkov (infrastructure) |
 | Dynamic testing | ZAP |
 
-To scan a project's dependencies with OSV-Scanner (version 2), run this from its root. It reads lock files and manifests:
-
-```bash
-osv-scanner scan source -r .
-```
-
 Security tools run with access to your code, so pin them by commit or image digest like any other dependency.
