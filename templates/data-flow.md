@@ -1,6 +1,6 @@
 # Data flow template
 
-Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in [PRD](prd.md) section 8.2.
+Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in the [product requirements document (PRD)](prd.md), section 8.2.
 
 **Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [threat model](threat-model.md) · [API design](api.md)
 
@@ -102,7 +102,7 @@ Spec: [`data-flow-sign-in.yaml`](../diagrams/data-flow-sign-in.yaml).
 
 ### MFA enrollment
 
-A signed-in user adds an authenticator app. MFA turns on only after a code checks out.
+A signed-in user adds an authenticator app. Multi-factor authentication (MFA) turns on only after a code checks out.
 
 [![Data flow diagram: mfa enrollment](../diagrams/data-flow-mfa-enrollment.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/data-flow-mfa-enrollment.svg)
 

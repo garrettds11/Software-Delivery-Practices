@@ -14,11 +14,11 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 
 | Phase | Use | To |
 |---|---|---|
-| 1. Intake | [Application intake](templates/intake.md) ([tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html)) · [ITSM intake example](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.puml)) | Decide what to build and pick a starting stack; see ticket-based intake if you use it |
-| 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
+| 1. Intake | [Application intake](templates/intake.md) ([tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html)) · [IT service management (ITSM) intake example](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.puml)) | Decide what to build and pick a starting stack; see ticket-based intake if you use it |
+| 2. Requirements | [Product requirements (PRD)](templates/prd.md) ([HTML](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/Software-Delivery-Practices/templates/exports/prd.pdf)) · [Requirements traceability (RTM)](templates/rtm.md) | Record requirements and trace them forward |
 | 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) · [API design](templates/api.md) | Show where data moves, what can go wrong and how systems call each other |
 | 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
-| 5–6. Build and integrate | [Testing](templates/testing.md) · [CTM](templates/ctm.md) | Test the code and trace it back to requirements |
+| 5–6. Build and integrate | [Testing](templates/testing.md) · [Code traceability (CTM)](templates/ctm.md) | Test the code and trace it back to requirements |
 
 ## Starting a new project
 

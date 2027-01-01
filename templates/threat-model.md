@@ -7,7 +7,7 @@ Finds what can go wrong before it is built. Use it when the project handles mone
 ## Steps
 
 1. Draw the [data flow](data-flow.md).
-2. For each flow that crosses a trust boundary, and for each data store and process, ask the six questions below.
+2. For each flow that crosses a trust boundary, and for each data store and process, ask the six STRIDE questions below, one for each letter of the name.
 3. Record each real threat with a severity and a response, and mark it on a copy of the data flow. The table is the record; the drawing shows where the risk sits.
 4. Turn each fix into a work item and a test.
 5. Update the model when you add an external entity, a data store or a flow across a boundary.

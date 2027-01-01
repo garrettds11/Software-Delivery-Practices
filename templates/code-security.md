@@ -1,6 +1,6 @@
 # Code security template
 
-The security checks a project needs, and where they sit in the [branch and CI gates](branch-and-ci-policy.md). CI hardening (permissions, pinned actions, secrets given to jobs) is in section 10 of that policy.
+The security checks a project needs, and where they sit in the [branch and CI gates](branch-and-ci-policy.md). Hardening the continuous integration (CI) jobs (permissions, pinned actions, secrets) is covered in section 10 of that policy.
 
 [![Security finding lifecycle](../diagrams/security-finding-lifecycle.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/security-finding-lifecycle.svg)
 
@@ -14,7 +14,7 @@ Spec for agents: [`security-finding-lifecycle.yaml`](../diagrams/security-findin
 |---|---|---|---|---|
 | **Secret scanning** | Keys and passwords in code | Before push, and on the whole history once | Secret scanning with push protection | Any finding |
 | **Dependency audit** | Known vulnerabilities in packages | Each change to dependencies, and weekly | Dependabot, dependency review | {{high and critical}} |
-| **Static analysis (SAST)** | Unsafe patterns in your own code | Each pull request | Code scanning with CodeQL | New {{high and critical}} |
+| **Static application security testing (SAST)** | Unsafe patterns in your own code | Each pull request | Code scanning with CodeQL | New {{high and critical}} |
 | **Security review** | Design and logic flaws that tools miss | Changes to sign-in, permissions, input handling, data or cryptography | Review on the pull request | Open findings |
 
 Add when they apply:
@@ -22,7 +22,7 @@ Add when they apply:
 | Add | When the project |
 |---|---|
 | Container and infrastructure scanning | Ships images or infrastructure code |
-| Dynamic testing (DAST) | Runs as a web application or API |
+| Dynamic application security testing (DAST) | Runs as a web application or API |
 | [Threat model](threat-model.md) | Handles money, personal data or access for others |
 
 Outside GitHub, or where a feature is not in your plan, run an equivalent tool by command. On GitHub, many of these are free for public repositories; private ones may need the paid Secret Protection or Code Security products.

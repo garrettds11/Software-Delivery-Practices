@@ -28,7 +28,7 @@ See the [traceability map](https://garrettds11.github.io/Software-Delivery-Pract
 
 ## Check script
 
-Save as `scripts/ctm-check.sh` and run it in CI: `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.md src`. The three arguments are your CTM, your RTM and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
+Save as `scripts/ctm-check.sh` and run it in continuous integration (CI): `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.md src`. The three arguments are your CTM, your RTM and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
 
 ```bash
 #!/usr/bin/env bash

@@ -1,6 +1,6 @@
 # API design template
 
-How to design, describe and check an HTTP API. The description is an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) 3.1 file that people review and tools read.
+How to design, describe and check an HTTP API (application programming interface). The description is an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) 3.1 file that people review and tools read.
 
 **Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [testing](testing.md) · [RTM](rtm.md)
 

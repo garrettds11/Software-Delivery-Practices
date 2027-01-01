@@ -1,6 +1,6 @@
 # CI and tool examples
 
-Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code security template](code-security.md). They are options, not a required stack. Pick one tool for each need, and check its current license, price and support before adopting it.
+Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code security template](code-security.md). CI is continuous integration: each change is built and tested automatically. CD is continuous delivery or deployment: what passes is ready to release, or is released. The examples are options, not a required stack. Pick one tool for each need, and check its current license, price and support before adopting it.
 
 **Related:** delivery sequence phase 4, Plan and set up ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [testing](testing.md) · [code security](code-security.md)
 

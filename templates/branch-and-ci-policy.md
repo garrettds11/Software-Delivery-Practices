@@ -5,7 +5,7 @@
 **What this is not.** It is not the policy of any project, and nobody works from it directly. It informs the drafting of three things:
 
 1. the **agents file** (`AGENTS.md`, `CLAUDE.md` or similar), which people and agents do follow
-2. the **CI setup** (GitHub Actions, another host's pipelines, or local scripts)
+2. the **CI (continuous integration) setup** (GitHub Actions, another host's pipelines, or local scripts)
 3. the **bot cycles** (dependency updates, review bots, coding agents, scheduled jobs)
 
 **How to use it**

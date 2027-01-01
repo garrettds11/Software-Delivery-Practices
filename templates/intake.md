@@ -1,6 +1,6 @@
 # Application intake template
 
-An optional worksheet for picking a starting stack before you write requirements. The answers feed the [PRD](prd.md).
+An optional worksheet for picking a starting stack before you write requirements. The answers feed the [product requirements document (PRD)](prd.md).
 
 **Related:** delivery sequence phase 1, Intake ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [API design](api.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [branch and CI policy](branch-and-ci-policy.md)
 
@@ -51,7 +51,7 @@ The defaults favor a fast first release. Change any of them, and record why.
 
 | ID | Question | Answers | Default |
 |---|---|---|---|
-| IN-13 | Time to first release (MVP)? | 2–4 days, 2–4 weeks, 1–3 months, 6+ months | 2–4 days |
+| IN-13 | Time to first release (minimum viable product, MVP)? | 2–4 days, 2–4 weeks, 1–3 months, 6+ months | 2–4 days |
 | IN-14 | Rank the performance priorities | high throughput, fast cold start, fast UI | High throughput, then fast cold start, then fast UI |
 | IN-15 | Budget for the MVP, after it, and at scale? | very low, moderate, invest | Very low, then moderate, then invest |
 
@@ -96,7 +96,7 @@ These are starting suggestions. Where you depart from one, record the reason. Pi
 |---|---|
 | IN-01 is mobile or both, and IN-03 is offline-first | React Native or Flutter with a local database |
 | IN-02 is must install | React Native or Flutter; Swift or Kotlin if IN-23 needs native components |
-| Anything else | Web app in TypeScript; make it installable (PWA) if IN-01 includes mobile |
+| Anything else | Web app in TypeScript; make it installable (progressive web app, PWA) if IN-01 includes mobile |
 
 | Backend: when IN-04 includes | Suggest | Frameworks | Build tool |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Rust (Actix or Rocket, built with cargo) is an option when the team already know
 | Stage | Suggest |
 |---|---|
 | MVP | Serverless first, then managed services, then self-hosted. Managed databases. For example, on AWS: Lambda, S3, DynamoDB or RDS, CloudFront |
-| Always-on, long-running or heavy work, or scale | Containers (ECS on Fargate, or Kubernetes) with caching and a CDN |
+| Always-on, long-running or heavy work, or scale | Containers (ECS on Fargate, or Kubernetes) with caching and a content delivery network (CDN) |
 
 Check the choice against IN-14: serverless functions have cold starts, and their length varies by runtime.
 
