@@ -23,6 +23,7 @@ GitHub uses one thing, the issue, and tells kinds apart with labels. Jira has a 
 ## Rules
 
 - Every work item has one type.
+- Every work item title starts with the item's own ID: `#12: Export report as CSV` (GitHub), `PROJ-12: Export report as CSV` (Jira). The tracker assigns the ID, so add it to the title right after creating the item.
 - A work item belongs to one group at most. A group holds many work items.
 - A group has a stated goal and is done when its work items are done or moved out.
 - A work item says what is wanted and when it is done. Split it if it does not fit one pull request.
@@ -43,4 +44,4 @@ GitHub uses one thing, the issue, and tells kinds apart with labels. Jira has a 
 
 1. Fill in the "Another system" column: its work item, its way of marking a type and its way of grouping.
 2. If it has no types, use a tag or a title prefix. If it has no groups, use a tag for each group.
-3. When moving, create the groups first, then the work items. Keep each old ID on the new item and update the [RTM](rtm.md).
+3. When moving, create the groups first, then the work items. Put the new ID in each title, keep the old ID in the item's description and update the [RTM](rtm.md).
