@@ -52,3 +52,10 @@ diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 - Each drawing in `diagrams/` without a `.puml` source has a `.yaml` spec for machines. Change the drawing and its spec together.
 - The pipeline, traceability and security SVG files are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
 - After editing a `.puml` file in `diagrams/`, render it again: `plantuml -tsvg diagrams/software-delivery-sequence.puml` or `plantuml -tsvg diagrams/app-planning-process.puml`.
+
+## License
+
+Copyright 2027 garrettds11.
+
+- **Documents and diagrams**, including their YAML and PlantUML sources: [CC BY 4.0](LICENSE). Reuse and adapt them with credit.
+- **Code examples**, meaning code blocks, scripts and configuration samples in the documents, and `.py` files: [MIT](LICENSE-CODE).

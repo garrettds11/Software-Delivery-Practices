@@ -19,6 +19,10 @@ For anything larger than a typo, open a suggestion first. Then fork the reposito
 
 The maintainer decides what is merged.
 
+## License
+
+By contributing, you agree that your documents and diagrams are licensed under [CC BY 4.0](LICENSE) and your code examples under [MIT](LICENSE-CODE).
+
 ## Security
 
 Do not put secrets, personal data or an unfixed vulnerability in an issue or pull request.
