@@ -17,7 +17,17 @@ Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code secur
 
 ## The same quick check in four places
 
-Each one only calls `scripts/quick.sh`, so the project can move between services.
+Each one only calls `scripts/quick.sh`, so the project can move between services. **This repository does not provide that script.** Each project writes its own, with its quick tier from the branch and CI policy. For example, in a Python project:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+ruff format --check .
+ruff check .
+pytest -q
+```
+
+Make it executable before committing: `git add --chmod=+x scripts/quick.sh`.
 
 ### GitHub Actions
 
