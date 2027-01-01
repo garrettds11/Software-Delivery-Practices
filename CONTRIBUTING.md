@@ -6,6 +6,8 @@ Suggestions that improve the flow from request to operation are welcome, from pe
 
 [Open a suggestion](https://github.com/garrettds11/garretts-swdev-bestpractices/issues/new?template=suggestion.yml). Say which phase or file it concerns, what gets in the way and what you would change. One idea per issue.
 
+Still thinking it through, or have a question? Start in [Discussions](https://github.com/garrettds11/garretts-swdev-bestpractices/discussions).
+
 ## Propose a change
 
 For anything larger than a typo, open a suggestion first. Then fork the repository and open a pull request into `main`.
