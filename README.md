@@ -21,14 +21,14 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 ## Starting a new project
 
 1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/app-planning-process.svg) too.
-2. **Run the [application intake](templates/intake.md)**, then **record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
+2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
 ## Make it yours
 
-Copy what you need into your own project and change it: fork the repository, or save single files. Templates are [CC0](LICENSE-TEMPLATES), so no credit is needed. Start with the [application intake](templates/intake.md) (there is a [fill-in tool](https://garrettds11.github.io/Software-Delivery-Practices/templates/intake-tool.html)) and the [PRD](templates/prd.md); each says how to use and adapt it.
+Copy what you need into your own project and change it: fork the repository, or save single files. Templates are [CC0](LICENSE-TEMPLATES), so no credit is needed. The [PRD](templates/prd.md) and [application intake](templates/intake.md) pages each say how to use and adapt them.
 
 ## How it fits together
 

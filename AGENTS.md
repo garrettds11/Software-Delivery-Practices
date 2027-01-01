@@ -21,7 +21,7 @@ If the person wants to suggest an improvement to this material, draft it by foll
 | Write or review code, or set up CI | `templates/code-security.md` and `diagrams/security-finding-lifecycle.yaml` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
 | Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
-For a new project, start with the delivery sequence, then the intake, the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
+For a new project, start with the delivery sequence, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
 
 Each template's **Related** line names its phase in the delivery sequence and the templates that go with it. Follow it when the task reaches further than one row above.
 
