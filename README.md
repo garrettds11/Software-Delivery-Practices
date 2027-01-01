@@ -8,7 +8,8 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 | What | Use it to |
 |---|---|
-| [App planning process](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | Take a request through intake, design and handoff to the first development stage |
+| [Software delivery sequence](planning/software-delivery-sequence.png) ([PlantUML source](planning/software-delivery-sequence.puml)) | See who does what from request to operation |
+| [ITSM intake example](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
@@ -19,7 +20,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 ## Starting a new project
 
-1. **Plan** with the [planning process](planning/app-planning-process.svg). The diagram uses a "Markdown File Library App" as its example request.
+1. **Orient** with the [software delivery sequence](planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
@@ -39,11 +40,11 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 ```
 templates/   PRD, branch/CI policy, RTM, CTM, work tracking, code security and CI examples
   exports/   HTML and PDF copies of the PRD template
-planning/    app planning process (PlantUML source and rendered SVG)
+planning/    delivery sequence and ITSM intake example (PlantUML and renders)
 diagrams/    figures used by the branch and CI policy
 ```
 
 ## Editing
 
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
-- After editing `planning/app-planning-process.puml`, render the SVG again: `plantuml -tsvg planning/app-planning-process.puml`.
+- After editing a `.puml` file in `planning/`, render it again: `plantuml -tpng planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.

@@ -77,7 +77,7 @@ feature   one issue, started from dev    <- the tests of what changes
 - `main` receives only `dev`, and urgent fixes.
 - The heavy tests run once for everything `dev` has collected, not once for each issue.
 - `dev` is merged to `main` often enough that a failure can still be traced to one change.
-- After an urgent fix reaches `main`, it is merged back into `dev` the same day.
+- After an urgent fix reaches `main`, it is merged back into `dev` the same day, with a merge commit and never a squash.
 - `dev` and `main` must keep one history. Never squash `dev` into `main`: the next merge would show old changes as new.
 
 **Branch names:** `feat/{{issue}}-short-name`, `fix/...`, `docs/...`, `chore/...`. Delete a branch once it is merged.

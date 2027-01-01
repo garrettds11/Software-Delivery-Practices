@@ -6,7 +6,7 @@ This is reference material for your work on **another project**. Read it and app
 
 | When you are asked to | Read | Produce, in the target project |
 |---|---|---|
-| Take a new request from idea to first code | `planning/app-planning-process.puml` | Intake summary, PRD, API spec if needed, backlog, repository skeleton |
+| Take a new request from idea to release | `planning/software-delivery-sequence.puml` | The phases and roles, scaled to the project |
 | Write or update requirements | `templates/prd.md` | A PRD |
 | Trace requirements to code and tests | `templates/rtm.md` and `templates/ctm.md` | An RTM and a CTM, updated in the same change as the code |
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
@@ -14,7 +14,7 @@ This is reference material for your work on **another project**. Read it and app
 | Write or review code, or set up CI | `templates/code-security.md` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
 | Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
-For a new project, start with the planning process, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
+For a new project, start with the delivery sequence, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
 
 ## How to apply it
 
@@ -23,9 +23,9 @@ For a new project, start with the planning process, then the PRD, then the branc
 - Fill every `{{DOUBLE_BRACES}}` placeholder from the project or by asking. Do not guess.
 - In the branch and CI policy, keep each default unless an alternate fits better, and record why.
 - The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
-- The planning diagram's "Markdown File Library App" is an example. Follow the phases, not the example's features.
+- `planning/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
 - Do not copy these templates into the target project. The documents you draft from them are its source of truth.
 
 ## Reading order and formats
 
-Use the Markdown and PlantUML files. `templates/exports/`, the SVG and `diagrams/` are renderings for people and add no rules.
+Use the Markdown and PlantUML files. `templates/exports/`, the SVG and PNG files, and `diagrams/` are renderings for people and add no rules.
