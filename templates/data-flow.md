@@ -32,6 +32,17 @@ edges:
 
 Start with one diagram of about ten elements or fewer. Give a complex process its own diagram instead of crowding the first one.
 
+## Drawing tools
+
+Any tool that draws boxes and arrows will do. Keep the flow table as the record, so changing tools loses nothing. Check current support and license before choosing.
+
+| Tool | Good for |
+|---|---|
+| [draw.io (diagrams.net)](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/) | A free editor with a data flow shape library |
+| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Data flows you will threat model in the same tool |
+| Excalidraw | Quick, informal sketches |
+| Lucidchart, Miro, Visio | Teams that already use them |
+
 ## Template
 
 The tables are the record. A drawing is a picture of them.
