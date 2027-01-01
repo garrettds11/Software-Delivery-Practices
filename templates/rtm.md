@@ -2,6 +2,8 @@
 
 Traces each requirement **forward**: where it came from, what builds it and what proves it. Use it with the [code traceability matrix](ctm.md), which traces the other way.
 
+![Traceability map: requirements and code](../diagrams/traceability-map.png)
+
 ## How to use it
 
 - Give every "The system SHALL…" statement in PRD section 7 an ID: `REQ-001`, `REQ-002`, and so on. Never reuse or renumber an ID.

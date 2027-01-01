@@ -2,6 +2,8 @@
 
 The security checks a project needs, and where they sit in the [branch and CI gates](branch-and-ci-policy.md). CI hardening (permissions, pinned actions, secrets given to jobs) is in section 10 of that policy.
 
+![Security finding lifecycle](../diagrams/security-finding-lifecycle.png)
+
 ## Baseline for every project
 
 | Check | Catches | When | GitHub example | Blocks a merge |

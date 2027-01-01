@@ -8,17 +8,15 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 | What | Use it to |
 |---|---|
-| [Traceability map](diagrams/traceability-map.png) ([source](diagrams/traceability-map.puml)) | See how the RTM and CTM link requirements, code and tests |
-| [Security finding lifecycle](diagrams/security-finding-lifecycle.png) ([source](diagrams/security-finding-lifecycle.puml)) | Follow a finding from discovery to closure, with fix times |
 | [Software delivery sequence](planning/software-delivery-sequence.png) ([PlantUML source](planning/software-delivery-sequence.puml)) | See who does what from request to operation |
-| [ITSM intake example](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
 | [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
+| [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
 | [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
 | [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
-| [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
+| [ITSM intake example](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
 
 ## Starting a new project
 
@@ -26,7 +24,6 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
-
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
 ## Default workflow
