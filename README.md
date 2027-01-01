@@ -57,5 +57,6 @@ diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 
 Copyright 2027 garrettds11.
 
-- **Documents and diagrams**, including their YAML and PlantUML sources: [CC BY 4.0](LICENSE). Reuse and adapt them with credit.
-- **Code examples**, meaning code blocks, scripts and configuration samples in the documents, and `.py` files: [MIT](LICENSE-CODE).
+- **Templates** in `templates/`, including their exports and fill-in text: [CC0 1.0](LICENSE-TEMPLATES). Fill them in and reuse them with no credit needed.
+- **Other documents and diagrams**, including their YAML and PlantUML sources: [CC BY 4.0](LICENSE). Reuse and adapt them with credit.
+- **Code examples**, meaning code blocks, scripts and configuration samples, including those inside templates, and `.py` files: [MIT](LICENSE-CODE).
