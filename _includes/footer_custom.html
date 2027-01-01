@@ -45,3 +45,15 @@
   here.parentNode.appendChild(list);
 })();
 </script>
+<script>
+// GitHub, PDF and stand-alone HTML pages open in a new tab, so the reader keeps their place.
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    if (a.hasAttribute('download') || /\.zip$/i.test(a.pathname)) return;
+    if (a.hostname === 'github.com' || /\.pdf$|\/exports\/[^\/]+\.html$|\/intake-tool\.html$/i.test(a.pathname)) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
+  });
+});
+</script>
