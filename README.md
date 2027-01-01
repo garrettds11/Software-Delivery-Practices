@@ -12,7 +12,7 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/g
 
 | Phase | Use | To |
 |---|---|---|
-| 1. Intake | [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | See a ticket-based intake, if you use one |
+| 1. Intake | [Application intake](templates/intake.md) · [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | Decide what to build and pick a starting stack; see ticket-based intake if you use it |
 | 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
 | 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) · [API design](templates/api.md) | Show where data moves, what can go wrong and how systems call each other |
 | 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
@@ -21,7 +21,7 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/g
 ## Starting a new project
 
 1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) too.
-2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
+2. **Run the [application intake](templates/intake.md)**, then **record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
@@ -41,7 +41,7 @@ People can read the drawings; agents can read the text source beside each one in
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, data flow, threat model, API design, testing, security, CI examples, RTM, CTM and work tracking
+templates/   intake, PRD, branch/CI policy, data flow, threat model, API design, testing, security, CI examples, RTM, CTM and work tracking
   exports/   HTML and PDF copies of the PRD template
 diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 ```
