@@ -2,6 +2,8 @@
 
 Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in [PRD](prd.md) section 6.2.
 
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [threat model](threat-model.md)
+
 ## How to draw one
 
 1. List the **external entities**: people and systems you do not control.

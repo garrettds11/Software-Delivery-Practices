@@ -2,6 +2,8 @@
 
 Finds what can go wrong before it is built. Use it when the project handles money, personal data or access for others. Fix times and security checks are in the [code security template](code-security.md).
 
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [data flow](data-flow.md) · [code security](code-security.md) · [work tracking](work-tracking.md) · [testing](testing.md)
+
 ## Steps
 
 1. Draw the [data flow](data-flow.md).

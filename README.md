@@ -39,6 +39,8 @@ Build and Integrate follow `feature` → `dev` → `main`. Each issue gets its o
 
 More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) · [security findings](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg) · [feature into dev](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png) · [dev into main](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png) · [where tests run](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png) · [urgent fix](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
 
+People can read the drawings; agents can read the text source beside each one (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)) in `diagrams/` (PlantUML or YAML). Each template starts with a **Related** line that links its delivery phase and companion templates.
+
 ## Layout
 
 ```

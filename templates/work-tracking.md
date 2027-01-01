@@ -2,6 +2,8 @@
 
 Two things to track, in any system: **work items** and the **groups** that hold them.
 
+**Related:** delivery sequence phases 1, Intake, and 4, Plan ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [RTM](rtm.md) · [branch and CI policy](branch-and-ci-policy.md)
+
 ## Terms
 
 | Framework term | Means | GitHub | Jira | Another system |
