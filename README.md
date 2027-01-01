@@ -8,7 +8,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 | What | Use it to |
 |---|---|
-| [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.puml)) | See who does what from request to operation |
+| [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.puml)) | See who does what from request to operation |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Testing template](templates/testing.md) | Write unit tests and decide what to cover, with working examples |
@@ -21,7 +21,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 ## Starting a new project
 
-1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.png). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.svg) too.
+1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/software-delivery-sequence.svg). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/planning/app-planning-process.svg) too.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
@@ -51,4 +51,4 @@ diagrams/    pipeline, branch, traceability and security diagrams
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
 - Each drawing in `diagrams/` has a `.yaml` spec for machines. Change the drawing and its spec together.
 - The SVG files in `diagrams/` are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
-- After editing a `.puml` file in `planning/`, render it again: `plantuml -tpng planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.
+- After editing a `.puml` file in `planning/`, render it again: `plantuml -tsvg planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.
