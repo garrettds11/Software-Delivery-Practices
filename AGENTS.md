@@ -12,6 +12,7 @@ This is reference material for your work on **another project**. Read it and app
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` | An agents file, CI setup and bot cycles, as its section 11 describes |
 | Write or review code, or set up CI | `templates/code-security.md` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
+| Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
 For a new project, start with the planning process, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
 

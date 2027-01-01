@@ -12,6 +12,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [PRD template](templates/prd.md) ([HTML](templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
+| [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
 | [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
 | [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
 | [Work tracking framework](templates/work-tracking.md) | Organize work items and groups in GitHub, Jira or another tracker |
@@ -36,7 +37,7 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, RTM, CTM, work tracking and code security templates
+templates/   PRD, branch/CI policy, RTM, CTM, work tracking, code security and CI examples
   exports/   HTML and PDF copies of the PRD template
 planning/    app planning process (PlantUML source and rendered SVG)
 diagrams/    figures used by the branch and CI policy
