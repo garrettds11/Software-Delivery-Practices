@@ -6,7 +6,7 @@ kramdown:
   input: GFM
 
 aux_links:
-  GitHub: https://github.com/garrettds11/garretts-swdev-bestpractices
+  GitHub: https://github.com/garrettds11/Software-Delivery-Practices
 
 plugins:
   - jekyll-optional-front-matter

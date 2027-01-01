@@ -2,11 +2,11 @@
 
 Traces each requirement **forward**: where it came from, what builds it and what proves it. Use it with the [code traceability matrix](ctm.md), which traces the other way.
 
-[![Traceability map: requirements and code](../diagrams/traceability-map.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg)
+[![Traceability map: requirements and code](../diagrams/traceability-map.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/traceability-map.svg)
 
 Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 
-**Related:** delivery sequence phases 2 (start it), then 4, 5 and 7 ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [CTM](ctm.md) · [testing](testing.md) · [work tracking](work-tracking.md)
+**Related:** delivery sequence phases 2 (start it), then 4, 5 and 7 ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [CTM](ctm.md) · [testing](testing.md) · [work tracking](work-tracking.md)
 
 ## How to use it
 

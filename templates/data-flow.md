@@ -2,7 +2,7 @@
 
 Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in [PRD](prd.md) section 6.2.
 
-**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [threat model](threat-model.md) · [API design](api.md)
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [threat model](threat-model.md) · [API design](api.md)
 
 ## How to draw one
 
@@ -63,7 +63,7 @@ The tables are the record. A drawing is a picture of them.
 
 ### Password reset
 
-[![Data flow diagram: password reset](../diagrams/data-flow-password-reset.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-password-reset.svg)
+[![Data flow diagram: password reset](../diagrams/data-flow-password-reset.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/data-flow-password-reset.svg)
 
 | Element | Type | Inside the boundary? |
 |---|---|---|
@@ -87,7 +87,7 @@ Spec: [`data-flow-password-reset.yaml`](../diagrams/data-flow-password-reset.yam
 
 The web app checks the password, starts a session and ends it.
 
-[![Data flow diagram: sign-in and sign-out](../diagrams/data-flow-sign-in.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-sign-in.svg)
+[![Data flow diagram: sign-in and sign-out](../diagrams/data-flow-sign-in.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/data-flow-sign-in.svg)
 
 | Flow | From | To | Data | Sensitivity | Protection |
 |---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Spec: [`data-flow-sign-in.yaml`](../diagrams/data-flow-sign-in.yaml).
 
 A signed-in user adds an authenticator app. MFA turns on only after a code checks out.
 
-[![Data flow diagram: mfa enrollment](../diagrams/data-flow-mfa-enrollment.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-mfa-enrollment.svg)
+[![Data flow diagram: mfa enrollment](../diagrams/data-flow-mfa-enrollment.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/data-flow-mfa-enrollment.svg)
 
 | Flow | From | To | Data | Sensitivity | Protection |
 |---|---|---|---|---|---|

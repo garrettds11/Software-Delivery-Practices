@@ -2,11 +2,11 @@
 
 The security checks a project needs, and where they sit in the [branch and CI gates](branch-and-ci-policy.md). CI hardening (permissions, pinned actions, secrets given to jobs) is in section 10 of that policy.
 
-[![Security finding lifecycle](../diagrams/security-finding-lifecycle.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg)
+[![Security finding lifecycle](../diagrams/security-finding-lifecycle.svg)](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/security-finding-lifecycle.svg)
 
 Spec for agents: [`security-finding-lifecycle.yaml`](../diagrams/security-finding-lifecycle.yaml).
 
-**Related:** delivery sequence phases 4 to 6, and 8, Operate ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [threat model](threat-model.md) · [CI and tool examples](ci-and-tool-examples.md) · [RTM](rtm.md)
+**Related:** delivery sequence phases 4 to 6, and 8, Operate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [threat model](threat-model.md) · [CI and tool examples](ci-and-tool-examples.md) · [RTM](rtm.md)
 
 ## Baseline for every project
 

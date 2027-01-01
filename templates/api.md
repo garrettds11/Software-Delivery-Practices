@@ -2,12 +2,12 @@
 
 How to design, describe and check an HTTP API. The description is an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) 3.1 file that people review and tools read.
 
-**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [testing](testing.md) · [RTM](rtm.md)
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [testing](testing.md) · [RTM](rtm.md)
 
 ## Start from the description
 
 - Write or change `openapi.yaml` before the code, and review it in the same pull request.
-- Copy the [starter file](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/openapi-starter.yaml). It is a working example: replace its paths, schemas and values.
+- Copy the [starter file](https://garrettds11.github.io/Software-Delivery-Practices/templates/openapi-starter.yaml). It is a working example: replace its paths, schemas and values.
 - Keep one file per API in the repository. It is the source of truth; generate reference pages and clients from it.
 - OpenAPI 3.2 is newer and accepts 3.1 files. Move to it when every tool you use supports it.
 

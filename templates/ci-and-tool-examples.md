@@ -2,7 +2,7 @@
 
 Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code security template](code-security.md). They are options, not a required stack. Pick one tool for each need, and check its current license, price and support before adopting it.
 
-**Related:** delivery sequence phase 4, Plan and set up ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [testing](testing.md) · [code security](code-security.md)
+**Related:** delivery sequence phase 4, Plan and set up ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [testing](testing.md) · [code security](code-security.md)
 
 ## CI services
 
