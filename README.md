@@ -2,6 +2,8 @@
 
 Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
 
+AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
+
 ## Contents
 
 | What | Use it to |

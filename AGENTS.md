@@ -1,0 +1,27 @@
+# Using this repository
+
+This is reference material for your work on **another project**. Read it and apply it there. Do not edit, commit to or add files to this repository.
+
+## What to use, and when
+
+| When you are asked to | Read | Produce, in the target project |
+|---|---|---|
+| Take a new request from idea to first code | `planning/app-planning-process.puml` | Intake summary, PRD, API spec if needed, backlog, repository skeleton |
+| Write or update requirements | `templates/prd.md` | A PRD |
+| Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` | An agents file, CI setup and bot cycles, as its section 11 describes |
+
+For a new project, go through them in that order.
+
+## How to apply it
+
+- The target project's own rules and the person's instructions come first. Where they differ from this material, follow them and say so.
+- These are starting points. Copy only what applies; leave out empty sections and unused options.
+- Fill every `{{DOUBLE_BRACES}}` placeholder from the project or by asking. Do not guess.
+- In the branch and CI policy, keep each default unless an alternate fits better, and record why.
+- The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
+- The planning diagram's "Markdown File Library App" is an example. Follow the phases, not the example's features.
+- Do not copy these templates into the target project. The documents you draft from them are its source of truth.
+
+## Reading order and formats
+
+Use the Markdown and PlantUML files. `templates/exports/`, the SVG and `diagrams/` are renderings for people and add no rules.
