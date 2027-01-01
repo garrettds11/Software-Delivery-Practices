@@ -13,12 +13,14 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
 | [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
+| [Work tracking framework](templates/work-tracking.md) | Organize work in GitHub issues and milestones, and extend it to Jira features and epics |
 
 ## Starting a new project
 
 1. **Plan** with the [planning process](planning/app-planning-process.svg). The diagram uses a "Markdown File Library App" as its example request.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project.
+   Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
@@ -33,7 +35,7 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, RTM and CTM templates
+templates/   PRD, branch/CI policy, RTM, CTM and work tracking templates
   exports/   HTML and PDF copies of the PRD template
 planning/    app planning process (PlantUML source and rendered SVG)
 diagrams/    figures used by the branch and CI policy
