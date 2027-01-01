@@ -31,4 +31,4 @@ For a new project, start with the delivery sequence, then the PRD, then the bran
 
 ## Reading order and formats
 
-Use the Markdown, PlantUML and YAML files; you do not need the images. Each drawing in `diagrams/` that has no `.puml` source has a `.yaml` file of the same name listing its nodes and edges. Where one differs from a template, the template wins. `templates/exports/`, SVG and PNG files are for people.
+Use the Markdown, PlantUML and YAML files; you do not need the images. Each drawing in `diagrams/` that has no `.puml` source has a `.yaml` file of the same name listing its nodes and edges, or its threats. Where one differs from a template, the template wins. `templates/exports/`, SVG and PNG files are for people.

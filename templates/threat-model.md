@@ -6,7 +6,7 @@ Finds what can go wrong before it is built. Use it when the project handles mone
 
 1. Draw the [data flow](data-flow.md).
 2. For each flow that crosses a trust boundary, and for each data store and process, ask the six questions below.
-3. Record each real threat with a severity and a response.
+3. Record each real threat with a severity and a response, and mark it on a copy of the data flow. The table is the record; the drawing shows where the risk sits.
 4. Turn each fix into a work item and a test.
 5. Update the model when you add an external entity, a data store or a flow across a boundary.
 
@@ -29,13 +29,26 @@ Finds what can go wrong before it is built. Use it when the project handles mone
 
 Only a person may accept a risk. An accepted risk has a reason, an owner and a review date. Do not put an unfixed vulnerability in a public repository or work item.
 
+## Tools
+
+A tool can draw the model and suggest threats. The table above is enough without one. Check current support and license before choosing.
+
+| Tool | How you work |
+|---|---|
+| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Draw the data flow and list threats on it, in a free web or desktop app |
+| Microsoft Threat Modeling Tool | Draw and generate threats, on Windows |
+| OWASP pytm | Describe the system in Python; it generates the diagram and threats |
+| Threagile | Describe the system in YAML; it applies risk rules |
+
 ## Worked examples
 
 ### Password reset
 
 For the password reset data flow. The severities are examples.
 
-[![Data flow diagram: password reset](../diagrams/data-flow-password-reset.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-password-reset.svg)
+[![Threat model diagram: password reset](../diagrams/threat-model-password-reset.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-password-reset.svg)
+
+Spec: [`threat-model-password-reset.yaml`](../diagrams/threat-model-password-reset.yaml).
 
 | ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
 |---|---|---|---|---|---|---|
@@ -50,6 +63,10 @@ For the password reset data flow. The severities are examples.
 
 For the [sign-in data flow](data-flow.md#sign-in-and-sign-out).
 
+[![Threat model diagram: sign-in and sign-out](../diagrams/threat-model-sign-in.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-sign-in.svg)
+
+Spec: [`threat-model-sign-in.yaml`](../diagrams/threat-model-sign-in.yaml).
+
 | ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
 |---|---|---|---|---|---|---|
 | T1 | F1 | Spoofing | Passwords are guessed or reused from another breach | High | fix | Limit attempts and offer MFA |
@@ -59,6 +76,10 @@ For the [sign-in data flow](data-flow.md#sign-in-and-sign-out).
 ### MFA enrollment
 
 For the [enrollment data flow](data-flow.md#mfa-enrollment).
+
+[![Threat model diagram: MFA enrollment](../diagrams/threat-model-mfa-enrollment.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/threat-model-mfa-enrollment.svg)
+
+Spec: [`threat-model-mfa-enrollment.yaml`](../diagrams/threat-model-mfa-enrollment.yaml).
 
 | ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
 |---|---|---|---|---|---|---|
