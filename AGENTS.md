@@ -6,7 +6,7 @@ This is reference material for your work on **another project**. Read it and app
 
 | When you are asked to | Read | Produce, in the target project |
 |---|---|---|
-| Take a new request from idea to release | `planning/software-delivery-sequence.puml` | The phases and roles, scaled to the project |
+| Take a new request from idea to release | `diagrams/software-delivery-sequence.puml` | The phases and roles, scaled to the project |
 | Write or update requirements | `templates/prd.md` | A PRD |
 | Trace requirements to code and tests | `templates/rtm.md` and `templates/ctm.md` | An RTM and a CTM, updated in the same change as the code |
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
@@ -24,9 +24,9 @@ For a new project, start with the delivery sequence, then the PRD, then the bran
 - Fill every `{{DOUBLE_BRACES}}` placeholder from the project or by asking. Do not guess.
 - In the branch and CI policy, keep each default unless an alternate fits better, and record why.
 - The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
-- `planning/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
+- `diagrams/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
 - Do not copy these templates into the target project. The documents you draft from them are its source of truth.
 
 ## Reading order and formats
 
-Use the Markdown, PlantUML and YAML files; you do not need the images. Each drawing in `diagrams/` has a `.yaml` file of the same name listing its nodes and edges. Where one differs from a template, the template wins. `templates/exports/`, SVG and PNG files are for people.
+Use the Markdown, PlantUML and YAML files; you do not need the images. Each drawing in `diagrams/` that has no `.puml` source has a `.yaml` file of the same name listing its nodes and edges. Where one differs from a template, the template wins. `templates/exports/`, SVG and PNG files are for people.
