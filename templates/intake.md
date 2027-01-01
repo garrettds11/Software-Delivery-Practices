@@ -120,7 +120,7 @@ Check the choice against IN-14: serverless functions have cold starts, and their
 
 ## Results
 
-Write these down, then carry them into the PRD (users in section 1, features in section 5, constraints in section 8).
+Write these down, then carry them into the PRD (users in section 1, features in section 5, constraints in section 7).
 
 - Client runtime and framework
 - Backend runtime, framework and build tool

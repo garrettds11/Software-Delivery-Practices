@@ -9,8 +9,8 @@
 ## **How to use it**
 
 1. **Get your own copy:** <a href="prd.md" download>download the Markdown</a> into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
-2. **Fill it in.** If you used the optional [application intake](intake.md), its answers cover users (section 1), features (5) and constraints (8).
-3. **Number the requirements** in section 7 (`REQ-001`, `REQ-002`) and trace them in the [RTM](rtm.md).
+2. **Fill it in.** If you used the optional [application intake](intake.md), its answers cover users (section 1), features (5) and constraints (7).
+3. **Number the requirements** in section 6 (`REQ-001`, `REQ-002`) and trace them in the [RTM](rtm.md).
 4. **Make it yours:** add, drop or rename sections to fit the project. Mark what you do not know yet as open instead of guessing.
 
 ---
@@ -22,9 +22,9 @@
 * [3. Goals & Non-Goals](#3-goals--non-goals)
 * [4. Users & Use Cases](#4-users--use-cases)
 * [5. Product Features (As-Is)](#5-product-features-as-is)
-* [6. Architecture (As-Is)](#6-architecture-as-is)
-* [7. Requirements (As-Is Behavior)](#7-requirements-as-is-behavior)
-* [8. Technical Constraints](#8-technical-constraints)
+* [6. Requirements (As-Is Behavior)](#6-requirements-as-is-behavior)
+* [7. Technical Constraints](#7-technical-constraints)
+* [8. Architecture (As-Is)](#8-architecture-as-is)
 * [9. Risks & Issues](#9-risks--issues)
 * [10. Future Considerations (Out of Scope)](#10-future-considerations-out-of-scope)
 
@@ -85,17 +85,7 @@ What is explicitly **not** in scope right now.
 
 ---
 
-## **6. Architecture (As-Is)**
-
-### **6.1 System Diagram (Text Description or Diagram)**
-
-### **6.2 Data Flow**
-
-### **6.3 Dependencies**
-
----
-
-## **7. Requirements (As-Is Behavior)**
+## **6. Requirements (As-Is Behavior)**
 
 This section captures EXACT required behavior for the current build.
 
@@ -103,7 +93,17 @@ Must be written as “The system SHALL…”
 
 ---
 
-## **8. Technical Constraints**
+## **7. Technical Constraints**
+
+---
+
+## **8. Architecture (As-Is)**
+
+### **8.1 System Diagram (Text Description or Diagram)**
+
+### **8.2 Data Flow**
+
+### **8.3 Dependencies**
 
 ---
 
