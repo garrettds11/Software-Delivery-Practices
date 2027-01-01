@@ -1,0 +1,57 @@
+title: Software Delivery Practices
+description: Templates and diagrams for taking software from request to operation
+theme: just-the-docs
+markdown: kramdown
+kramdown:
+  input: GFM
+
+aux_links:
+  GitHub: https://github.com/garrettds11/garretts-swdev-bestpractices
+
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+
+# The front matter plugin skips CONTRIBUTING.md unless it is named here.
+include:
+  - CONTRIBUTING.md
+
+exclude:
+  - planning
+  - vendor
+
+# Titles and menu order live here so the Markdown files stay free of front matter.
+# render_with_liquid: false keeps {{PLACEHOLDERS}} as written. It is set only for the
+# Markdown files, because the theme's stylesheets need Liquid.
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+  - scope: {path: "templates"}
+    values: {render_with_liquid: false}
+  - scope: {path: "README.md"}
+    values: {render_with_liquid: false, title: Home, nav_order: 1}
+  - scope: {path: "templates/prd.md"}
+    values: {title: "Product requirements (PRD)", nav_order: 2}
+  - scope: {path: "templates/rtm.md"}
+    values: {title: "Requirements traceability (RTM)", nav_order: 3}
+  - scope: {path: "templates/data-flow.md"}
+    values: {title: "Data flow", nav_order: 4}
+  - scope: {path: "templates/threat-model.md"}
+    values: {title: "Threat model", nav_order: 5}
+  - scope: {path: "templates/work-tracking.md"}
+    values: {title: "Work tracking", nav_order: 6}
+  - scope: {path: "templates/branch-and-ci-policy.md"}
+    values: {title: "Branch and CI policy", nav_order: 7}
+  - scope: {path: "templates/code-security.md"}
+    values: {title: "Code security", nav_order: 8}
+  - scope: {path: "templates/ci-and-tool-examples.md"}
+    values: {title: "CI and tool examples", nav_order: 9}
+  - scope: {path: "templates/testing.md"}
+    values: {title: "Testing", nav_order: 10}
+  - scope: {path: "templates/ctm.md"}
+    values: {title: "Code traceability (CTM)", nav_order: 11}
+  - scope: {path: "AGENTS.md"}
+    values: {render_with_liquid: false, title: "For AI agents", nav_order: 12}
+  - scope: {path: "CONTRIBUTING.md"}
+    values: {render_with_liquid: false, title: "Contributing", nav_order: 13}
