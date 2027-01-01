@@ -9,7 +9,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | What | Use it to |
 |---|---|
 | [App planning process](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | Take a request through intake, design and handoff to the first development stage |
-| [PRD template](templates/prd.md) ([HTML](templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
+| [Product requirements document](templates/prd.md) (PRD) ([HTML](templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
 | [CI and tool examples](templates/ci-and-tool-examples.md) | Compare CI services and tools, with sample quick-check configurations |
