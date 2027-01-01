@@ -29,11 +29,13 @@ Finds what can go wrong before it is built. Use it when the project handles mone
 
 Only a person may accept a risk. An accepted risk has a reason, an owner and a review date. Do not put an unfixed vulnerability in a public repository or work item.
 
-## Worked example
+## Worked examples
+
+### Password reset
 
 For the password reset data flow. The severities are examples.
 
-[![Data flow diagram: password reset](../diagrams/data-flow-example.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-example.svg)
+[![Data flow diagram: password reset](../diagrams/data-flow-password-reset.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/data-flow-password-reset.svg)
 
 | ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
 |---|---|---|---|---|---|---|
@@ -43,3 +45,23 @@ For the password reset data flow. The severities are examples.
 | T4 | Account database | Information disclosure | A copied database gives usable reset tokens | High | fix | Store only a hash of the token |
 | T5 | F4 | Spoofing | A forged request header makes the link point to another site | High | fix | Build the link from a configured address |
 | T6 | Web app | Repudiation | Nobody can tell when or from where a password changed | Low | fix | Log the event, never the token or password |
+
+### Sign-in and sign-out
+
+For the [sign-in data flow](data-flow.md#sign-in-and-sign-out).
+
+| ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
+|---|---|---|---|---|---|---|
+| T1 | F1 | Spoofing | Passwords are guessed or reused from another breach | High | fix | Limit attempts and offer MFA |
+| T2 | F4 | Elevation of privilege | A stolen or planted session ID gives access | High | fix | New ID at sign-in, protected cookie, expiry |
+| T3 | F5 | Spoofing | Signing out clears the cookie but the session still works | Medium | fix | Delete the session on the server |
+
+### MFA enrollment
+
+For the [enrollment data flow](data-flow.md#mfa-enrollment).
+
+| ID | Flow or element | Category | What can go wrong | Severity | Response | Control |
+|---|---|---|---|---|---|---|
+| T1 | F1 | Elevation of privilege | Someone with a stolen session adds their own authenticator | High | fix | Ask for the password again and email the owner |
+| T2 | Account database | Information disclosure | A copied database reveals authenticator secrets | High | fix | Encrypt secrets with a key kept elsewhere |
+| T3 | F6 | Spoofing | A one-time code is guessed | Medium | fix | Limit attempts |

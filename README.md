@@ -11,7 +11,7 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [Software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.puml)) | See who does what from request to operation |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
-| [Data flow template](templates/data-flow.md) | Show what data moves where, with a worked example |
+| [Data flow template](templates/data-flow.md) | Show what data moves where, with three worked examples |
 | [Threat model template](templates/threat-model.md) | Find what can go wrong in a design, and decide what to do |
 | [Testing template](templates/testing.md) | Write unit tests and decide what to cover, with working examples |
 | [Code security template](templates/code-security.md) | Choose security checks, merge blockers and fix times |
