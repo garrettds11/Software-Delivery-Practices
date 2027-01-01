@@ -11,12 +11,16 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 | [App planning process](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | Take a request through intake, design and handoff to the first development stage |
 | [PRD template](templates/prd.md) ([HTML](templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
 | [Branch and CI policy template](templates/branch-and-ci-policy.md) | Decide the branch model, merge gates, test tiers, CI runners and rules for bots and AI agents |
+| [Requirements traceability matrix](templates/rtm.md) (RTM) | Follow each requirement to its design, code, tests and status |
+| [Code traceability matrix](templates/ctm.md) (CTM) | Follow each part of the code back to its requirements and tests |
 
 ## Starting a new project
 
 1. **Plan** with the [planning process](planning/app-planning-process.svg). The diagram uses a "Markdown File Library App" as its example request.
 2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
 3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project.
+
+4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
 ## Default workflow
 
@@ -29,7 +33,7 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 ## Layout
 
 ```
-templates/   PRD and branch/CI policy templates
+templates/   PRD, branch/CI policy, RTM and CTM templates
   exports/   HTML and PDF copies of the PRD template
 planning/    app planning process (PlantUML source and rendered SVG)
 diagrams/    figures used by the branch and CI policy

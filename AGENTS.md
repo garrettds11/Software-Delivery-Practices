@@ -8,9 +8,10 @@ This is reference material for your work on **another project**. Read it and app
 |---|---|---|
 | Take a new request from idea to first code | `planning/app-planning-process.puml` | Intake summary, PRD, API spec if needed, backlog, repository skeleton |
 | Write or update requirements | `templates/prd.md` | A PRD |
+| Trace requirements to code and tests | `templates/rtm.md` and `templates/ctm.md` | An RTM and a CTM, updated in the same change as the code |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` | An agents file, CI setup and bot cycles, as its section 11 describes |
 
-For a new project, go through them in that order.
+For a new project, start with the planning process, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
 
 ## How to apply it
 

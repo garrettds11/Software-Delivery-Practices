@@ -1,0 +1,23 @@
+# Requirements Traceability Matrix (RTM) template
+
+Traces each requirement **forward**: where it came from, what builds it and what proves it. Use it with the [code traceability matrix](ctm.md), which traces the other way.
+
+## How to use it
+
+- Give every "The system SHALL…" statement in PRD section 7 an ID: `REQ-001`, `REQ-002`, and so on. Never reuse or renumber an ID.
+- Add the row when the requirement is written. Fill the other columns as the work happens, in the same change.
+- A requirement that is dropped stays, with status `Dropped` and the reason.
+
+## Matrix
+
+| ID | Requirement | Source | Design | Issue | Code | Tests | Status |
+|---|---|---|---|---|---|---|---|
+| REQ-{{NNN}} | The system SHALL {{behavior}} | {{PRD section, ticket or person}} | {{design doc, API operation or ADR}} | {{#N}} | {{module or path}} | {{test names or IDs}} | {{status}} |
+
+**Status:** `Proposed`, `Approved`, `In progress`, `Implemented`, `Verified`, `Dropped`. `Verified` means its tests passed on the commit being released.
+
+## Check before a release
+
+- [ ] Every approved requirement in this release has code and at least one test, or a written reason why not
+- [ ] Every requirement marked `Verified` has a passing result on the release commit
+- [ ] Every requirement has a source
