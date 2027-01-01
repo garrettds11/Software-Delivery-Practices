@@ -17,34 +17,53 @@ Examples for the [branch and CI policy](branch-and-ci-policy.md) and [code secur
 
 ## The same quick check in four places
 
-Each one only calls `scripts/quick.sh`, so the project can move between services. **This repository does not provide that script.** Each project writes its own, with its quick tier from the branch and CI policy. For example, in a Python project:
+Each one only calls `scripts/quick.sh`, so the project can move between services. Change only the `{{DOUBLE_BRACES}}` values and leave the fields as they are.
+
+| Value | Put in it | Example |
+|---|---|---|
+| `{{BRANCH}}` | The branch pull requests go into | `dev` |
+| `{{MINUTES}}` | Time limit, a number | `10` |
+| `{{RUNNER}}` | GitHub runner, Linux | `ubuntu-latest` |
+| `{{CHECKOUT_SHA}}` | Full commit of the `actions/checkout` release you chose | 40 characters |
+| `{{IMAGE}}` | GitLab container image with your language and bash | `python:3.12` |
+| `{{VM_IMAGE}}` | Azure machine image, Linux | `ubuntu-latest` |
+| `{{AGENT_LABEL}}` | Label of a Linux Jenkins agent with Python 3 and `venv` | `linux` |
+
+### The script each one calls
+
+**This repository does not provide `scripts/quick.sh`.** Add it to your project. It installs its own tools, so the CI files need no install step. This one is for Python on Linux or macOS, with at least one test and any dependencies listed in `requirements.txt`:
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 -m venv .venv
+. .venv/bin/activate
+pip install --quiet ruff pytest
+if [ -f requirements.txt ]; then pip install --quiet -r requirements.txt; fi
 ruff format --check .
 ruff check .
-pytest -q
+python -m pytest -q
 ```
 
-Make it executable before committing: `git add --chmod=+x scripts/quick.sh`.
+Make it executable before committing (`git add --chmod=+x scripts/quick.sh`) and add `.venv/` to `.gitignore`. For another language, replace the lines after `cd` with its install, lint and test commands, and choose matching machines or images.
 
 ### GitHub Actions
 
 ```yaml
 on:
   pull_request:
-    branches: [dev]
+    branches: ["{{BRANCH}}"]
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 jobs:
   quick:
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: "{{RUNNER}}"
+    timeout-minutes: {{MINUTES}}
     steps:
-      - uses: actions/checkout@FULL_COMMIT_SHA
+      - uses: actions/checkout@{{CHECKOUT_SHA}}
       - run: ./scripts/quick.sh
 ```
 
@@ -52,9 +71,10 @@ jobs:
 
 ```yaml
 quick:
+  image: "{{IMAGE}}"
   rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "dev" && $CI_MERGE_REQUEST_TITLE !~ /^Draft:/
-  timeout: 10m
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "{{BRANCH}}" && $CI_MERGE_REQUEST_TITLE !~ /^Draft:/
+  timeout: {{MINUTES}}m
   script:
     - ./scripts/quick.sh
 ```
@@ -67,13 +87,13 @@ For code in GitHub or Bitbucket. Azure Repos ignores `pr:` and uses a branch pol
 trigger: none
 pr:
   branches:
-    include: [dev]
+    include: ["{{BRANCH}}"]
   drafts: false
 pool:
-  vmImage: ubuntu-latest
+  vmImage: "{{VM_IMAGE}}"
 jobs:
   - job: quick
-    timeoutInMinutes: 10
+    timeoutInMinutes: "{{MINUTES}}"
     steps:
       - script: ./scripts/quick.sh
 ```
@@ -82,11 +102,11 @@ jobs:
 
 ```groovy
 pipeline {
-  agent any
-  options { timeout(time: 10, unit: 'MINUTES') }
+  agent { label '{{AGENT_LABEL}}' }
+  options { timeout(time: {{MINUTES}}, unit: 'MINUTES') }
   stages {
     stage('Quick checks') {
-      when { changeRequest target: 'dev' }
+      when { changeRequest target: '{{BRANCH}}' }
       steps { sh './scripts/quick.sh' }
     }
   }
