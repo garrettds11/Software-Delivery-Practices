@@ -34,14 +34,14 @@ Start with one diagram of about ten elements or fewer. Give a complex process it
 
 ## Drawing tools
 
-Any tool that draws boxes and arrows will do. Keep the flow table as the record, so changing tools loses nothing. Check current support and license before choosing.
+Any tool that draws boxes and arrows will do. Keep the flow table as the record, so changing tools loses nothing. Check current support and license before choosing. The last column says whether an AI agent or script can work with the tool without its graphical editor.
 
-| Tool | Good for |
-|---|---|
-| [draw.io (diagrams.net)](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/) | A free editor with a data flow shape library |
-| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Data flows you will threat model in the same tool |
-| Excalidraw | Quick, informal sketches |
-| Lucidchart, Miro, Visio | Teams that already use them |
+| Tool | Good for | Agent can drive it |
+|---|---|---|
+| [draw.io (diagrams.net)](https://www.drawio.com/docs/diagram-types/data-flow-diagrams/) | A free editor with a data flow shape library | Partly: edit the XML file; export needs the desktop app |
+| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Data flows you will threat model in the same tool | Partly: edit the JSON model; command line exports a PDF |
+| Excalidraw | Quick, informal sketches | Partly: edit the JSON file; scripted export needs a third-party tool |
+| Lucidchart, Miro, Visio | Teams that already use them | Not checked |
 
 ## Template
 

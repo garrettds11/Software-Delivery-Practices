@@ -31,14 +31,26 @@ Only a person may accept a risk. An accepted risk has a reason, an owner and a r
 
 ## Tools
 
-A tool can draw the model and suggest threats. The table above is enough without one. Check current support and license before choosing.
+A tool can draw the model and suggest threats. The table above is enough without one. Check current support and license before choosing. The last column says whether an AI agent or script can work with the tool without its graphical editor.
 
-| Tool | How you work |
-|---|---|
-| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Draw the data flow and list threats on it, in a free web or desktop app |
-| Microsoft Threat Modeling Tool | Draw and generate threats, on Windows |
-| OWASP pytm | Describe the system in Python; it generates the diagram and threats |
-| Threagile | Describe the system in YAML; it applies risk rules |
+| Tool | How you work | Agent can drive it |
+|---|---|---|
+| [OWASP Threat Dragon](https://owasp.org/projects/threat-dragon) | Draw the data flow and list threats on it, in a free web or desktop app | Partly: edit the JSON model; command line exports a PDF |
+| Microsoft Threat Modeling Tool | Draw and generate threats, on Windows | Not checked |
+| OWASP pytm | Describe the system in Python; it generates the diagram and threats | Yes: see the starter below |
+| Threagile | Describe the system in YAML; it applies risk rules | Yes: command line or Docker (not tested here) |
+
+### pytm starter
+
+[`threat-model-password-reset.py`](../diagrams/threat-model-password-reset.py) is the password reset data flow below, written for pytm. From the `diagrams` folder, on Linux or macOS with [Graphviz](https://graphviz.org/) installed:
+
+```sh
+pip install pytm==1.4.1
+python3 threat-model-password-reset.py --dfd | dot -Tpng -o dfd.png
+python3 threat-model-password-reset.py --json findings.json
+```
+
+pytm's findings are candidates, not a review. This starter declares no controls, so it returns dozens, many of them generic. Do not paste them into the threat table: keep the ones that apply to your design, and add the ones pytm misses.
 
 ## Worked examples
 

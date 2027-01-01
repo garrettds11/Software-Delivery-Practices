@@ -44,7 +44,7 @@ More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestp
 ```
 templates/   PRD, branch/CI policy, data flow, threat model, testing, security, CI examples, RTM, CTM and work tracking
   exports/   HTML and PDF copies of the PRD template
-diagrams/    all diagrams, with their PlantUML or YAML sources
+diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 ```
 
 ## Editing
