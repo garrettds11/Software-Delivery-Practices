@@ -36,7 +36,7 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 ## Layout
 
 ```
-templates/   PRD, branch/CI policy, RTM, CTM work tracking and code security templates
+templates/   PRD, branch/CI policy, RTM, CTM, work tracking and code security templates
   exports/   HTML and PDF copies of the PRD template
 planning/    app planning process (PlantUML source and rendered SVG)
 diagrams/    figures used by the branch and CI policy
