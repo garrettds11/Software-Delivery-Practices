@@ -19,7 +19,7 @@ Add when they apply:
 |---|---|
 | Container and infrastructure scanning | Ships images or infrastructure code |
 | Dynamic testing (DAST) | Runs as a web application or API |
-| Threat model | Handles money, personal data or access for others |
+| [Threat model](threat-model.md) | Handles money, personal data or access for others |
 
 Outside GitHub, or where a feature is not in your plan, run an equivalent tool by command. On GitHub, many of these are free for public repositories; private ones may need the paid Secret Protection or Code Security products.
 

@@ -37,11 +37,12 @@ REQ --> LEAD : Approve
 
 == 3. Design (only what the work needs) ==
 LEAD -> DOC : Record design decisions
+LEAD -> DOC : Data flow
 opt Has an API or user interface
   LEAD -> DOC : API specification, UX flows
 end
 opt Handles money, personal data or access for others
-  LEAD -> DOC : Threat model
+  LEAD -> DOC : Threat model (on the data flow)
 end
 
 == 4. Plan and set up ==
