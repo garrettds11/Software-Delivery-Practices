@@ -20,6 +20,8 @@ Text in `{{DOUBLE_BRACES}}` is filled in for each project.
 
 ---
 
+**Related:** delivery sequence phases 4 to 6, Plan, Build and Integrate ([diagram](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [testing](testing.md) · [code security](code-security.md) · [CI and tool examples](ci-and-tool-examples.md) · [work tracking](work-tracking.md) · [CTM](ctm.md)
+
 ## 1. Project profile
 
 Answer these first. Most decisions follow from them.
@@ -77,10 +79,14 @@ feature   one issue, started from dev    <- the tests of what changes
 - `main` receives only `dev`, and urgent fixes.
 - The heavy tests run once for everything `dev` has collected, not once for each issue.
 - `dev` is merged to `main` often enough that a failure can still be traced to one change.
-- After an urgent fix reaches `main`, it is merged back into `dev` the same day.
+- After an urgent fix reaches `main`, it is merged back into `dev` the same day, with a merge commit and never a squash.
 - `dev` and `main` must keep one history. Never squash `dev` into `main`: the next merge would show old changes as new.
 
 **Branch names:** `feat/{{issue}}-short-name`, `fix/...`, `docs/...`, `chore/...`. Delete a branch once it is merged.
+
+[![Branch model: feature branches into dev, dev into main](../diagrams/1-branch-model.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/1-branch-model.png)
+
+Spec for agents: [`1-branch-model.yaml`](../diagrams/1-branch-model.yaml).
 
 ### Alternate: trunk
 
@@ -115,6 +121,24 @@ Rules that hold at every gate:
 - A skipped test is reported with its reason, and is not counted as passed.
 - A failure is explained before it is run again. "It passed the second time" needs a cause, or an issue for the unstable test.
 - Nothing is run twice for the same code.
+
+### Feature into `dev`
+
+[![Flow of a feature into dev](../diagrams/2-feature-into-dev.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png)
+
+Spec for agents: [`2-feature-into-dev.yaml`](../diagrams/2-feature-into-dev.yaml).
+
+### `dev` into `main`
+
+[![Flow of dev into main](../diagrams/3-dev-into-main.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png)
+
+Spec for agents: [`3-dev-into-main.yaml`](../diagrams/3-dev-into-main.yaml).
+
+### Urgent fix
+
+[![Flow of an urgent fix](../diagrams/5-urgent-fix.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
+
+Spec for agents: [`5-urgent-fix.yaml`](../diagrams/5-urgent-fix.yaml).
 
 ---
 
@@ -162,6 +186,10 @@ Both are started by CI and show their result beside the pull request. A command 
 | Scheduled | Remotely-hosted runner, weekly | The computer's task scheduler |
 
 "Without one" covers a repository that is only on your computer, and a host that has no CI of its own. Nothing starts a test by itself there, so whoever makes the change runs it.
+
+[![Decision tree for where a test runs](../diagrams/4-where-tests-run.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png)
+
+Spec for agents: [`4-where-tests-run.yaml`](../diagrams/4-where-tests-run.yaml).
 
 ### Alternates
 

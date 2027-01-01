@@ -1,0 +1,6 @@
+drawing: threat-model-mfa-enrollment.svg
+data_flow: data-flow-mfa-enrollment.yaml
+threats:
+  - {id: T1, 'on': F1, category: Elevation of privilege, threat: Someone with a stolen session adds their own authenticator, severity: High, response: fix, control: Ask for the password again and email the owner}
+  - {id: T2, 'on': Account database, category: Information disclosure, threat: A copied database reveals authenticator secrets, severity: High, response: fix, control: Encrypt secrets with a key kept elsewhere}
+  - {id: T3, 'on': F6, category: Spoofing, threat: A one-time code is guessed, severity: Medium, response: fix, control: Limit attempts}

@@ -1,0 +1,6 @@
+drawing: threat-model-sign-in.svg
+data_flow: data-flow-sign-in.yaml
+threats:
+  - {id: T1, 'on': F1, category: Spoofing, threat: Passwords are guessed or reused from another breach, severity: High, response: fix, control: Limit attempts and offer MFA}
+  - {id: T2, 'on': F4, category: Elevation of privilege, threat: A stolen or planted session ID gives access, severity: High, response: fix, control: 'New ID at sign-in, protected cookie, expiry'}
+  - {id: T3, 'on': F5, category: Spoofing, threat: Signing out clears the cookie but the session still works, severity: Medium, response: fix, control: Delete the session on the server}

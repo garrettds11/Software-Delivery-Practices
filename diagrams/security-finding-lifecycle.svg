@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="570" viewBox="0 0 1280 570" font-family="'Segoe UI', -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Security finding lifecycle">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d8a4e"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9770e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>
+<rect width="1280" height="570" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" fill="#111827" font-weight="700" text-anchor="start">Security finding lifecycle</text>
+<text x="40" y="82" font-size="17" fill="#4b5563" font-weight="400" text-anchor="start">Every finding is fixed, or a person records why not. Fix times are template defaults.</text>
+<text x="40" y="186" font-size="22" fill="#2d8a4e" font-weight="700" text-anchor="start">Fix</text><text x="40" y="210" font-size="15" fill="#4b5563" font-weight="400" text-anchor="start">Person or agent</text>
+<text x="40" y="366" font-size="22" fill="#b9770e" font-weight="700" text-anchor="start">Decide</text><text x="40" y="390" font-size="15" fill="#4b5563" font-weight="400" text-anchor="start">Person only</text>
+<path d="M240 190H1150" fill="none" stroke="#2d8a4e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="280" cy="190" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<text x="280" y="148" font-size="19" fill="#111827" font-weight="600" text-anchor="middle">Found</text>
+<text x="280" y="226" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Scan, review or report</text>
+<circle cx="520" cy="190" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<text x="520" y="148" font-size="19" fill="#111827" font-weight="600" text-anchor="middle">Rated</text>
+<text x="520" y="226" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Severity sets the deadline</text>
+<circle cx="850" cy="190" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<text x="850" y="148" font-size="19" fill="#111827" font-weight="600" text-anchor="middle">Fixing</text>
+<text x="850" y="226" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Until the check passes</text>
+<circle cx="1120" cy="190" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<text x="1120" y="148" font-size="19" fill="#111827" font-weight="600" text-anchor="middle">Verified</text>
+<text x="1120" y="226" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Closed</text>
+
+<text x="280" y="250" font-size="14" fill="#b42318" font-weight="700" text-anchor="middle">Leaked secret: revoke it first</text>
+<path d="M520 240V370H654" fill="none" stroke="#b9770e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+
+<rect x="660" y="340" width="230" height="60" rx="10" fill="#fdf3e1" stroke="#b9770e" stroke-width="2"/><text x="775.0" y="366.0" font-size="18" fill="#111827" font-weight="600" text-anchor="middle">Accepted</text><text x="775.0" y="388.0" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Reason, owner, review date</text>
+<rect x="920" y="340" width="230" height="60" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/><text x="1035.0" y="366.0" font-size="18" fill="#111827" font-weight="600" text-anchor="middle">Dismissed</text><text x="1035.0" y="388.0" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">False positive</text>
+<path d="M520 370V432H1035V406" fill="none" stroke="#b9770e" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M775 340V300H640V200" fill="none" stroke="#4b5563" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#s)" stroke-dasharray="6 6"/>
+<text x="790" y="296" font-size="14" fill="#4b5563" font-weight="400" text-anchor="start">back when the review date arrives</text>
+<text x="40" y="486" font-size="17" fill="#111827" font-weight="700" text-anchor="start">Fix within</text>
+<rect x="240" y="460" width="211" height="42" rx="10" fill="#fdecea" stroke="#b42318" stroke-width="2"/><text x="345.5" y="487.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Critical: 2 days</text>
+<rect x="473" y="460" width="211" height="42" rx="10" fill="#fdf3e1" stroke="#b9770e" stroke-width="2"/><text x="578.5" y="487.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">High: 2 weeks</text>
+<rect x="706" y="460" width="211" height="42" rx="10" fill="#e9f2fc" stroke="#2f6fb3" stroke-width="2"/><text x="811.5" y="487.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Medium: next release</text>
+<rect x="939" y="460" width="211" height="42" rx="10" fill="#f3f4f6" stroke="#4b5563" stroke-width="2"/><text x="1044.5" y="487.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">Low: when convenient</text>
+<text x="40" y="545" font-size="15" fill="#4b5563" font-weight="400" text-anchor="start">Report privately. Never describe an unfixed vulnerability in a public work item.</text>
+</svg>

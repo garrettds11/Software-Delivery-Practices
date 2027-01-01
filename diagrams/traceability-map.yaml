@@ -1,0 +1,21 @@
+drawing: traceability-map.svg
+title: Traceability
+summary: Two views of the same links. The names are example rows
+views:
+  RTM: "forward, from requirement to code to tests: is every requirement built and tested?"
+  CTM: "backward, from code to requirement: why does each file exist?"
+nodes:
+  req1: {label: REQ-001, type: requirement}
+  req2: {label: REQ-002, type: requirement}
+  login: {label: src/login, type: code}
+  export: {label: src/export, type: code}
+  unknown: {label: src/unknown, type: code}
+  login_tests: {label: login tests, type: test}
+  export_tests: {label: export tests, type: test}
+  none: {label: No requirement, detail: Flagged by the check script, type: problem}
+edges:
+  - {from: req1, to: login}
+  - {from: login, to: login_tests}
+  - {from: req2, to: export}
+  - {from: export, to: export_tests}
+  - {from: unknown, to: none, action: "trace it, approve a new requirement, or remove it"}

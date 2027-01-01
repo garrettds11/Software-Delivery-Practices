@@ -1,0 +1,15 @@
+drawing: data-flow-sign-in.svg
+title: "Data flow: sign-in and sign-out"
+boundaries:
+  system: {label: Your system, contains: [web, db]}
+nodes:
+  user: {label: User, type: external}
+  web: {label: Web app, type: process}
+  db: {label: Account database, type: store}
+edges:
+  - {id: F1, from: user, to: web, data: "Email and password"}
+  - {id: F2, from: db, to: web, data: "Password hash"}
+  - {id: F3, from: web, to: db, data: "Session hash"}
+  - {id: F4, from: web, to: user, data: "Session cookie"}
+  - {id: F5, from: user, to: web, data: "Sign-out request with cookie"}
+  - {id: F6, from: web, to: db, data: "Delete session"}

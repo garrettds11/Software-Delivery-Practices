@@ -1,0 +1,19 @@
+drawing: 5-urgent-fix.png
+title: Urgent fix
+summary: Goes around dev, but not around the tests
+nodes:
+  problem: {label: Problem in main, detail: Cannot wait for dev}
+  branch: {label: Branch from main, detail: The smallest fix}
+  tests: {label: Full tests and review, detail: "Smaller, not looser"}
+  passed: {label: "Passed?", type: decision}
+  merge: {label: Merge into main, detail: Release}
+  back: {label: Merge back into dev, detail: The same day}
+  cause: {label: Issue for the cause, detail: And a test that catches it}
+edges:
+  - {from: problem, to: branch}
+  - {from: branch, to: tests}
+  - {from: tests, to: passed}
+  - {from: passed, to: merge, when: "yes"}
+  - {from: passed, to: branch, when: "no", action: fix again}
+  - {from: merge, to: back}
+  - {from: back, to: cause}

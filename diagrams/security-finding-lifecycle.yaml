@@ -1,0 +1,20 @@
+drawing: security-finding-lifecycle.svg
+title: Security finding lifecycle
+summary: Every finding is fixed, or a person records why not
+nodes:
+  found: {label: Found, detail: "Scan, review or report. A leaked secret is revoked first"}
+  rated: {label: Rated, detail: Severity sets the deadline}
+  fixing: {label: Fixing, detail: Until the check passes}
+  verified: {label: Verified, detail: Closed}
+  accepted: {label: Accepted, detail: "Reason, owner, review date"}
+  dismissed: {label: Dismissed, detail: False positive}
+edges:
+  - {from: found, to: rated}
+  - {from: rated, to: fixing, who: person or agent}
+  - {from: fixing, to: verified, when: check passes}
+  - {from: rated, to: accepted, who: person only}
+  - {from: rated, to: dismissed, who: person only}
+  - {from: accepted, to: rated, when: review date arrives}
+fix_within: {Critical: 2 days, High: 2 weeks, Medium: next release, Low: when convenient}
+rules:
+  - Report privately. Never describe an unfixed vulnerability in a public work item.

@@ -1,0 +1,19 @@
+drawing: data-flow-mfa-enrollment.svg
+title: "Data flow: MFA enrollment"
+boundaries:
+  system: {label: Your system, contains: [web, db]}
+nodes:
+  user: {label: User, type: external}
+  app: {label: Authenticator app, type: external}
+  web: {label: Web app, type: process}
+  db: {label: Account database, type: store}
+edges:
+  - {id: F1, from: user, to: web, data: "Request to turn on MFA"}
+  - {id: F2, from: web, to: db, data: "Pending secret"}
+  - {id: F3, from: web, to: user, data: "QR code with secret"}
+  - {id: F4, from: user, to: app, data: "Scan QR code"}
+  - {id: F5, from: app, to: user, data: "One-time code"}
+  - {id: F6, from: user, to: web, data: "One-time code"}
+  - {id: F7, from: db, to: web, data: "Pending secret"}
+  - {id: F8, from: web, to: db, data: "Active, recovery hashes"}
+  - {id: F9, from: web, to: user, data: "Recovery codes"}

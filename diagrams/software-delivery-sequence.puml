@@ -1,0 +1,115 @@
+@startuml
+title Software delivery: request to operation
+autonumber
+skinparam style strictuml
+skinparam sequenceMessageAlign center
+skinparam maxMessageSize 220
+skinparam boxPadding 10
+skinparam participantPadding 10
+
+box "Business"
+  actor "Requester" as REQ
+end box
+box "Delivery roles (human or agent)"
+  participant "Delivery Lead\n/ Architect" as LEAD
+  participant "Builder" as BUILD
+  participant "Reviewer\n(not the author)" as REV
+  actor "Approver\n(owner)" as OWN
+end box
+box "Systems of record and automation"
+  database "Tracker\n(work items, groups)" as TRK
+  database "Docs\n(PRD, RTM, CTM)" as DOC
+  participant "Repository" as REPO
+  participant "CI and bots" as CI
+end box
+
+== 1. Intake ==
+REQ -> TRK : Submit request (ticket, issue or conversation)
+TRK -> LEAD : Triage
+LEAD -> REQ : Ask what is wanted, why, constraints and success measures
+REQ --> LEAD : Answers
+
+== 2. Requirements ==
+LEAD -> DOC : Draft PRD with REQ-NNN requirements
+LEAD -> DOC : Start RTM (source of each requirement)
+LEAD -> REQ : Review scope and non-goals
+REQ --> LEAD : Approve
+
+== 3. Design (only what the work needs) ==
+LEAD -> DOC : Record design decisions
+LEAD -> DOC : Data flow
+opt Has an API or user interface
+  LEAD -> DOC : API specification, UX flows
+end
+opt Handles money, personal data or access for others
+  LEAD -> DOC : Threat model (on the data flow)
+end
+
+== 4. Plan and set up ==
+LEAD -> TRK : Create work items (ID in title) and groups
+LEAD -> DOC : Link work items to requirements in RTM
+opt New project
+  LEAD -> REPO : Create main and dev, agents file, SECURITY.md
+  LEAD -> CI : Set up gates, security checks and bots
+end
+
+== 5. Build: feature into dev ==
+loop For each work item
+  TRK -> BUILD : Assign work item
+  BUILD -> REPO : Branch from dev
+  BUILD -> REPO : Code and focused tests
+  BUILD -> DOC : Update RTM and CTM
+  BUILD -> REPO : Open pull request into dev
+  loop Until checks pass and review is clean
+    REPO -> CI : Run quick and security checks
+    CI --> BUILD : Results
+    REPO -> REV : Request review of last commit
+    REV --> BUILD : Findings or approval
+    opt Anything failed
+      BUILD -> REPO : Fix on the same branch
+    end
+  end
+  BUILD -> REPO : Squash merge into dev
+end
+
+== 6. Integrate: dev into main ==
+LEAD -> REPO : Freeze dev, open pull request into main
+REPO -> CI : Full suite on every supported system,\nsecurity checks, CTM check
+opt Install, update or data migration changed
+  CI -> CI : Test on a throwaway machine
+end
+CI --> LEAD : Results for the exact commit
+alt Any failure
+  LEAD -> TRK : Fix through phase 5, or remove the change
+else All gates passed
+  LEAD -> OWN : Request approval with evidence
+  OWN --> LEAD : Approve
+  LEAD -> REPO : Merge commit into main
+  REPO -> TRK : Close work items
+end
+
+== 7. Release (when wanted) ==
+LEAD -> REPO : Tag, release notes, way back
+CI -> REPO : Build and publish with checksums
+LEAD -> DOC : Mark requirements Verified in RTM
+LEAD -> REQ : Announce release
+
+== 8. Operate ==
+CI -> TRK : Scheduled audits and dependency findings
+note over CI, TRK
+  Fix times follow the code security template.
+  Vulnerabilities are reported privately.
+  Only a person may accept a risk.
+end note
+REQ -> TRK : Feedback and defects (back to phase 1)
+opt Urgent fix
+  BUILD -> REPO : Branch from main, smallest fix
+  REPO -> CI : Same gates as dev into main
+  REPO -> REV : Review
+  REV --> OWN : Approval
+  CI --> OWN : Evidence
+  OWN -> REPO : Merge into main
+  BUILD -> REPO : Merge main back into dev the same day (merge commit)
+  LEAD -> TRK : Work item for the cause, with a test that catches it
+end
+@enduml

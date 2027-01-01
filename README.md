@@ -1,1 +1,62 @@
-# garretts-swdev-bestpractices
+# Software Delivery Practices
+
+Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
+
+AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
+
+Ideas to improve the flow are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). For other approaches, see [alternatives and related projects](ALTERNATIVES.md).
+
+## Contents
+
+In the order of the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg) ([PlantUML source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.puml)), which shows who does what from request to operation.
+
+| Phase | Use | To |
+|---|---|---|
+| 1. Intake | [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) ([source](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.puml)) | See a ticket-based intake, if you use one |
+| 2. Requirements | [PRD](templates/prd.md) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.pdf)) · [RTM](templates/rtm.md) | Record requirements and trace them forward |
+| 3. Design | [Data flow](templates/data-flow.md) · [Threat model](templates/threat-model.md) | Show where data moves and what can go wrong |
+| 4. Plan and set up | [Work tracking](templates/work-tracking.md) · [Branch and CI policy](templates/branch-and-ci-policy.md) · [Code security](templates/code-security.md) · [CI and tool examples](templates/ci-and-tool-examples.md) | Organize the backlog and set the rules and checks |
+| 5–6. Build and integrate | [Testing](templates/testing.md) · [CTM](templates/ctm.md) | Test the code and trace it back to requirements |
+
+## Starting a new project
+
+1. **Orient** with the [software delivery sequence](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/software-delivery-sequence.svg). It shows the roles, human or agent, and every phase. If your organization takes in work through ITSM tickets, see the [ITSM intake example](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/app-planning-process.svg) too.
+2. **Record requirements** with the [PRD template](templates/prd.md). It is written for an existing build; for a new product, treat the "As-Is" sections as the intended v1.
+3. **Set ground rules** with the [branch and CI policy template](templates/branch-and-ci-policy.md). Draft the project's agents file, CI setup and bot cycles from it, then leave the template out of the project. Add the test rules from the [testing template](templates/testing.md) and the checks from the [code security template](templates/code-security.md).
+   Organize the backlog with the [work tracking framework](templates/work-tracking.md).
+4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
+
+## How it fits together
+
+[![Delivery pipeline](diagrams/delivery-pipeline.svg)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/delivery-pipeline.svg)
+
+Build and Integrate follow `feature` → `dev` → `main`. Each issue gets its own branch, quick checks and a review guard `dev`, and the full test suite guards `main`.
+
+[![Branch model](diagrams/1-branch-model.png)](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/1-branch-model.png)
+
+More diagrams: [traceability](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/traceability-map.svg) · [security findings](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/security-finding-lifecycle.svg) · [feature into dev](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/2-feature-into-dev.png) · [dev into main](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/3-dev-into-main.png) · [where tests run](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/4-where-tests-run.png) · [urgent fix](https://garrettds11.github.io/garretts-swdev-bestpractices/diagrams/5-urgent-fix.png)
+
+People can read the drawings; agents can read the text source beside each one in [`diagrams/`](diagrams/) (for example, [`delivery-pipeline.yaml`](diagrams/delivery-pipeline.yaml)). Each template starts with a **Related** line that links its delivery phase and companion templates.
+
+## Layout
+
+```
+templates/   PRD, branch/CI policy, data flow, threat model, testing, security, CI examples, RTM, CTM and work tracking
+  exports/   HTML and PDF copies of the PRD template
+diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
+```
+
+## Editing
+
+- `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
+- Each drawing in `diagrams/` without a `.puml` source has a `.yaml` spec for machines. Change the drawing and its spec together.
+- The pipeline, traceability and security SVG files are edited by hand. They repeat phases, rules and fix times from the delivery sequence and templates, so change them together.
+- After editing a `.puml` file in `diagrams/`, render it again: `plantuml -tsvg diagrams/software-delivery-sequence.puml` or `plantuml -tsvg diagrams/app-planning-process.puml`.
+
+## License
+
+Copyright 2027 garrettds11.
+
+- **Templates** in `templates/`, including their exports and fill-in text: [CC0 1.0](LICENSE-TEMPLATES). Fill them in and reuse them with no credit needed.
+- **Other documents and diagrams**, including their YAML and PlantUML sources: [CC BY 4.0](LICENSE). Reuse and adapt them with credit.
+- **Code examples**, meaning scripts, program code and configuration samples, including those inside templates, and `.py` files: [MIT](LICENSE-CODE).

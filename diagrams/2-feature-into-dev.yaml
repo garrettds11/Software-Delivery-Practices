@@ -1,0 +1,26 @@
+drawing: 2-feature-into-dev.png
+title: Feature into dev
+summary: Runs for every issue, and stays quick
+nodes:
+  issue: {label: Issue, detail: What is wanted}
+  branch: {label: Branch from dev, detail: One issue}
+  build: {label: Build, detail: with focused tests}
+  ready: {label: Pull request ready, detail: "into dev, no longer a draft"}
+  checks: {label: Quick checks, detail: Under 5 minutes}
+  passed: {label: "Passed?", type: decision}
+  review: {label: Review, detail: of the last commit}
+  clean: {label: "Clean?", type: decision}
+  fix: {label: Fix on the same branch, detail: A new commit}
+  merge: {label: Merge into dev, detail: Delete the branch}
+edges:
+  - {from: issue, to: branch}
+  - {from: branch, to: build}
+  - {from: build, to: ready}
+  - {from: ready, to: checks}
+  - {from: checks, to: passed}
+  - {from: passed, to: review, when: "yes"}
+  - {from: passed, to: fix, when: "no"}
+  - {from: review, to: clean}
+  - {from: clean, to: merge, when: "yes"}
+  - {from: clean, to: fix, when: "no"}
+  - {from: fix, to: checks}

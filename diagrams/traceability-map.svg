@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="620" viewBox="0 0 1280 620" font-family="'Segoe UI', -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Traceability">
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2d8a4e"/></marker><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9770e"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fb3"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b42318"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4b5563"/></marker></defs>
+<rect width="1280" height="620" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" fill="#111827" font-weight="700" text-anchor="start">Traceability</text>
+<text x="40" y="82" font-size="17" fill="#4b5563" font-weight="400" text-anchor="start">Two views of the same links. Example rows.</text>
+<text x="195.0" y="130" font-size="21" fill="#2d8a4e" font-weight="700" text-anchor="middle">Requirements</text>
+<text x="195.0" y="152" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">PRD section 7</text>
+<text x="640.0" y="130" font-size="21" fill="#b9770e" font-weight="700" text-anchor="middle">Code files</text>
+<text x="640.0" y="152" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">in version control</text>
+<text x="1085.0" y="130" font-size="21" fill="#2f6fb3" font-weight="700" text-anchor="middle">Tests</text>
+<text x="1085.0" y="152" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">proof it works</text>
+<rect x="60" y="180" width="270" height="64" rx="10" fill="#e6f6ea" stroke="#2d8a4e" stroke-width="2"/><text x="195.0" y="218.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">REQ-001</text>
+<rect x="505" y="180" width="270" height="64" rx="10" fill="#fdf3e1" stroke="#b9770e" stroke-width="2"/><text x="640.0" y="218.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">src/login</text>
+<rect x="950" y="180" width="270" height="64" rx="10" fill="#e9f2fc" stroke="#2f6fb3" stroke-width="2"/><text x="1085.0" y="218.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">login tests</text>
+<path d="M330 212H505" fill="none" stroke="#2d8a4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M775 212H950" fill="none" stroke="#2f6fb3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="330" cy="212" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<circle cx="505" cy="212" r="15" fill="#ffffff" stroke="#b9770e" stroke-width="5"/>
+<circle cx="775" cy="212" r="15" fill="#ffffff" stroke="#b9770e" stroke-width="5"/>
+<circle cx="950" cy="212" r="15" fill="#ffffff" stroke="#2f6fb3" stroke-width="5"/>
+<rect x="60" y="270" width="270" height="64" rx="10" fill="#e6f6ea" stroke="#2d8a4e" stroke-width="2"/><text x="195.0" y="308.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">REQ-002</text>
+<rect x="505" y="270" width="270" height="64" rx="10" fill="#fdf3e1" stroke="#b9770e" stroke-width="2"/><text x="640.0" y="308.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">src/export</text>
+<rect x="950" y="270" width="270" height="64" rx="10" fill="#e9f2fc" stroke="#2f6fb3" stroke-width="2"/><text x="1085.0" y="308.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">export tests</text>
+<path d="M330 302H505" fill="none" stroke="#2d8a4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M775 302H950" fill="none" stroke="#2f6fb3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="330" cy="302" r="15" fill="#ffffff" stroke="#2d8a4e" stroke-width="5"/>
+<circle cx="505" cy="302" r="15" fill="#ffffff" stroke="#b9770e" stroke-width="5"/>
+<circle cx="775" cy="302" r="15" fill="#ffffff" stroke="#b9770e" stroke-width="5"/>
+<circle cx="950" cy="302" r="15" fill="#ffffff" stroke="#2f6fb3" stroke-width="5"/>
+<rect x="505" y="360" width="270" height="64" rx="10" fill="#fdecea" stroke="#b42318" stroke-width="2"/><text x="640.0" y="398.0" font-size="17" fill="#111827" font-weight="600" text-anchor="middle">src/unknown</text>
+<path d="M505 392H336" fill="none" stroke="#b42318" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#r)" stroke-dasharray="6 6"/>
+<circle cx="505" cy="392" r="15" fill="#ffffff" stroke="#b42318" stroke-width="5"/>
+<rect x="60" y="360" width="270" height="64" rx="10" fill="#fdecea" stroke="#b42318" stroke-width="2"/><text x="195.0" y="388.0" font-size="18" fill="#111827" font-weight="600" text-anchor="middle">No requirement</text><text x="195.0" y="410.0" font-size="14" fill="#4b5563" font-weight="400" text-anchor="middle">Flagged by the check script</text>
+<text x="640" y="458" font-size="15" fill="#b42318" font-weight="600" text-anchor="middle">Trace it, approve a new requirement, or remove it</text>
+<path d="M60 500H1220" fill="none" stroke="#2d8a4e" stroke-width="4" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="60" y="530" font-size="16" fill="#2d8a4e" font-weight="600" text-anchor="start">RTM reads forward: is every requirement built and tested?</text>
+<path d="M1220 564H60" fill="none" stroke="#b9770e" stroke-width="4" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="1220" y="594" font-size="16" fill="#b9770e" font-weight="600" text-anchor="end">CTM reads backward: why does each file exist?</text>
+</svg>
