@@ -8,6 +8,8 @@ AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your pro
 
 | What | Use it to |
 |---|---|
+| [Traceability map](diagrams/traceability-map.png) ([source](diagrams/traceability-map.puml)) | See how the RTM and CTM link requirements, code and tests |
+| [Security finding lifecycle](diagrams/security-finding-lifecycle.png) ([source](diagrams/security-finding-lifecycle.puml)) | Follow a finding from discovery to closure, with fix times |
 | [Software delivery sequence](planning/software-delivery-sequence.png) ([PlantUML source](planning/software-delivery-sequence.puml)) | See who does what from request to operation |
 | [ITSM intake example](planning/app-planning-process.svg) ([PlantUML source](planning/app-planning-process.puml)) | See a ticket-based intake, using a "Markdown File Library App" |
 | [Product requirements document](templates/prd.md) (PRD) ([HTML](https://garrettds11.github.io/garretts-swdev-bestpractices/templates/exports/prd.html), [PDF](templates/exports/prd.pdf)) | Describe what a product does today ("as-is") and what is out of scope |
@@ -41,10 +43,11 @@ More diagrams: [feature into dev](diagrams/2-feature-into-dev.png) · [dev into 
 templates/   PRD, branch/CI policy, RTM, CTM, work tracking, code security and CI examples
   exports/   HTML and PDF copies of the PRD template
 planning/    delivery sequence and ITSM intake example (PlantUML and renders)
-diagrams/    figures used by the branch and CI policy
+diagrams/    branch and CI figures, traceability map and security lifecycle
 ```
 
 ## Editing
 
 - `templates/prd.md` is the source for the PRD. The HTML and PDF copies do not update by themselves.
+- The traceability map and security lifecycle repeat rules from the CTM, RTM and code security templates, including fix times. Change them together, then run `plantuml -tpng diagrams/*.puml`.
 - After editing a `.puml` file in `planning/`, render it again: `plantuml -tpng planning/software-delivery-sequence.puml` or `plantuml -tsvg planning/app-planning-process.puml`.
