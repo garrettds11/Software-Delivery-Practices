@@ -1,11 +1,13 @@
 ### PROMPT:
-> Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-> Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
-> Never overwrite an existing file, don't guess--ask--and show the plan before writing.
+```
+Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
+Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
+Never overwrite an existing file, don't guess--ask--and show the plan before writing.
+```
 
 # Using this repository
 
-This is reference material for your work on **another project**. Read it and apply it there. You cannot edit, commit to or add files to this repository.
+This is reference material for your work on **another project**. Read it, adapt it and apply it there. You must not edit, commit to or add files to this repository.
 
 ## What to use, and when
 
