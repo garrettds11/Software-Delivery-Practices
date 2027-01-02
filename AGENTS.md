@@ -1,14 +1,26 @@
 ### PROMPT:
 ```
-Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-Set up this project space from it: the templates, workflows, agents file and CI.
-Leave the PRD and requirements blank for now.
-Never overwrite an existing file, don't guess--ask--and show the plan before writing.
+I'm working in <your repository> and need to set it up for spec-driven development, using https://github.com/garrettds11/Software-Delivery-Practices as the reference.
 ```
 
 # Using this repository
 
 This is reference material for your work on **another project**. Read it, adapt it and apply it there. You must not edit, commit to or add files to this repository.
+
+## Setting up a project
+
+Asked to set a repository up, on GitHub:
+
+1. Show the plan, including what the person must do by hand, and wait for approval.
+2. Save `templates/github/setup-project.yml` and `build-register.yml`, unchanged, in `.github/workflows/` on the default branch.
+3. Run setup with `gh workflow run setup-project.yml`. **If you cannot run it, ask the person to select Run workflow in the Actions tab, and wait. Do not do its work by hand**, neither the files nor the issue.
+4. Add the agents file, CI and branches as `templates/branch-and-ci-policy.md` describes. Say what CI checks while there is no code; no check may pass while testing nothing.
+5. Leave `docs/prd.md` and `docs/req.md` blank. Setup needs no application intake and no product description.
+6. Add no other files beyond what the workflows and the branch and CI policy call for.
+
+The person turns on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*" before the first RTM build, and sets the branch rules.
+
+Anywhere else, use the local tools below. Never overwrite a file. Do not guess: ask.
 
 ## What to use, and when
 
@@ -27,7 +39,7 @@ This is reference material for your work on **another project**. Read it, adapt 
 | Write or review code, or set up CI | `templates/code-security.md` and `diagrams/security-finding-lifecycle.yaml` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
 | Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
-For a new project, start with the delivery sequence, then the PRD, then the branch and CI policy. Build the RTM from `req.md` and keep both matrices current during development.
+When work on the product itself starts, follow the delivery sequence: the PRD, then `req.md`. Build the RTM from `req.md` and keep both matrices current during development.
 
 Each template's **Related** line names its phase in the delivery sequence and the templates that go with it. Follow it when the task reaches further than one row above.
 
@@ -38,11 +50,9 @@ Ask before adding any of these, and never overwrite an existing file.
 **On GitHub** (these need nothing from the local tools):
 
 - `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It commits `docs/prd.md` and `docs/req.md` from the templates where they are missing, and opens a setup issue. Disable or delete it afterward.
-- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request, into `dev` where `dev` has `req.md`.
+- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request, into `dev` where `dev` holds the real requirements.
 
-The build needs *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*", which the person turns on.
-
-Once the person approves your plan: save both files, get them onto the default branch, then run setup with `gh workflow run setup-project.yml`, or the person uses the **Actions** tab. Once `docs/req.md` holds real requirements and is committed, run `gh workflow run build-register.yml`. If it already does, run both now.
+Once `docs/req.md` holds real requirements and is committed, run `gh workflow run build-register.yml`, or ask the person to.
 
 **Local, GitLab or offline:**
 

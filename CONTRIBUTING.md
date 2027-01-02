@@ -21,7 +21,7 @@ The maintainer decides what is merged.
 
 ## License
 
-By contributing, you agree to license your contribution as the README's [License](README.md#license) section describes: CC0 1.0 for templates, CC BY 4.0 for other documents and diagrams, and MIT for code.
+By contributing, you agree to license your contribution as the README's [License](README.md#license) section describes: CC0 1.0 for templates and workflow files, CC BY 4.0 for other documents and diagrams, and MIT for code.
 
 ## Security
 
