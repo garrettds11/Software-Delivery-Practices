@@ -32,7 +32,7 @@ jobs:
           fi
 
           found() {
-            files=$(git ls-files | grep -iE "$1" | grep -v 'setup-project\.yml$' | head -n 3 | paste -sd ' ' -)
+            files=$(git ls-files | grep -iE "$1" | grep -vE '(setup-project|build-register)\.yml$' | head -n 3 | paste -sd ' ' -)
             if [ -n "$files" ]; then echo "found \`$files\`"; else echo "not found"; fi
           }
           prd=$(found '(^|/)[^/]*prd[^/]*\.md$')
@@ -90,7 +90,7 @@ jobs:
           ## Identify the requirements
           - [ ] [PRD]($base/templates/Standard_PRD_Template.md) in \`docs/prd.md\`: fill it in; it guides the conversation. Before this run: $prd
           - [ ] [Requirements]($base/templates/Requirements_Template.md) in \`docs/req.md\`: one block each, with an acceptance criterion. Before this run: $req
-          - [ ] [RTM]($base/templates/requirements_traceability.md) in \`docs/rtm.yaml\`: save [build-register.yml]($base/templates/github/build-register.yml) in \`.github/workflows/\` and run it. This workflow is not allowed to add it for you. Before this run: $rtm
+          - [ ] [RTM]($base/templates/requirements_traceability.md) in \`docs/rtm.yaml\`: once \`docs/req.md\` is filled in and merged, run **Build the requirements traceability matrix** (save [build-register.yml]($base/templates/github/build-register.yml) in \`.github/workflows/\` if it is not there). Before this run: $rtm
 
           ## Keep development to them
           - [ ] [Agents file]($base/templates/branch-and-ci-policy.md) states these rules. Now: $agents
@@ -99,6 +99,7 @@ jobs:
             - Work with no requirement is raised with the owner before it is built
           - [ ] CI runs [tests]($base/templates/testing.md) and [security checks]($base/templates/code-security.md) on every pull request. Now: $ci
           - [ ] Open questions are listed for the owner
+          - [ ] This setup is a one-time step: disable or delete \`setup-project.yml\`
 
           ## Protect the branches
           - [ ] Choose the [branch model]($base/templates/branch-and-ci-policy.md). Default: feature, then \`dev\`, then \`main\`

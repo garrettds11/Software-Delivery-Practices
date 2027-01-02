@@ -2,8 +2,9 @@
 # Copy this file to .github/workflows/build-register.yml on your default branch,
 # then run it from the Actions tab. It needs no other file. Needs Settings > Actions > General >
 # "Allow GitHub Actions to create and approve pull requests".
-# It reads docs/req.md and writes docs/rtm.yaml. Run it again later to add new
-# requirements: existing records are not rewritten, and differences are reported.
+# It reads docs/req.md and writes docs/rtm.yaml and docs/rtm_register.html. Run it again
+# to add new requirements or refresh the page: existing records are not rewritten,
+# and differences are reported.
 # The Python below is generated from templates/local/build_register.py.
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 name: Build the requirements traceability matrix
@@ -35,13 +36,132 @@ jobs:
         run: |
           set -f
           python3 - $SOURCE --register "${REGISTER:-docs/rtm.yaml}" \
-            --no-view --summary "$RUNNER_TEMP/summary.md" <<'PY'
+            --summary "$RUNNER_TEMP/summary.md" <<'PY'
           import argparse, html, json, pathlib, re, sys
 
           try:
               import yaml
           except ImportError:
               sys.exit("PyYAML is required: python3 -m pip install pyyaml")
+
+          # --- shared: keep this block identical in build_register.py and issues.py ---
+          PAGE = """<!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>__TITLE__</title>
+          <style>
+          * { box-sizing: border-box; }
+          body { margin: 0; height: 100vh; display: flex; flex-direction: column;
+                 font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; }
+          header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+                   padding: 8px 12px; border-top: 3px solid #2f3e4e; }
+          h1 { margin: 0; font-size: 16px; }
+          header span, footer { color: #636c76; }
+          .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 12px 8px; }
+          input, select { font: inherit; padding: 3px 8px; border: 1px solid #c4cad1; border-radius: 3px; background: #fff; }
+          input { width: 22rem; max-width: 100%; }
+          .problems { margin: 0 12px 8px; padding: 4px 10px 4px 28px; max-height: 20vh; overflow: auto;
+                      border: 1px solid #d9dde1; border-left: 3px solid #b42318; }
+          .grid { flex: 1; overflow: auto; border-top: 1px solid #c4cad1; }
+          table { width: 100%; border-collapse: collapse; }
+          th, td { border: 1px solid #dfe3e7; padding: 3px 8px; text-align: left; vertical-align: top; }
+          th { position: sticky; top: 0; background: #edeff2; border-top: 0; white-space: nowrap;
+               cursor: pointer; user-select: none; box-shadow: 0 1px 0 #c4cad1; }
+          th[aria-sort=ascending]::after { content: " \\25B2"; font-size: 9px; }
+          th[aria-sort=descending]::after { content: " \\25BC"; font-size: 9px; }
+          tbody tr:nth-child(even) { background: #f8f9fa; }
+          tbody tr:hover { background: #eef4fb; }
+          .id { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+          .text { min-width: 16rem; }
+          .short { overflow-wrap: break-word; }
+          .status { white-space: nowrap; }
+          .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px;
+                            border-radius: 50%; background: #9aa4ae; }
+          .in-progress::before { background: #b7791f; }
+          .approved::before, .open::before { background: #2563a8; }
+          .implemented::before, .verified::before, .done::before { background: #2e7d4f; }
+          .empty { color: #a8b0b8; }
+          tr.flag td:first-child { box-shadow: inset 3px 0 0 #b42318; }
+          footer { padding: 4px 12px; border-top: 1px solid #c4cad1; font-size: 12px; }
+          @media print { body { height: auto; display: block; } .bar { display: none; } .grid { overflow: visible; }
+                         th { position: static; } @page { size: landscape; } }
+          </style>
+          </head>
+          <body>
+          <header><h1>__TITLE__</h1><span>__NOTE__</span></header>
+          <div class="bar">
+          <input id="find" type="search" placeholder="Search all columns" aria-label="Search all columns">
+          <select id="only" aria-label="Status"><option value="">All statuses</option>__OPTIONS__</select>
+          <span id="count"></span>
+          </div>
+          __PROBLEMS__<div class="grid">
+          <table>
+          <thead><tr>__HEAD__</tr></thead>
+          <tbody>
+          __ROWS__</tbody>
+          </table>
+          </div>
+          <footer>__FOOT__</footer>
+          <script>
+          const body = document.querySelector("tbody"), rows = [...body.rows];
+          const find = document.getElementById("find"), only = document.getElementById("only");
+          function filter() {
+            const words = find.value.toLowerCase();
+            let shown = 0;
+            for (const row of rows) {
+              row.hidden = !(row.textContent.toLowerCase().includes(words) && (!only.value || row.dataset.status === only.value));
+              if (!row.hidden) shown++;
+            }
+            document.getElementById("count").textContent = shown + " of " + rows.length + " records";
+          }
+          find.addEventListener("input", filter);
+          only.addEventListener("change", filter);
+          document.querySelectorAll("th").forEach((th, column) => th.addEventListener("click", () => {
+            const down = th.getAttribute("aria-sort") === "ascending";
+            document.querySelectorAll("th").forEach(other => other.removeAttribute("aria-sort"));
+            th.setAttribute("aria-sort", down ? "descending" : "ascending");
+            rows.sort((a, b) => a.cells[column].textContent.localeCompare(b.cells[column].textContent, undefined, {numeric: true}) * (down ? -1 : 1));
+            body.append(...rows);
+          }));
+          filter();
+          </script>
+          </body>
+          </html>
+          """
+
+
+          def write_page(path, title, source, command, columns, records, problems=(), flagged=()):
+              """A read-only page for people. columns are (heading, class); records are lists of values."""
+              statuses, lines = [], []
+              for record in records:
+                  cells, state = [], ""
+                  for (heading, kind), value in zip(columns, record):
+                      text = html.escape(str(value)) if value else '<span class="empty">&ndash;</span>'
+                      if kind == "status" and value:
+                          state = str(value)
+                          kind = "status " + html.escape(state.lower().replace(" ", "-"))
+                          if state not in statuses:
+                              statuses.append(state)
+                      cells.append(f'<td class="{kind}">{text}</td>')
+                  flag = ' class="flag"' if str(record[0]) in flagged else ""
+                  lines.append(f'<tr data-status="{html.escape(state)}"{flag}>' + "".join(cells) + "</tr>\n")
+              items = "".join(f"<li>{html.escape(p)}</li>" for p in problems)
+              parts = {
+                  "TITLE": title,
+                  "NOTE": f"{len(records)} record(s)" + (f", {len(problems)} problem(s)" if problems else ""),
+                  "OPTIONS": "".join(f"<option>{html.escape(s)}</option>" for s in statuses),
+                  "PROBLEMS": f'<ul class="problems">{items}</ul>\n' if items else "",
+                  "HEAD": "".join(f"<th>{heading}</th>" for heading, _ in columns),
+                  "FOOT": f"Generated from {html.escape(source)}. To change it, run {html.escape(command)} add or set, or edit that file.",
+                  "ROWS": "".join(lines),
+              }
+              page = PAGE
+              for name, value in parts.items():  # ROWS goes last, so record text is never substituted
+                  page = page.replace(f"__{name}__", value)
+              path.write_text(page, encoding="utf-8")
+
 
           def append_record(text, name, record):
               """Add a record at the end of the list, keeping comments. The list must be the last key."""
@@ -192,7 +312,8 @@ jobs:
           REGISTER: ${{ inputs.register }}
         run: |
           file=${REGISTER:-docs/rtm.yaml}
-          if [ -z "$(git status --porcelain -- "$file")" ]; then
+          page="$(dirname "$file")/rtm_register.html"
+          if [ -z "$(git status --porcelain -- "$file" "$page")" ]; then
             echo "Nothing to add to the RTM."
             exit 0
           fi
@@ -206,7 +327,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add -- "$file"
+          git add -- "$file" "$page"
           git commit -m "Update the requirements traceability matrix"
           git push origin "$branch"
           gh pr create --head "$branch" --title "Update the requirements traceability matrix" \

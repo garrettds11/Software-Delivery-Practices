@@ -36,12 +36,12 @@ Ask before adding any of these, and never overwrite an existing file.
 
 **On GitHub** (these need nothing from the local tools):
 
-- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. It proposes `docs/prd.md` and `docs/req.md` from the templates, then opens a setup issue.
-- `templates/github/build-register.yml`: once `docs/req.md` is filled in, save as `.github/workflows/build-register.yml`. It proposes `docs/rtm.yaml` as a pull request.
+- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It proposes `docs/prd.md` and `docs/req.md` from the templates and opens a setup issue. Disable or delete it afterward.
+- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request.
 
 Both need *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*", which the person turns on.
 
-Both must be on the default branch to run.
+Start here: save both files, get them onto the default branch, then run setup with `gh workflow run setup-project.yml`, or the person uses the **Actions** tab. Once `docs/req.md` holds real requirements and is merged, run `gh workflow run build-register.yml`. If it already does, run both now.
 
 **Local, GitLab or offline:**
 
