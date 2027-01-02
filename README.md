@@ -36,9 +36,9 @@ A GitHub Actions workflow opens an issue in your project with the setup prompt a
 2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**.
 3. Give the new issue to your agent, or work through it yourself.
 
-Once the project has a PRD, a second workflow builds a YAML requirements register from it: save <a href="templates/build-register.yml" download>build-register.yml</a> the same way and run **Build requirements register**. It proposes `docs/requirements.yaml` as a pull request, and on later runs adds only new requirements. In your project, first turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+Once the project has a PRD, a second workflow builds a YAML requirements register from it: save <a href="templates/build-register.yml" download>build-register.yml</a> the same way, save <a href="templates/build_register.py" download>build_register.py</a> as `scripts/build_register.py`, and run **Build requirements register**. It proposes `docs/requirements.yaml`, with a `requirements.html` page for reading it, as a pull request, and on later runs adds only new requirements. In your project, first turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
-On GitLab or another platform? Clone this repository next to your own projects and point your agent to its `AGENTS.md`. The workflows are GitHub-only, so use the prompt at the top of that file instead, with the local path in place of the URL.
+On GitLab or another platform? Clone this repository next to your own projects and point your agent to its `AGENTS.md`. The workflows are GitHub-only, so use the prompt at the top of that file instead, with the local path in place of the URL. To build the register there, or offline, run `python3 scripts/build_register.py` yourself; it needs Python 3 and PyYAML.
 
 ## Make it yours
 

@@ -32,12 +32,12 @@ Each template's **Related** line names its phase in the delivery sequence and th
 
 ## Workflows to add to the target project
 
-Ask before adding either one, and never overwrite an existing file.
+Ask before adding any of these, and never overwrite an existing file.
 
 - `templates/setup-project.yml`: save as `.github/workflows/setup-project.yml`. It opens a setup issue.
-- `templates/build-register.yml`: once there is a PRD, save as `.github/workflows/build-register.yml`. It proposes `docs/requirements.yaml` as a pull request.
+- `templates/build-register.yml` with `templates/build_register.py`: once there is a PRD, save as `.github/workflows/build-register.yml` and `scripts/build_register.py`. It proposes `docs/requirements.yaml` and `docs/requirements.html` as a pull request.
 
-The person must turn on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*" before running the register workflow. Both must be on the default branch to run. GitHub only.
+The person must turn on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*" before running the register workflow. Both workflows must be on the default branch to run, and they are GitHub only. Elsewhere, run `python3 scripts/build_register.py` in the project.
 
 ## How to apply it
 
@@ -47,7 +47,7 @@ The person must turn on *Settings* → *Actions* → *General* → "*Allow GitHu
 - In the branch and CI policy, keep each default unless an alternate fits better, and record why.
 - The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
 - `diagrams/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
-- Do not copy the Markdown templates into the target project. Draft its documents from them; those drafts are its source of truth. The workflow files and `openapi-starter.yaml` are meant to be copied.
+- Do not copy the Markdown templates into the target project. Draft its documents from them; those drafts are its source of truth. The workflow files, `build_register.py` and `openapi-starter.yaml` are meant to be copied.
 
 ## Reading order and formats
 
