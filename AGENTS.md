@@ -1,7 +1,8 @@
 ### PROMPT:
 ```
 Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-Set up this project from it: draft a PRD, req.md, agents file and CI workflow that fit what is already here.
+Set up this project space from it: the templates, workflows, agents file and CI.
+Leave the PRD and requirements blank for now.
 Never overwrite an existing file, don't guess--ask--and show the plan before writing.
 ```
 
@@ -36,12 +37,12 @@ Ask before adding any of these, and never overwrite an existing file.
 
 **On GitHub** (these need nothing from the local tools):
 
-- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It proposes `docs/prd.md` and `docs/req.md` from the templates and opens a setup issue. Disable or delete it afterward.
-- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request.
+- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It commits `docs/prd.md` and `docs/req.md` from the templates where they are missing, and opens a setup issue. Disable or delete it afterward.
+- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request, into `dev` where `dev` has `req.md`.
 
-Both need *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*", which the person turns on.
+The build needs *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*", which the person turns on.
 
-Start here: save both files, get them onto the default branch, then run setup with `gh workflow run setup-project.yml`, or the person uses the **Actions** tab. Once `docs/req.md` holds real requirements and is merged, run `gh workflow run build-register.yml`. If it already does, run both now.
+Once the person approves your plan: save both files, get them onto the default branch, then run setup with `gh workflow run setup-project.yml`, or the person uses the **Actions** tab. Once `docs/req.md` holds real requirements and is committed, run `gh workflow run build-register.yml`. If it already does, run both now.
 
 **Local, GitLab or offline:**
 
