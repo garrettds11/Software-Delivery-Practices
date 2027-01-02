@@ -1,3 +1,4 @@
+### PROMPT:
 > Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
 > Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
 > Never overwrite an existing file, don't guess--ask--and show the plan before writing.
