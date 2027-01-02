@@ -23,7 +23,12 @@ Asked to set a repository up, on GitHub:
 5. Leave `docs/prd.md` and `docs/req.md` blank. Setup needs no application intake and no product description.
 6. Add no other files beyond what the workflows and the branch and CI policy call for.
 
-The person turns on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*" before the first RTM build, and sets the branch rules.
+Under *Settings* → *Actions* → *General*, which the person controls:
+
+- **Before setup runs:** *Actions permissions* must allow actions created by GitHub. The workflows use `actions/checkout`, and a repository limited to its owner's actions ends each run in `startup_failure`.
+- **Before the first RTM build:** "*Allow GitHub Actions to create and approve pull requests*" must be on.
+
+The person also sets the branch rules.
 
 Anywhere else, use the local tools below. Never overwrite a file. Do not guess: ask.
 
