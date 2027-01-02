@@ -14,7 +14,10 @@ Asked to set a repository up, on GitHub:
 1. Show the plan, including what the person must do by hand, and wait for approval.
 2. Save `templates/github/setup-project.yml` and `build-register.yml`, unchanged, in `.github/workflows/` on the default branch.
 3. Run setup with `gh workflow run setup-project.yml`. **If you cannot run it, ask the person to select Run workflow in the Actions tab, and wait. Do not do its work by hand**, neither the files nor the issue.
-4. Add the agents file, CI and branches as `templates/branch-and-ci-policy.md` describes. Say what CI checks while there is no code; no check may pass while testing nothing.
+4. Add the agents file, CI and branches as `templates/branch-and-ci-policy.md` describes. Say what CI checks while there is no code; no check may pass while testing nothing. The agents file must state these rules:
+   - Every work item and pull request names its requirement IDs.
+   - A change in behavior updates the RTM in the same change; a new requirement gets a record there.
+   - Work with no requirement is raised with the owner before it is built.
 5. Leave `docs/prd.md` and `docs/req.md` blank. Setup needs no application intake and no product description.
 6. Add no other files beyond what the workflows and the branch and CI policy call for.
 
