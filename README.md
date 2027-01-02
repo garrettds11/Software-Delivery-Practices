@@ -44,19 +44,7 @@ Once the project has a PRD, a second workflow builds a YAML requirements registe
 
 ### Local, GitLab or offline
 
-Clone this repository next to your project and give your agent the prompt at the top of `AGENTS.md`, with the local path in place of the URL. For registers that work without a host, copy these into your project. They need Python 3 and PyYAML.
-
-| Save this | As | It gives you |
-|---|---|---|
-| <a href="templates/local/build_register.py" download>build_register.py</a> | `scripts/build_register.py` | `docs/requirements.yaml` from your PRD, and a page to read it |
-| <a href="templates/local/issues.py" download>issues.py</a> | `scripts/issues.py` | `docs/issues.yaml` for your work items, a check, and a page to read it |
-| <a href="templates/local/hooks/pre-commit" download>pre-commit</a> and <a href="templates/local/hooks/commit-msg" download>commit-msg</a> | `.githooks/` | Commits refused when they name no issue or the register has problems |
-
-1. Commit the copied files, then run `git config core.hooksPath .githooks`. On Linux or macOS, also run `chmod +x .githooks/*`. If the project already has hooks, add these to them instead.
-2. Run `python3 scripts/build_register.py`, then `python3 scripts/issues.py`.
-3. Have your agent work one issue at a time, as the top of `docs/issues.yaml` describes.
-
-Hooks catch mistakes, but anyone with write access can skip them. Use the issues register only where there is no tracker.
+Clone this repository next to your project and give your agent the prompt at the top of `AGENTS.md`, with the local path in place of the URL. For requirements and issues registers that work without a host, follow [local registers](templates/local/registers.md).
 
 ## Make it yours
 
