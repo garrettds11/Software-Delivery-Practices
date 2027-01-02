@@ -6,7 +6,7 @@
 #     python3 scripts/issues.py --check  checks only and writes nothing (for hooks and CI)
 #     python3 scripts/issues.py add ...  records a new issue   (add --help)
 #     python3 scripts/issues.py set ...  changes one field     (set --help)
-# Needs Python 3, PyYAML and the requirements register (build_register.py).
+# Needs Python 3, PyYAML and the RTM, docs/rtm.yaml (build_register.py).
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 import argparse, html, json, pathlib, re, subprocess, sys
 
@@ -178,7 +178,7 @@ def set_field(text, name, rid, field, value):
 
 NEW = """# Issues register: the work items, for a project without an issue tracker.
 # How to work:
-#   1. Take one issue. Read it and the requirements it names in requirements.yaml.
+#   1. Take one issue. Read it and the requirements it names in rtm.yaml.
 #   2. No issue for the work? Add one: python3 scripts/issues.py add --help
 #      No requirement for it? Ask the owner, then: python3 scripts/build_register.py add --help
 #   3. python3 scripts/issues.py set ISS-001 status "In progress", then work on its branch.
@@ -249,7 +249,7 @@ def find_problems(issues, requirements, path):
 
 
 def sync_work_items(issues, path):
-    """Keep the work_item column of the requirements register in step with the issues."""
+    """Keep the work_item column of the RTM in step with the issues."""
     if not path.exists():
         return False
     text, changed = path.read_text(encoding="utf-8"), False
@@ -278,7 +278,7 @@ def show(register, issues, problems):
 def main():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--issues", default=argparse.SUPPRESS, help="default: docs/issues.yaml")
-    common.add_argument("--requirements", default=argparse.SUPPRESS, help="default: docs/requirements.yaml")
+    common.add_argument("--requirements", default=argparse.SUPPRESS, help="default: docs/rtm.yaml")
     cli = argparse.ArgumentParser(description="Check, show and change the issues register.", parents=[common])
     cli.add_argument("--check", action="store_true", help="check only; write nothing")
     commands = cli.add_subparsers(dest="command")
@@ -295,7 +295,7 @@ def main():
     change.add_argument("value", help="for requirements, separate IDs with commas; for done_when, lines with ;")
     args = cli.parse_args()
     register = pathlib.Path(getattr(args, "issues", "docs/issues.yaml"))
-    path = pathlib.Path(getattr(args, "requirements", "docs/requirements.yaml"))
+    path = pathlib.Path(getattr(args, "requirements", "docs/rtm.yaml"))
 
     if not register.exists():
         if args.check:

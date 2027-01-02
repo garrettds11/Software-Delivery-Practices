@@ -6,7 +6,7 @@ The security checks a project needs, and where they sit in the [branch and CI ga
 
 Spec for agents: [`security-finding-lifecycle.yaml`](../diagrams/security-finding-lifecycle.yaml).
 
-**Related:** delivery sequence phases 4 to 6, and 8, Operate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [threat model](threat-model.md) · [CI and tool examples](ci-and-tool-examples.md) · [RTM](rtm.md)
+**Related:** delivery sequence phases 4 to 6, and 8, Operate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [threat model](threat-model.md) · [CI and tool examples](ci-and-tool-examples.md) · [RTM](requirements_traceability.md)
 
 ## Baseline for every project
 
@@ -50,7 +50,7 @@ Outside GitHub, or where a feature is not in your plan, run an equivalent tool b
 - [ ] `SECURITY.md` says how to report a vulnerability privately
 - [ ] Baseline checks run, and block as above
 - [ ] Each check was tried with something it should catch
-- [ ] Security requirements have `REQ-NNN` IDs in the [RTM](rtm.md)
+- [ ] Security requirements have `REQ-NNN` IDs in the [RTM](requirements_traceability.md)
 
 ## References
 

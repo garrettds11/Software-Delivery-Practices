@@ -4,7 +4,7 @@ Requirements and issues registers for projects on your own computer, on GitLab o
 
 | File | What it holds | Page to read it |
 |---|---|---|
-| `docs/requirements.yaml` | Requirements, with the [RTM](../rtm.md) columns | `docs/requirements.html` |
+| `docs/rtm.yaml` | The [requirements traceability matrix](../requirements_traceability.md) (RTM) | `docs/rtm.html` |
 | `docs/issues.yaml` | Work items. Use it only where there is no issue tracker | `docs/issues.html` |
 
 The YAML files are the records. The pages are read-only and are rebuilt by the scripts.
@@ -19,20 +19,20 @@ The YAML files are the records. The pages are read-only and are rebuilt by the s
 
 1. Commit the copied files.
 2. Run `git config core.hooksPath .githooks`. On Linux or macOS, also run `chmod +x .githooks/*`. If the project already has hooks, add these to them instead.
-3. Write your [PRD](../prd.md), with requirements in the section 6 table.
+3. Copy the [requirements template](../Requirements_Template.md) to `docs/req.md` and fill it in. The [PRD template](../Standard_PRD_Template.md) guides that conversation.
 4. Run `python3 scripts/build_register.py`, then `python3 scripts/issues.py`.
 
 ## Daily use
 
 Run these from the project root.
 
-**A new requirement** (from a ticket, a person, a bug or a review). It gets the next ID, starts as `Proposed` and is added to the PRD table:
+**A new requirement** (from a ticket, a person, a bug or a review). Add a block to `docs/req.md` and run `build_register.py` again, or add it straight to the RTM. Either way it starts as `Proposed`:
 
 ```text
 python3 scripts/build_register.py add --requirement "The system SHALL export a report as PDF." --acceptance "The file opens in a PDF reader" --source "ticket from the owner"
 ```
 
-**Change a requirement.** Changing the `requirement` or `acceptance` also changes the PRD row and returns it to `Proposed`:
+**Change a record** in the RTM, not in `req.md`. Changing the `requirement` or `acceptance` returns it to `Proposed`:
 
 ```text
 python3 scripts/build_register.py set REQ-002 status Approved
@@ -53,7 +53,7 @@ python3 scripts/issues.py add --title "Export report as PDF" --type feature --re
 python3 scripts/issues.py set ISS-001 status "In progress"
 ```
 
-Fields: `title`, `type`, `wanted`, `done_when`, `requirements`, `group`, `status`, `branch`. The register's `work_item` column follows the issues.
+Fields: `title`, `type`, `wanted`, `done_when`, `requirements`, `group`, `status`, `branch`. The RTM's `work_item` column follows the issues.
 
 **Check everything:** `python3 scripts/issues.py --check`. Add `--help` after any `add` or `set` to list its options.
 
@@ -64,4 +64,4 @@ Fields: `title`, `type`, `wanted`, `done_when`, `requirements`, `group`, `status
 - An issue is `Done` only when its requirements name their tests.
 - A refused command writes nothing. Fix the cause; do not work around it.
 
-You can edit the YAML by hand. Keep the PRD the same, then run `python3 scripts/issues.py` to check. Hooks catch mistakes, but anyone with write access can skip them.
+You can edit the YAML by hand. Then run `python3 scripts/issues.py` to check. Hooks catch mistakes, but anyone with write access can skip them.

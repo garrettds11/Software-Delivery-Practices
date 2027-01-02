@@ -1,8 +1,8 @@
 # Data flow template
 
-Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in the [product requirements document (PRD)](prd.md), section 8.2.
+Shows what data moves where, for design. It needs no security background, and it is where a [threat model](threat-model.md) starts. In a project it belongs in the [product requirements document (PRD)](Standard_PRD_Template.md), section 8.2.
 
-**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [threat model](threat-model.md) · [API design](api.md)
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](Standard_PRD_Template.md) · [threat model](threat-model.md) · [API design](api.md)
 
 ## How to draw one
 

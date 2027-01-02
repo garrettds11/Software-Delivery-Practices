@@ -1,10 +1,10 @@
 # Code Traceability Matrix (CTM) template
 
-Traces code **backward**: why each part exists and what tests it. It is a register of all code, so code that no requirement asks for, added by mistake or on purpose, is visible. It also shows what a change can affect. Use it with the [requirements traceability matrix](rtm.md).
+Traces code **backward**: why each part exists and what tests it. It is a register of all code, so code that no requirement asks for, added by mistake or on purpose, is visible. It also shows what a change can affect. Use it with the [requirements traceability matrix](requirements_traceability.md).
 
 See the [traceability map](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/traceability-map.svg) ([spec for agents](../diagrams/traceability-map.yaml)) for how this works with the RTM.
 
-**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](rtm.md) · [testing](testing.md) · [code security](code-security.md)
+**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [RTM](requirements_traceability.md) · [testing](testing.md) · [code security](code-security.md)
 
 ## How to use it
 
@@ -28,7 +28,7 @@ See the [traceability map](https://garrettds11.github.io/Software-Delivery-Pract
 
 ## Check script
 
-Save as `scripts/ctm-check.sh` and run it in continuous integration (CI): `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.md src`. The three arguments are your CTM, your RTM (or `requirements.yaml`) and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
+Save as `scripts/ctm-check.sh` and run it in continuous integration (CI): `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.yaml src`. The three arguments are your CTM, your RTM and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
 
 ```bash
 #!/usr/bin/env bash
