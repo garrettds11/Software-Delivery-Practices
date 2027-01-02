@@ -15,6 +15,8 @@ SDD is also a common abbreviation for *software design document*. In these pages
 
 A **software requirements specification (SRS)** is the precise list of requirements. For a small project it does not need to be a separate document: section 6 of the PRD does that job.
 
+In a project, a YAML **requirements register** can hold the official list for scripts and agents to read. The [register workflow](build-register.yml) builds it from the PRD.
+
 ## The order
 
 1. Write each requirement as "The system SHALL…" and give it an ID.

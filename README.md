@@ -30,11 +30,15 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 
 ## Set up another project
 
-One GitHub Actions workflow opens an issue in your project with the setup prompt and a checklist: what to draft, what already exists, and the rules that keep development tied to requirements. It changes no files and needs no API key.
+A GitHub Actions workflow opens an issue in your project with the setup prompt and a checklist: what to draft, what already exists, and the rules that keep development tied to requirements. It changes no files and needs no API key.
 
 1. Save <a href="templates/setup-project.yml" download>setup-project.yml</a> as `.github/workflows/setup-project.yml` on your project's default branch.
 2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**.
 3. Give the new issue to your agent, or work through it yourself.
+
+Once the project has a PRD, a second workflow builds a YAML requirements register from it: save <a href="templates/build-register.yml" download>build-register.yml</a> the same way and run **Build requirements register**. It proposes `docs/requirements.yaml` as a pull request, and on later runs adds only new requirements. In your project, first turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+
+On GitLab or another platform? Clone this repository next to your own projects and point your agent to its `AGENTS.md`. The workflows are GitHub-only, so use the prompt at the top of that file instead, with the local path in place of the URL.
 
 ## Make it yours
 

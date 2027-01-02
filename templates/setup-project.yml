@@ -33,6 +33,7 @@ jobs:
             if [ -n "$files" ]; then echo "found \`$files\`"; else echo "not found"; fi
           }
           prd=$(found '(^|/)[^/]*prd[^/]*\.md$')
+          reg=$(found '(^|/)requirements\.ya?ml$')
           rtm=$(found '(^|/)[^/]*(rtm|traceability)[^/]*\.md$')
           agents=$(found '(^|/)(agents|claude)\.md$')
           ci=$(found '^\.github/workflows/[^/]+\.ya?ml$')
@@ -49,6 +50,7 @@ jobs:
 
           ## Identify the requirements
           - [ ] [PRD]($base/templates/prd.md): requirements with IDs (REQ-001) and an acceptance criterion for each. Now: $prd
+          - [ ] [Requirements register]($base/templates/build-register.yml): a YAML file built from the PRD by that workflow. Now: $reg
           - [ ] [RTM]($base/templates/rtm.md): each requirement traced to code and tests. Now: $rtm
 
           ## Keep development to them
