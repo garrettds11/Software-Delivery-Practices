@@ -144,6 +144,21 @@ Spec for agents: [`5-urgent-fix.yaml`](../diagrams/5-urgent-fix.yaml).
 
 ---
 
+### Branch rules on GitHub
+
+Two rulesets hold the default model: <a href="github/best_practices_main.json" download>best_practices_main.json</a> and <a href="github/best_practices_dev.json" download>best_practices_dev.json</a>. Import each under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
+
+| | `main` | `dev` |
+|---|---|---|
+| Pull request, 0 approvals | Required | Required |
+| Required check | `full-suite` | `quick-checks` |
+| Merge methods | Merge commit | Squash, merge commit |
+| Deleting and force pushes | Blocked | Blocked |
+
+Import them after `dev` exists and CI has jobs with those two names. Neither asks a branch to be up to date first: `main` is a merge commit ahead of `dev` after every release.
+
+---
+
 ## 5. Test tiers
 
 Define one command for each tier. People, agents and CI all use the same command.
