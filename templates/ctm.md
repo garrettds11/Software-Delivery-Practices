@@ -28,7 +28,7 @@ See the [traceability map](https://garrettds11.github.io/Software-Delivery-Pract
 
 ## Check script
 
-Save as `scripts/ctm-check.sh` and run it in continuous integration (CI): `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.md src`. The three arguments are your CTM, your RTM and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
+Save as `scripts/ctm-check.sh` and run it in continuous integration (CI): `bash scripts/ctm-check.sh docs/ctm.md docs/rtm.md src`. The three arguments are your CTM, your RTM (or `requirements.yaml`) and your code folder. It fails on a file with no row, a blank requirement cell or an ID that is not in the RTM.
 
 ```bash
 #!/usr/bin/env bash
@@ -42,7 +42,7 @@ while IFS= read -r file; do
   ids=$(cut -d'|' -f4 <<<"$row" | grep -oE 'REQ-[0-9]+' || true)
   if [ -z "$ids" ]; then echo "NO REQUIREMENT: $file"; status=1; continue; fi
   for id in $ids; do
-    grep -qE "^\| *$id *\|" "$rtm" || { echo "UNKNOWN $id: $file"; status=1; }
+    grep -qE "^\| *$id *\||^ *- id: *\"?$id\"? *$" "$rtm" || { echo "UNKNOWN $id: $file"; status=1; }
   done
 done <<<"$files"
 exit $status
