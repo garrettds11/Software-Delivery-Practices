@@ -45,9 +45,9 @@ I'm working in <your repository> and need to set it up for spec-driven developme
 It follows [Setting up a project](AGENTS.md#setting-up-a-project). To do it yourself:
 
 1. Save <a href="templates/github/setup-project.yml" download>setup-project.yml</a> and <a href="templates/github/build-register.yml" download>build-register.yml</a> in `.github/workflows/` on your project's default branch.
-2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**. Run it once, then disable or delete it.
+2. Under **Settings → Actions → General → Actions permissions**, allow actions created by GitHub, or the workflows will not start. Then open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**. Run it once, then disable or delete it.
 3. Give the new issue to your agent, or work through it yourself.
-4. Under **Settings → Actions → General → Actions permissions**, allow actions created by GitHub, or the workflows will not start. Before the first build, also turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. **Build the requirements traceability matrix** then runs whenever `docs/req.md` changes on `main` or `dev`, and you can run it yourself. It proposes `docs/rtm.yaml` and `docs/rtm_register.html`, a page for reading it, as a pull request, into `dev` if you have one. It adds new requirements; edits and deletions are reported for you to apply to the RTM.
+4. Before the first build, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. **Build the requirements traceability matrix** then runs whenever `docs/req.md` changes on `main` or `dev`, and you can run it yourself. It proposes `docs/rtm.yaml` and `docs/rtm_register.html`, a page for reading it, as a pull request, into `dev` if you have one. It adds new requirements; edits and deletions are reported for you to apply to the RTM.
 
 ### Local, GitLab or offline
 
