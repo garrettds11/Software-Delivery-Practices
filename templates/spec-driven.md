@@ -15,7 +15,7 @@ SDD is also a common abbreviation for *software design document*. In these pages
 
 A **software requirements specification (SRS)** is the precise list of requirements. For a small project it does not need to be a separate document: section 6 of the PRD does that job.
 
-In a project, a YAML **requirements register** can hold the official list for scripts and agents to read. The [register script](build_register.py) builds it from the PRD, with an HTML page for people to read; the [register workflow](build-register.yml) runs it on GitHub.
+In a project, a YAML **requirements register** can hold the official list for scripts and agents to read. It has the same columns as the RTM. On GitHub, the [register workflow](github/build-register.yml) builds it from the PRD. Elsewhere, the [register script](local/build_register.py) does, and also writes a page to read it.
 
 ## The order
 

@@ -11,17 +11,19 @@ Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 ## How to use it
 
 - Give every "The system SHALL…" statement in PRD section 6 an ID: `REQ-001`, `REQ-002`, and so on. Never reuse or renumber an ID.
-- Each requirement has an [acceptance criterion in the PRD](prd.md). The Tests column names the tests that check it.
+- Copy each requirement's [acceptance criterion from the PRD](prd.md), and change both together. The Tests column names the tests that check it.
 - Add the row when the requirement is written. Fill the other columns as the work happens, in the same change.
 - A requirement that is dropped stays, with status `Dropped` and the reason.
 
 ## Matrix
 
-| ID | Requirement | Source | Design | Work item | Code | Tests | Status |
-|---|---|---|---|---|---|---|---|
-| REQ-{{NNN}} | The system SHALL {{behavior}} | {{PRD section, ticket or person}} | {{design doc, API operation or architecture decision record}} | {{work item ID}} | {{module or path}} | {{test names or IDs}} | {{status}} |
+| ID | Requirement | Acceptance criterion | Source | Design | Work item | Code | Tests | Status |
+|---|---|---|---|---|---|---|---|---|
+| REQ-{{NNN}} | The system SHALL {{behavior}} | Given {{starting state}}, when {{action}}, then {{result}} | {{PRD section, ticket or person}} | {{design doc, API operation or architecture decision record}} | {{work item ID}} | {{module or path}} | {{test names or IDs}} | {{status}} |
 
 **Status:** `Proposed`, `Approved`, `In progress`, `Implemented`, `Verified`, `Dropped`. `Verified` means its tests passed on the commit being released.
+
+A project with a YAML [requirements register](spec-driven.md) keeps this matrix there, with the same columns, so there is only one copy.
 
 ## Check before a release
 

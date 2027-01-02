@@ -30,15 +30,33 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
 
 ## Set up another project
 
+Use the part that matches where your project lives. The GitHub workflows need nothing from the local tools.
+
+### On GitHub
+
 A GitHub Actions workflow opens an issue in your project with the setup prompt and a checklist: what to draft, what already exists, and the rules that keep development tied to requirements. It changes no files and needs no API key.
 
-1. Save <a href="templates/setup-project.yml" download>setup-project.yml</a> as `.github/workflows/setup-project.yml` on your project's default branch.
+1. Save <a href="templates/github/setup-project.yml" download>setup-project.yml</a> as `.github/workflows/setup-project.yml` on your project's default branch.
 2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**.
 3. Give the new issue to your agent, or work through it yourself.
 
-Once the project has a PRD, a second workflow builds a YAML requirements register from it: save <a href="templates/build-register.yml" download>build-register.yml</a> the same way, save <a href="templates/build_register.py" download>build_register.py</a> as `scripts/build_register.py`, and run **Build requirements register**. It proposes `docs/requirements.yaml`, with a `requirements.html` page for reading it, as a pull request, and on later runs adds only new requirements. In your project, first turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+Once the project has a PRD, a second workflow builds a YAML requirements register from it: save <a href="templates/github/build-register.yml" download>build-register.yml</a> the same way and run **Build requirements register**. It proposes `docs/requirements.yaml` as a pull request, and on later runs adds only new requirements. In your project, first turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
-On GitLab or another platform? Clone this repository next to your own projects and point your agent to its `AGENTS.md`. The workflows are GitHub-only, so use the prompt at the top of that file instead, with the local path in place of the URL. To build the register there, or offline, run `python3 scripts/build_register.py` yourself; it needs Python 3 and PyYAML.
+### Local, GitLab or offline
+
+Clone this repository next to your project and give your agent the prompt at the top of `AGENTS.md`, with the local path in place of the URL. For registers that work without a host, copy these into your project. They need Python 3 and PyYAML.
+
+| Save this | As | It gives you |
+|---|---|---|
+| <a href="templates/local/build_register.py" download>build_register.py</a> | `scripts/build_register.py` | `docs/requirements.yaml` from your PRD, and a page to read it |
+| <a href="templates/local/issues.py" download>issues.py</a> | `scripts/issues.py` | `docs/issues.yaml` for your work items, a check, and a page to read it |
+| <a href="templates/local/hooks/pre-commit" download>pre-commit</a> and <a href="templates/local/hooks/commit-msg" download>commit-msg</a> | `.githooks/` | Commits refused when they name no issue or the register has problems |
+
+1. Commit the copied files, then run `git config core.hooksPath .githooks`. On Linux or macOS, also run `chmod +x .githooks/*`. If the project already has hooks, add these to them instead.
+2. Run `python3 scripts/build_register.py`, then `python3 scripts/issues.py`.
+3. Have your agent work one issue at a time, as the top of `docs/issues.yaml` describes.
+
+Hooks catch mistakes, but anyone with write access can skip them. Use the issues register only where there is no tracker.
 
 ## Make it yours
 

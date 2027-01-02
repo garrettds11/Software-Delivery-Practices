@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Refuses a commit of anything outside docs/ unless its message names a listed issue.
+# Save as .githooks/commit-msg, then: git config core.hooksPath .githooks
+[ -f docs/issues.yaml ] || exit 0
+message=$(grep -v '^#' "$1")
+case $message in Merge*|Revert*) exit 0 ;; esac
+git diff --cached --name-only | grep -qv '^docs/' || exit 0
+id=$(printf '%s\n' "$message" | grep -oE 'ISS-[0-9]+' | head -n 1)
+if [ -z "$id" ]; then
+  echo "Refused: name the issue in the commit message, such as ISS-001." >&2
+  exit 1
+fi
+if ! grep -qE "^ *- id: *[\"']?$id[\"']? *$" docs/issues.yaml; then
+  echo "Refused: $id is not in docs/issues.yaml." >&2
+  exit 1
+fi

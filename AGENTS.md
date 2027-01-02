@@ -30,14 +30,24 @@ For a new project, start with the delivery sequence, then the PRD, then the bran
 
 Each template's **Related** line names its phase in the delivery sequence and the templates that go with it. Follow it when the task reaches further than one row above.
 
-## Workflows to add to the target project
+## Tools to add to the target project
 
 Ask before adding any of these, and never overwrite an existing file.
 
-- `templates/setup-project.yml`: save as `.github/workflows/setup-project.yml`. It opens a setup issue.
-- `templates/build-register.yml` with `templates/build_register.py`: once there is a PRD, save as `.github/workflows/build-register.yml` and `scripts/build_register.py`. It proposes `docs/requirements.yaml` and `docs/requirements.html` as a pull request.
+**On GitHub** (these need nothing from the local tools):
 
-The person must turn on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*" before running the register workflow. Both workflows must be on the default branch to run, and they are GitHub only. Elsewhere, run `python3 scripts/build_register.py` in the project.
+- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. It opens a setup issue.
+- `templates/github/build-register.yml`: once there is a PRD, save as `.github/workflows/build-register.yml`. It proposes `docs/requirements.yaml` as a pull request. The person must first turn on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*".
+
+Both must be on the default branch to run.
+
+**Local, GitLab or offline:**
+
+- `templates/local/build_register.py`: save as `scripts/build_register.py`. It writes the requirements register and a page to read it.
+- `templates/local/issues.py`: save as `scripts/issues.py`, only where there is no issue tracker. It writes, checks and shows `docs/issues.yaml`.
+- `templates/local/hooks/`: save into `.githooks/` and run `git config core.hooksPath .githooks`. Never skip a hook.
+
+Where `docs/issues.yaml` exists, follow the steps at the top of that file.
 
 ## How to apply it
 
@@ -47,7 +57,7 @@ The person must turn on *Settings* → *Actions* → *General* → "*Allow GitHu
 - In the branch and CI policy, keep each default unless an alternate fits better, and record why.
 - The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
 - `diagrams/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
-- Do not copy the Markdown templates into the target project. Draft its documents from them; those drafts are its source of truth. The workflow files, `build_register.py` and `openapi-starter.yaml` are meant to be copied.
+- Do not copy the Markdown templates into the target project. Draft its documents from them; those drafts are its source of truth. The files in `templates/github/` and `templates/local/`, and `openapi-starter.yaml`, are meant to be copied.
 
 ## Reading order and formats
 

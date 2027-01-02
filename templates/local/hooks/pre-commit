@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Refuses a commit while the issues register has problems.
+# Save as .githooks/pre-commit, then: git config core.hooksPath .githooks
+[ -f docs/issues.yaml ] || exit 0
+for py in python3 python; do "$py" -c "" 2>/dev/null && break; done
+exec "$py" scripts/issues.py --check
