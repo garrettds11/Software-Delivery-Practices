@@ -1,0 +1,66 @@
+# Opens one issue in YOUR project that sets up requirements-driven development.
+# Copy this file to .github/workflows/setup-project.yml on your default branch,
+# then run it from the Actions tab. It changes no files. Issues must be enabled.
+# Source: https://github.com/garrettds11/Software-Delivery-Practices
+name: Set up requirements-driven development
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Open the setup issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Set up requirements-driven development"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json title,url \
+            --jq ".[] | select(.title == \"$title\") | .url")
+          if [ -n "$existing" ]; then
+            echo "Already open: $existing"
+            exit 0
+          fi
+
+          found() {
+            files=$(git ls-files | grep -iE "$1" | grep -v 'setup-project\.yml$' | head -n 3 | paste -sd ' ' -)
+            if [ -n "$files" ]; then echo "found \`$files\`"; else echo "not found"; fi
+          }
+          prd=$(found '(^|/)[^/]*prd[^/]*\.md$')
+          rtm=$(found '(^|/)[^/]*(rtm|traceability)[^/]*\.md$')
+          agents=$(found '(^|/)(agents|claude)\.md$')
+          ci=$(found '^\.github/workflows/[^/]+\.ya?ml$')
+
+          base=https://github.com/garrettds11/Software-Delivery-Practices/blob/main
+          cat > "$RUNNER_TEMP/issue.md" <<BODY
+          Give this to your agent, or work through it yourself.
+
+          \`\`\`text
+          Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
+          Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
+          Never overwrite an existing file, don't guess--ask--and show the plan before writing.
+          \`\`\`
+
+          ## Identify the requirements
+          - [ ] [PRD]($base/templates/prd.md): requirements with IDs (REQ-001) and an acceptance criterion for each. Now: $prd
+          - [ ] [RTM]($base/templates/rtm.md): each requirement traced to code and tests. Now: $rtm
+
+          ## Keep development to them
+          - [ ] [Agents file]($base/templates/branch-and-ci-policy.md) states these rules. Now: $agents
+            - Every work item and pull request names its requirement IDs
+            - A change in behavior updates the PRD and RTM in the same change
+            - Work with no requirement is raised with the owner before it is built
+          - [ ] CI runs [tests]($base/templates/testing.md) and [security checks]($base/templates/code-security.md) on every pull request. Now: $ci
+          - [ ] Open questions are listed for the owner
+
+          "Found" means a file with a matching name exists, not that it is complete.
+          Add a CTM, threat model or API design only if the project calls for one.
+          BODY
+
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/issue.md"

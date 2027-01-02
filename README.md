@@ -28,6 +28,14 @@ In the order of the [software delivery sequence](https://garrettds11.github.io/S
    Organize the backlog with the [work tracking framework](templates/work-tracking.md).
 4. **Trace the work** with the [RTM](templates/rtm.md) and [CTM](templates/ctm.md). Start the RTM with the requirements and keep both current as code lands.
 
+## Set up another project
+
+One GitHub Actions workflow opens an issue in your project with the setup prompt and a checklist: what to draft, what already exists, and the rules that keep development tied to requirements. It changes no files and needs no API key.
+
+1. Save <a href="templates/setup-project.yml" download>setup-project.yml</a> as `.github/workflows/setup-project.yml` on your project's default branch.
+2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**.
+3. Give the new issue to your agent, or work through it yourself.
+
 ## Make it yours
 
 Copy what you need into your own project and change it: fork the repository, or save single files. Templates are [CC0](LICENSE-TEMPLATES), so no credit is needed. The [PRD](templates/prd.md) and [application intake](templates/intake.md) pages each say how to use and adapt them.
