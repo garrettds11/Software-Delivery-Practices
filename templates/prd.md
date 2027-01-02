@@ -1,6 +1,6 @@
 > This is a simple PRD format to get a project in flight quickly whether it is new or preexisting. For a new project, write the "As-Is" sections as the intended v1.
 
-**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [application intake](intake.md) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [API design](api.md) · [work tracking](work-tracking.md)
+**Related:** delivery sequence phase 2, Requirements ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [spec-driven development](spec-driven.md) · [application intake](intake.md) · [RTM](rtm.md) · [CTM](ctm.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [API design](api.md) · [work tracking](work-tracking.md)
 
 ---
 
@@ -10,7 +10,7 @@
 
 1. **Get your own copy:** <a href="prd.md" download>download the Markdown</a> into your project, or fork the repository. It is [CC0](../LICENSE-TEMPLATES): no credit needed.
 2. **Fill it in.** If you used the optional [application intake](intake.md), its answers cover users (section 1), features (5) and constraints (7).
-3. **Number the requirements** in section 6 (`REQ-001`, `REQ-002`) and trace them in the [RTM](rtm.md).
+3. **Number the requirements** in section 6 (`REQ-001`, `REQ-002`), give each an acceptance criterion, and trace them in the [RTM](rtm.md).
 4. **Make it yours:** add, drop or rename sections to fit the project. Mark what you do not know yet as open instead of guessing.
 
 ---
@@ -90,6 +90,12 @@ What is explicitly **not** in scope right now.
 This section captures EXACT required behavior for the current build.
 
 Must be written as “The system SHALL…”
+
+Give each requirement an acceptance criterion that a test can check. For a small project, this section is the software requirements specification (SRS).
+
+| ID | Requirement | Acceptance criterion |
+|---|---|---|
+| REQ-{{NNN}} | The system SHALL {{behavior}} | Given {{starting state}}, when {{action}}, then {{result}} |
 
 ---
 

@@ -11,6 +11,7 @@ Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 ## How to use it
 
 - Give every "The system SHALL…" statement in PRD section 6 an ID: `REQ-001`, `REQ-002`, and so on. Never reuse or renumber an ID.
+- Each requirement has an [acceptance criterion in the PRD](prd.md). The Tests column names the tests that check it.
 - Add the row when the requirement is written. Fill the other columns as the work happens, in the same change.
 - A requirement that is dropped stays, with status `Dropped` and the reason.
 
@@ -27,3 +28,4 @@ Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 - [ ] Every approved requirement in this release has code and at least one test, or a written reason why not
 - [ ] Every requirement marked `Verified` has a passing result on the release commit
 - [ ] Every requirement has a source
+- [ ] Every approved requirement has an acceptance criterion

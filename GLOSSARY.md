@@ -11,20 +11,27 @@ Acronyms and terms used in these pages.
 | CI | Continuous integration: changes are merged often, and each one is built and tested automatically |
 | CD | Continuous delivery: `main` is always ready to release. Also continuous deployment: every change that passes is released automatically |
 | CI/CD | Continuous integration and continuous delivery (or deployment), usually run as one pipeline |
+| Product lifecycle | Everything from the idea for a product to its retirement. These pages cover the delivery part |
+| SDD | [Spec-driven development](templates/spec-driven.md). Elsewhere it can also mean software design document |
 
 ## Requirements and design
 
 | Acronym | Meaning |
 |---|---|
+| Acceptance criterion | A checkable statement of what must be true for a requirement to be met |
 | ADR | Architecture decision record |
 | API | Application programming interface |
 | CTM | Code traceability matrix |
+| IEC | International Electrotechnical Commission |
+| IEEE | Institute of Electrical and Electronics Engineers |
+| ISO | International Organization for Standardization |
 | ITSM | IT service management |
 | MVP | Minimum viable product |
 | PRD | Product requirements document |
 | REQ | Requirement, as the prefix of a requirement ID |
 | RFC | Request for Comments, an internet standards document |
 | RTM | Requirements traceability matrix |
+| SRS | Software requirements specification |
 | UI | User interface |
 
 ## Security and compliance

@@ -10,7 +10,7 @@ If the person wants to suggest an improvement to this material, draft it by foll
 |---|---|---|
 | Take a new request from idea to release | `diagrams/software-delivery-sequence.puml` | The phases and roles, scaled to the project |
 | Scope a new app or pick its stack | `templates/intake.md` | Answers, choices with reasons, and open questions. Do not guess an answer. `intake-tool.html` is for people |
-| Write or update requirements | `templates/prd.md` | A PRD |
+| Write or update requirements | `templates/prd.md`; `templates/spec-driven.md` shows how the documents fit | A PRD with an acceptance criterion for each requirement |
 | Trace requirements to code and tests | `templates/rtm.md`, `templates/ctm.md` and `diagrams/traceability-map.yaml` | An RTM and a CTM, updated in the same change as the code |
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` and `diagrams/1-branch-model.yaml` to `5-urgent-fix.yaml` | An agents file, CI setup and bot cycles, as its section 11 describes |
