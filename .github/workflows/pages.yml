@@ -34,7 +34,7 @@ jobs:
         env:
           JEKYLL_ENV: production
       # Serve the Markdown next to the pages so the download links save a file.
-      - run: cp templates/*.md _site/templates/
+      - run: cp templates/*.md _site/templates/ && cp templates/local/*.md _site/templates/local/
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 

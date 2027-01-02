@@ -47,7 +47,7 @@ Both must be on the default branch to run.
 - `templates/local/issues.py`: save as `scripts/issues.py`, only where there is no issue tracker. It writes, checks and shows `docs/issues.yaml`.
 - `templates/local/hooks/`: save into `.githooks/` and run `git config core.hooksPath .githooks`. Never skip a hook.
 
-Where `docs/issues.yaml` exists, follow the steps at the top of that file.
+`templates/local/registers.md` lists the commands. Where `docs/issues.yaml` exists, follow the steps at the top of that file. Record new or changed requirements with `add` and `set`, not by rebuilding. Only the person approves a requirement.
 
 ## How to apply it
 

@@ -6,7 +6,9 @@
 #     python3 scripts/build_register.py
 # Needs Python 3 and PyYAML. Runs offline and works with any git host, or none.
 # It reads requirement tables and "SHALL" statements from your PRD. Run it again
-# to add new requirements: existing entries and IDs are never rewritten.
+# to add new requirements from the PRD: existing entries and IDs are never rewritten.
+# After the PRD: "add" records a new requirement, "set" changes one field, and both
+# keep the PRD table in step. Run "add --help" or "set --help" for the options.
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 import argparse, html, json, pathlib, re, subprocess, sys
 
@@ -15,127 +17,7 @@ try:
 except ImportError:
     sys.exit("PyYAML is required: python3 -m pip install pyyaml")
 
-args = argparse.ArgumentParser(description="Build a requirements register and an HTML view from a PRD.")
-args.add_argument("sources", nargs="*", help="PRD file(s). Default: Markdown files with 'prd' in the name.")
-args.add_argument("--register", default="docs/requirements.yaml", help="register file (default: %(default)s)")
-args.add_argument("--no-view", action="store_true", help="do not write the HTML page")
-args.add_argument("--summary", help="also write the summary to this file")
-args = args.parse_args()
-register = pathlib.Path(args.register)
-
-
-def find_prds():
-    try:
-        files = subprocess.check_output(["git", "ls-files", "*.md"], text=True, stderr=subprocess.DEVNULL).splitlines()
-    except (OSError, subprocess.CalledProcessError):
-        files = []
-    if not files:  # not a git repository, or nothing committed yet
-        files = [p.as_posix() for p in pathlib.Path(".").rglob("*.md")
-                 if not any(part.startswith(".") or part == "node_modules" for part in p.parts)]
-    return sorted(f for f in files if "prd" in pathlib.Path(f).name.lower())
-
-
-sources = [pathlib.Path(s).as_posix() for s in args.sources] or find_prds()
-for src in sources:
-    if not pathlib.Path(src).is_file():
-        sys.exit(f"No such file: {src}")
-
-def clean(s):
-    return re.sub(r"\*\*|__|`", "", s).strip()
-
-def key(s):
-    return " ".join(clean(s).lower().rstrip(".").split())
-
-found = []  # [id or None, requirement, acceptance, source]
-for src in sources:
-    fenced, last, where = False, None, src
-    for line in pathlib.Path(src).read_text(encoding="utf-8").splitlines():
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-            continue
-        if fenced or "{{" in line:
-            continue
-        heading = re.match(r"#+\s*\**\s*(\d+(?:\.\d+)*)", line)
-        if heading:
-            where = f"{src} section {heading.group(1)}"
-        if line.lstrip().startswith("|"):
-            cells = [clean(c) for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
-            if len(cells) > 1 and re.fullmatch(r"REQ-\d+", cells[0]) and cells[1]:
-                found.append([cells[0], cells[1], cells[2] if len(cells) > 2 else "", where])
-            last = None
-            continue
-        text = clean(re.sub(r"^\s*(?:[-*+]|\d+\.|#+|>)\s+", "", line))
-        crit = re.match(r"(?i)acceptance(?: criteri(?:on|a))?\s*:\s*(.+)", text)
-        if crit and last is not None:
-            found[last][2] = crit.group(1)
-            continue
-        m = re.match(r"(?:\[?(REQ-\d+)\]?\s*[:.\-]?\s*)?(.*\bSHALL\s+\w.*)", text)
-        if m:
-            found.append([m.group(1), m.group(2), "", where])
-            last = len(found) - 1
-        elif text:
-            last = None
-
-exists = register.exists()
-old_text = register.read_text(encoding="utf-8") if exists else ""
-entries = ((yaml.safe_load(old_text) or {}).get("requirements") or []) if exists else []
-by_id = {e["id"]: e for e in entries}
-for e in entries:  # the first version called this field "statement"
-    if "requirement" not in e and "statement" in e:
-        e["requirement"] = e["statement"]
-by_text = {key(e.get("requirement", "")): e for e in entries}
-numbers = [int(i[4:]) for i in list(by_id) + [f[0] for f in found if f[0]] if re.fullmatch(r"REQ-\d+", i)]
-next_number = max(numbers, default=0)
-
-new, notes = [], []
-for rid, statement, acceptance, where in found:
-    src = where.split(" section ")[0]
-    if rid and rid in by_id:
-        if key(by_id[rid].get("requirement", "")) != key(statement):
-            notes.append(f"{rid}: the requirement in {src} differs from the register. Not changed.")
-        continue
-    if key(statement) in by_text:
-        continue
-    if not rid:
-        next_number += 1
-        rid = f"REQ-{next_number:03d}"
-        notes.append(f"{rid}: new ID. Add it to {src}.")
-    entry = {"id": rid, "requirement": statement, "acceptance": acceptance, "source": where,
-             "design": "", "work_item": "", "code": "", "tests": "", "status": "Proposed"}
-    by_id[rid] = by_text[key(statement)] = entry
-    new.append(entry)
-
-missing = [e["id"] for e in list(entries) + new if not e.get("acceptance")]
-if missing:
-    notes.append("No acceptance criterion: " + ", ".join(missing))
-untested = [e["id"] for e in entries if e.get("status") == "Verified" and not e.get("tests")]
-if untested:
-    notes.append("Verified but no tests named: " + ", ".join(untested))
-if not sources:
-    notes.append("No PRD file was found.")
-
-if new or not exists:
-    indent = re.search(r"^( *)- ", old_text, re.M)
-    pad = indent.group(1) if indent else "  "
-    block = "".join(
-        pad + "- " + f"\n{pad}  ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in e.items()) + "\n"
-        for e in new)
-    if exists:
-        text = re.sub(r"^requirements:\s*\[\]\s*$", "requirements:", old_text, flags=re.M).rstrip("\n") + "\n" + block
-    else:
-        text = ("# Requirements register: the official list of requirements, with the RTM columns.\n"
-                "# Fill design, work_item, code and tests as the work happens.\n"
-                "# Change it by pull request. Never reuse or renumber an ID.\n"
-                "# status: Proposed, Approved, In progress, Implemented, Verified, Dropped\n"
-                "version: 1\nrequirements:\n" + block)
-    check = yaml.safe_load(text).get("requirements") or []
-    if len(check) != len(entries) + len(new):
-        sys.exit(f"Could not add to {register}: keep 'requirements:' as its last key.")
-    register.parent.mkdir(parents=True, exist_ok=True)
-    register.write_text(text, encoding="utf-8")
-
-
-# --- page: keep this block identical in build_register.py and issues.py ---
+# --- shared: keep this block identical in build_register.py and issues.py ---
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -223,7 +105,7 @@ filter();
 """
 
 
-def write_page(path, title, source, columns, records, problems=(), flagged=()):
+def write_page(path, title, source, command, columns, records, problems=(), flagged=()):
     """A read-only page for people. columns are (heading, class); records are lists of values."""
     statuses, lines = [], []
     for record in records:
@@ -245,23 +127,315 @@ def write_page(path, title, source, columns, records, problems=(), flagged=()):
         "OPTIONS": "".join(f"<option>{html.escape(s)}</option>" for s in statuses),
         "PROBLEMS": f'<ul class="problems">{items}</ul>\n' if items else "",
         "HEAD": "".join(f"<th>{heading}</th>" for heading, _ in columns),
-        "FOOT": f"Generated from {html.escape(source)}. Edit that file, not this page.",
+        "FOOT": f"Generated from {html.escape(source)}. To change it, run {html.escape(command)} add or set, or edit that file.",
         "ROWS": "".join(lines),
     }
     page = PAGE
     for name, value in parts.items():  # ROWS goes last, so record text is never substituted
         page = page.replace(f"__{name}__", value)
     path.write_text(page, encoding="utf-8")
-# --- end page ---
+
+
+def append_record(text, name, record):
+    """Add a record at the end of the list, keeping comments. The list must be the last key."""
+    old = (yaml.safe_load(text) or {}).get(name) or []
+    indent = re.search(r"^( *)- id:", text, re.M)
+    pad = indent.group(1) if indent else "  "
+    block = pad + "- " + f"\n{pad}  ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in record.items()) + "\n"
+    new = re.sub(rf"^{name}:\s*\[\]\s*$", f"{name}:", text, flags=re.M).rstrip("\n") + "\n" + block
+    if yaml.safe_load(new).get(name) != old + [record]:
+        sys.exit(f"Could not add the record: keep '{name}:' as the last key, or edit the file by hand.")
+    return new
+
+
+def set_field(text, name, rid, field, value):
+    """Change one field of one record, keeping everything else as written."""
+    expected = yaml.safe_load(text)
+    for record in expected.get(name) or []:
+        if record.get("id") == rid:
+            record[field] = value
+    lines = text.splitlines()
+    start = next((n for n, line in enumerate(lines)
+                  if re.match(rf"\s*- id:\s*[\"']?{re.escape(rid)}[\"']?\s*$", line)), None)
+    if start is None:
+        sys.exit(f"Could not find {rid} (its 'id' must come first). Edit the file by hand.")
+    depth = lines[start].index("-") + 2
+    end = start + 1
+    while end < len(lines) and (not lines[end].strip() or lines[end].startswith(" " * depth)):
+        end += 1
+    at = next((n for n in range(start + 1, end) if lines[n].startswith(" " * depth + field + ":")), None)
+    new_line = " " * depth + f"{field}: {json.dumps(value, ensure_ascii=False)}"
+    if at is None:
+        lines.insert(start + 1, new_line)
+    else:
+        after = at + 1  # drop the rest of a value written over several lines
+        while after < end and (lines[after].startswith(" " * (depth + 1)) or lines[after].startswith(" " * depth + "- ")):
+            after += 1
+        lines[at:after] = [new_line]
+    new = "\n".join(lines) + "\n"
+    if yaml.safe_load(new) != expected:
+        sys.exit(f"Could not change {rid} safely. Edit the file by hand.")
+    return new
+# --- end shared ---
+
+STATUSES = ("Proposed", "Approved", "In progress", "Implemented", "Verified", "Dropped")
+
+def find_prds():
+    try:
+        files = subprocess.check_output(["git", "ls-files", "*.md"], text=True, stderr=subprocess.DEVNULL).splitlines()
+    except (OSError, subprocess.CalledProcessError):
+        files = []
+    if not files:  # not a git repository, or nothing committed yet
+        files = [p.as_posix() for p in pathlib.Path(".").rglob("*.md")
+                 if not any(part.startswith(".") or part == "node_modules" for part in p.parts)]
+    return sorted(f for f in files if "prd" in pathlib.Path(f).name.lower())
+
+
+def clean(s):
+    return re.sub(r"\*\*|__|`", "", s).strip()
+
+def key(s):
+    return " ".join(clean(s).lower().rstrip(".").split())
+
+def show(register, rows):
+    """The HTML page for people."""
+    columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
+               ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
+    keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
+    write_page(register.with_suffix(".html"), "Requirements register", register.name,
+               "python3 scripts/build_register.py", columns, [[e.get(k) for k in keys] for e in rows])
+
+
+# --- commands ---
+def prd_lines(path):
+    """Lines of a PRD outside code blocks, with their numbers."""
+    fenced = False
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+        elif not fenced:
+            yield n, line
+
+
+def table_row(rid, requirement, acceptance):
+    cells = (rid, requirement, acceptance)
+    return "| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |"
+
+
+def command(name):
+    cli = argparse.ArgumentParser(prog=f"build_register.py {name}")
+    cli.add_argument("--register", default="docs/requirements.yaml", help="default: %(default)s")
+    if name == "add":
+        cli.add_argument("--requirement", required=True, help='"The system SHALL ..."')
+        cli.add_argument("--acceptance", required=True, help="a result that a test can check")
+        cli.add_argument("--source", required=True, help="ticket, person or PRD section")
+        cli.add_argument("--prd", help="PRD whose requirements table gets the row")
+    if name == "set":
+        cli.add_argument("id", help="such as REQ-002")
+        cli.add_argument("field", choices=["requirement", "acceptance", "source", "design",
+                                           "work_item", "code", "tests", "status"])
+        cli.add_argument("value")
+        cli.add_argument("--prd", help="PRD that holds the requirement")
+    a = cli.parse_args(sys.argv[2:])
+    register = pathlib.Path(a.register)
+    if not register.exists():
+        sys.exit(f"No register at {register.as_posix()}. Run build_register.py first.")
+    text = register.read_text(encoding="utf-8")
+    entries = (yaml.safe_load(text) or {}).get("requirements") or []
+    if name == "view":
+        show(register, entries)
+        return
+    prds = [pathlib.Path(a.prd)] if a.prd else [pathlib.Path(p) for p in find_prds()]
+    for p in prds:
+        if not p.is_file():
+            sys.exit(f"No such file: {p.as_posix()}")
+    prd = None  # (path, lines) to write
+
+    if name == "add":
+        requirement, acceptance, source = (" ".join(v.split()) for v in (a.requirement, a.acceptance, a.source))
+        if not re.search(r"\bSHALL\b", requirement) or "{{" in requirement or not acceptance or not source:
+            sys.exit('Write the requirement as "The system SHALL ...", with an acceptance criterion and a source.')
+        if key(requirement) in {key(e.get("requirement", "")) for e in entries}:
+            sys.exit("That requirement is already in the register.")
+        used = [e["id"] for e in entries]
+        tables = []  # (path, number of the last table row)
+        for p in prds:
+            last, inside = None, False
+            for n, line in prd_lines(p):
+                used += re.findall(r"REQ-\d+", line)
+                if re.match(r"(?i)\s*\|\s*ID\s*\|\s*Requirement\s*\|", line):
+                    inside, last = True, n
+                elif inside and line.lstrip().startswith("|"):
+                    last = n
+                else:
+                    inside = False
+            if last is not None:
+                tables.append((p, last))
+        if prds and len(tables) != 1:
+            sys.exit("Name one PRD with an '| ID | Requirement |' table using --prd.")
+        numbers = [int(i[4:]) for i in used if re.fullmatch(r"REQ-\d+", i)]
+        rid = f"REQ-{max(numbers, default=0) + 1:03d}"
+        record = {"id": rid, "requirement": requirement, "acceptance": acceptance, "source": source,
+                  "design": "", "work_item": "", "code": "", "tests": "", "status": "Proposed"}
+        text = append_record(text, "requirements", record)
+        if tables:
+            path, last = tables[0]
+            lines = path.read_text(encoding="utf-8").splitlines()
+            lines.insert(last + 1, table_row(rid, requirement, acceptance))
+            prd = (path, lines)
+        done = f"Added {rid} as Proposed."
+    else:
+        rid, field, value = a.id, a.field, " ".join(a.value.split())
+        entry = next((e for e in entries if e.get("id") == rid), None)
+        if entry is None:
+            sys.exit(f"{rid} is not in the register.")
+        if field == "status" and value not in STATUSES:
+            sys.exit("Status must be one of: " + ", ".join(STATUSES))
+        after = dict(entry, **{field: value})
+        if after.get("status") == "Verified" and not after.get("tests"):
+            sys.exit("Name the tests before marking it Verified.")
+        if after.get("status") == "Approved" and not after.get("acceptance"):
+            sys.exit("Write the acceptance criterion before approving it.")
+        done = f"Set {field} of {rid}."
+        text = set_field(text, "requirements", rid, field, value)
+        if field in ("requirement", "acceptance"):
+            if not value or (field == "requirement" and not re.search(r"\bSHALL\b", value)):
+                sys.exit('Give a value; a requirement reads "The system SHALL ...".')
+            mentions = [(p, n, line) for p in prds for n, line in prd_lines(p)
+                        if re.search(rf"\b{re.escape(rid)}\b", line)]
+            rows = [(p, n) for p, n, line in mentions if re.match(rf"\s*\|\s*{re.escape(rid)}\s*\|", line)]
+            if mentions and len(rows) != 1:
+                sys.exit(f"{rid} is in the PRD but not as one table row. Change the PRD by hand. Nothing was written.")
+            if rows:
+                path, n = rows[0]
+                lines = path.read_text(encoding="utf-8").splitlines()
+                lines[n] = table_row(rid, after["requirement"], after.get("acceptance", ""))
+                prd = (path, lines)
+            text = set_field(text, "requirements", rid, "status", "Proposed")
+            done += " It is Proposed again until approved."
+
+    register.write_text(text, encoding="utf-8")
+    if prd:
+        prd[0].write_text("\n".join(prd[1]) + "\n", encoding="utf-8")
+        done += f" Updated {prd[0].as_posix()}."
+    elif name == "add" or a.field in ("requirement", "acceptance"):
+        done += " No PRD row to update."
+    show(register, yaml.safe_load(text)["requirements"])
+    print(done)
+
+
+if sys.argv[1:2] and sys.argv[1] in ("add", "set", "view"):
+    command(sys.argv[1])
+    sys.exit(0)
+# --- end commands ---
+
+args = argparse.ArgumentParser(description="Build a requirements register and an HTML view from a PRD.")
+args.add_argument("sources", nargs="*", help="PRD file(s). Default: Markdown files with 'prd' in the name.")
+args.add_argument("--register", default="docs/requirements.yaml", help="register file (default: %(default)s)")
+args.add_argument("--no-view", action="store_true", help="do not write the HTML page")
+args.add_argument("--summary", help="also write the summary to this file")
+args = args.parse_args()
+register = pathlib.Path(args.register)
+
+
+sources = [pathlib.Path(s).as_posix() for s in args.sources] or find_prds()
+for src in sources:
+    if not pathlib.Path(src).is_file():
+        sys.exit(f"No such file: {src}")
+
+found = []  # [id or None, requirement, acceptance, source]
+for src in sources:
+    fenced, last, where = False, None, src
+    for line in pathlib.Path(src).read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced or "{{" in line:
+            continue
+        heading = re.match(r"#+\s*\**\s*(\d+(?:\.\d+)*)", line)
+        if heading:
+            where = f"{src} section {heading.group(1)}"
+        if line.lstrip().startswith("|"):
+            cells = [clean(c).replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+            if len(cells) > 1 and re.fullmatch(r"REQ-\d+", cells[0]) and cells[1]:
+                found.append([cells[0], cells[1], cells[2] if len(cells) > 2 else "", where])
+            last = None
+            continue
+        text = clean(re.sub(r"^\s*(?:[-*+]|\d+\.|#+|>)\s+", "", line))
+        crit = re.match(r"(?i)acceptance(?: criteri(?:on|a))?\s*:\s*(.+)", text)
+        if crit and last is not None:
+            found[last][2] = crit.group(1)
+            continue
+        m = re.match(r"(?:\[?(REQ-\d+)\]?\s*[:.\-]?\s*)?(.*\bSHALL\s+\w.*)", text)
+        if m:
+            found.append([m.group(1), m.group(2), "", where])
+            last = len(found) - 1
+        elif text:
+            last = None
+
+exists = register.exists()
+old_text = register.read_text(encoding="utf-8") if exists else ""
+entries = ((yaml.safe_load(old_text) or {}).get("requirements") or []) if exists else []
+by_id = {e["id"]: e for e in entries}
+for e in entries:  # the first version called this field "statement"
+    if "requirement" not in e and "statement" in e:
+        e["requirement"] = e["statement"]
+by_text = {key(e.get("requirement", "")): e for e in entries}
+numbers = [int(i[4:]) for i in list(by_id) + [f[0] for f in found if f[0]] if re.fullmatch(r"REQ-\d+", i)]
+next_number = max(numbers, default=0)
+
+new, notes = [], []
+for rid, statement, acceptance, where in found:
+    src = where.split(" section ")[0]
+    if rid and rid in by_id:
+        if key(by_id[rid].get("requirement", "")) != key(statement):
+            notes.append(f"{rid}: the requirement in {src} differs from the register. Not changed.")
+        continue
+    if key(statement) in by_text:
+        continue
+    if not rid:
+        next_number += 1
+        rid = f"REQ-{next_number:03d}"
+        notes.append(f"{rid}: new ID. Add it to {src}.")
+    entry = {"id": rid, "requirement": statement, "acceptance": acceptance, "source": where,
+             "design": "", "work_item": "", "code": "", "tests": "", "status": "Proposed"}
+    by_id[rid] = by_text[key(statement)] = entry
+    new.append(entry)
+
+missing = [e["id"] for e in list(entries) + new if not e.get("acceptance")]
+if missing:
+    notes.append("No acceptance criterion: " + ", ".join(missing))
+untested = [e["id"] for e in entries if e.get("status") == "Verified" and not e.get("tests")]
+if untested:
+    notes.append("Verified but no tests named: " + ", ".join(untested))
+if not sources:
+    notes.append("No PRD file was found.")
+
+if new or not exists:
+    indent = re.search(r"^( *)- ", old_text, re.M)
+    pad = indent.group(1) if indent else "  "
+    block = "".join(
+        pad + "- " + f"\n{pad}  ".join(f"{k}: {json.dumps(v, ensure_ascii=False)}" for k, v in e.items()) + "\n"
+        for e in new)
+    if exists:
+        text = re.sub(r"^requirements:\s*\[\]\s*$", "requirements:", old_text, flags=re.M).rstrip("\n") + "\n" + block
+    else:
+        text = ("# Requirements register: the official list of requirements, with the RTM columns.\n"
+                "# Fill design, work_item, code and tests as the work happens.\n"
+                "# New or changed: python3 scripts/build_register.py add | set   (--help lists the options)\n"
+                "# Without the script, edit by hand and keep the PRD the same. Never reuse or renumber an ID.\n"
+                "# status: Proposed, Approved, In progress, Implemented, Verified, Dropped\n"
+                "version: 1\nrequirements:\n" + block)
+    check = yaml.safe_load(text).get("requirements") or []
+    if len(check) != len(entries) + len(new):
+        sys.exit(f"Could not add to {register}: keep 'requirements:' as its last key.")
+    register.parent.mkdir(parents=True, exist_ok=True)
+    register.write_text(text, encoding="utf-8")
 
 
 view = register.with_suffix(".html")
 if not args.no_view:
-    columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
-               ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
-    keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
-    write_page(view, "Requirements register", register.name, columns,
-               [[e.get(k) for k in keys] for e in list(entries) + new])
+    show(register, list(entries) + new)
 
 summary = [f"{len(new)} requirement(s) added to {register.as_posix()}."] + [f"- {n}" for n in notes]
 if args.summary:

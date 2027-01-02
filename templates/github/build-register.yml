@@ -43,14 +43,8 @@ jobs:
           except ImportError:
               sys.exit("PyYAML is required: python3 -m pip install pyyaml")
 
-          args = argparse.ArgumentParser(description="Build a requirements register and an HTML view from a PRD.")
-          args.add_argument("sources", nargs="*", help="PRD file(s). Default: Markdown files with 'prd' in the name.")
-          args.add_argument("--register", default="docs/requirements.yaml", help="register file (default: %(default)s)")
-          args.add_argument("--no-view", action="store_true", help="do not write the HTML page")
-          args.add_argument("--summary", help="also write the summary to this file")
-          args = args.parse_args()
-          register = pathlib.Path(args.register)
 
+          STATUSES = ("Proposed", "Approved", "In progress", "Implemented", "Verified", "Dropped")
 
           def find_prds():
               try:
@@ -63,16 +57,35 @@ jobs:
               return sorted(f for f in files if "prd" in pathlib.Path(f).name.lower())
 
 
-          sources = [pathlib.Path(s).as_posix() for s in args.sources] or find_prds()
-          for src in sources:
-              if not pathlib.Path(src).is_file():
-                  sys.exit(f"No such file: {src}")
-
           def clean(s):
               return re.sub(r"\*\*|__|`", "", s).strip()
 
           def key(s):
               return " ".join(clean(s).lower().rstrip(".").split())
+
+          def show(register, rows):
+              """The HTML page for people."""
+              columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
+                         ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
+              keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
+              write_page(register.with_suffix(".html"), "Requirements register", register.name,
+                         "python3 scripts/build_register.py", columns, [[e.get(k) for k in keys] for e in rows])
+
+
+
+          args = argparse.ArgumentParser(description="Build a requirements register and an HTML view from a PRD.")
+          args.add_argument("sources", nargs="*", help="PRD file(s). Default: Markdown files with 'prd' in the name.")
+          args.add_argument("--register", default="docs/requirements.yaml", help="register file (default: %(default)s)")
+          args.add_argument("--no-view", action="store_true", help="do not write the HTML page")
+          args.add_argument("--summary", help="also write the summary to this file")
+          args = args.parse_args()
+          register = pathlib.Path(args.register)
+
+
+          sources = [pathlib.Path(s).as_posix() for s in args.sources] or find_prds()
+          for src in sources:
+              if not pathlib.Path(src).is_file():
+                  sys.exit(f"No such file: {src}")
 
           found = []  # [id or None, requirement, acceptance, source]
           for src in sources:
@@ -87,7 +100,7 @@ jobs:
                   if heading:
                       where = f"{src} section {heading.group(1)}"
                   if line.lstrip().startswith("|"):
-                      cells = [clean(c) for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+                      cells = [clean(c).replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
                       if len(cells) > 1 and re.fullmatch(r"REQ-\d+", cells[0]) and cells[1]:
                           found.append([cells[0], cells[1], cells[2] if len(cells) > 2 else "", where])
                       last = None
@@ -153,7 +166,8 @@ jobs:
               else:
                   text = ("# Requirements register: the official list of requirements, with the RTM columns.\n"
                           "# Fill design, work_item, code and tests as the work happens.\n"
-                          "# Change it by pull request. Never reuse or renumber an ID.\n"
+                          "# New or changed: python3 scripts/build_register.py add | set   (--help lists the options)\n"
+                          "# Without the script, edit by hand and keep the PRD the same. Never reuse or renumber an ID.\n"
                           "# status: Proposed, Approved, In progress, Implemented, Verified, Dropped\n"
                           "version: 1\nrequirements:\n" + block)
               check = yaml.safe_load(text).get("requirements") or []
@@ -163,15 +177,9 @@ jobs:
               register.write_text(text, encoding="utf-8")
 
 
-
-
           view = register.with_suffix(".html")
           if not args.no_view:
-              columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
-                         ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
-              keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
-              write_page(view, "Requirements register", register.name, columns,
-                         [[e.get(k) for k in keys] for e in list(entries) + new])
+              show(register, list(entries) + new)
 
           summary = [f"{len(new)} requirement(s) added to {register.as_posix()}."] + [f"- {n}" for n in notes]
           if args.summary:
