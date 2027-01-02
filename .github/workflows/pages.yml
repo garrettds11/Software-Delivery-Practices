@@ -35,6 +35,11 @@ jobs:
           JEKYLL_ENV: production
       # Serve the Markdown next to the pages so the download links save a file.
       - run: cp templates/*.md _site/templates/ && cp templates/local/*.md _site/templates/local/
+      # The link plugin turns download links for .md files into .html. Put them back, then check.
+      - run: |
+          grep -rlE --include='*.html' '<a [^>]*download' _site | xargs sed -i -E 's/(<a href="[^"]*)\.html"( download)/\1.md"\2/g'
+          grep -q '<a href="[^"]*prd\.md" download' _site/templates/prd.html
+          ! grep -rE --include='*.html' '<a [^>]*(\.html"[^>]* download|download[^>]*\.html")' _site
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
 
