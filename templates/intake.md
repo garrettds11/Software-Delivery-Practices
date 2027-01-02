@@ -1,8 +1,8 @@
 # Application intake template
 
-An optional worksheet for picking a starting stack before you write requirements. The answers feed the [product requirements document (PRD)](prd.md).
+An optional worksheet for picking a starting stack before you write requirements. The answers feed the [product requirements document (PRD)](Standard_PRD_Template.md).
 
-**Related:** delivery sequence phase 1, Intake ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [API design](api.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [branch and CI policy](branch-and-ci-policy.md)
+**Related:** delivery sequence phase 1, Intake ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](Standard_PRD_Template.md) · [API design](api.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [branch and CI policy](branch-and-ci-policy.md)
 
 ## Use it for your project
 

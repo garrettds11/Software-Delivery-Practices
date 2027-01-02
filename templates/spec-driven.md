@@ -8,14 +8,15 @@ SDD is also a common abbreviation for *software design document*. In these pages
 
 | Document | Answers |
 |---|---|
-| [Product requirements (PRD)](prd.md) | What is being built, for whom, and what it must do |
-| [Requirements traceability (RTM)](rtm.md) | Which design, code and tests satisfy each requirement |
+| [Product requirements (PRD)](Standard_PRD_Template.md) | What is being built and for whom |
+| [Requirements](Requirements_Template.md) (`req.md`) | What it must do, and how a test can tell |
+| [Requirements traceability (RTM)](requirements_traceability.md) | Which design, code and tests satisfy each requirement |
 | [Code traceability (CTM)](ctm.md) | Why each part of the code exists |
 | [API design](api.md) and [data flow](data-flow.md) | How the parts connect and what data moves |
 
-A **software requirements specification (SRS)** is the precise list of requirements. For a small project it does not need to be a separate document: section 6 of the PRD does that job.
+A **software requirements specification (SRS)** is the precise list of requirements. For a small project `req.md` does that job.
 
-In a project, a YAML **requirements register** can hold the official list for scripts and agents to read. It has the same columns as the RTM. On GitHub, the [register workflow](github/build-register.yml) builds it from the PRD. Elsewhere, the [local registers](local/registers.md) do, and also record requirements that arrive after the PRD.
+The **RTM** is the living record built from `req.md`. It outlasts both the PRD and `req.md`.
 
 ## The order
 

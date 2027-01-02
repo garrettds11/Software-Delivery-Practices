@@ -1,7 +1,7 @@
 ### PROMPT:
 ```
 Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
+Set up this project from it: draft a PRD, req.md, agents file and CI workflow that fit what is already here.
 Never overwrite an existing file, don't guess--ask--and show the plan before writing.
 ```
 
@@ -15,8 +15,8 @@ This is reference material for your work on **another project**. Read it, adapt 
 |---|---|---|
 | Take a new request from idea to release | `diagrams/software-delivery-sequence.puml` | The phases and roles, scaled to the project |
 | Scope a new app or pick its stack | `templates/intake.md` | Answers, choices with reasons, and open questions. Do not guess an answer. `intake-tool.html` is for people |
-| Write or update requirements | `templates/prd.md`; `templates/spec-driven.md` shows how the documents fit | A PRD with an acceptance criterion for each requirement |
-| Trace requirements to code and tests | `templates/rtm.md`, `templates/ctm.md` and `diagrams/traceability-map.yaml` | An RTM and a CTM, updated in the same change as the code |
+| Write or update requirements | `templates/Standard_PRD_Template.md` and `templates/Requirements_Template.md`; `templates/spec-driven.md` shows how the documents fit | `docs/prd.md`, and `docs/req.md` with an acceptance criterion for each requirement |
+| Trace requirements to code and tests | `templates/requirements_traceability.md`, `templates/ctm.md` and `diagrams/traceability-map.yaml` | `docs/rtm.yaml` and a CTM, updated in the same change as the code |
 | Plan or organize a backlog | `templates/work-tracking.md` | Typed work items and groups in the project's tracker. Ask before creating them |
 | Set up branches, tests, CI, reviews or bots | `templates/branch-and-ci-policy.md` and `diagrams/1-branch-model.yaml` to `5-urgent-fix.yaml` | An agents file, CI setup and bot cycles, as its section 11 describes |
 | Design how data moves | `templates/data-flow.md`; examples in `diagrams/data-flow-*.yaml` | Element and flow tables, and a drawing if wanted |
@@ -26,7 +26,7 @@ This is reference material for your work on **another project**. Read it, adapt 
 | Write or review code, or set up CI | `templates/code-security.md` and `diagrams/security-finding-lifecycle.yaml` | Security checks and merge blockers. Never accept a risk or dismiss a finding yourself |
 | Choose CI services or tools | `templates/ci-and-tool-examples.md` | A choice that fits the project's existing stack. Check current license, price and support first |
 
-For a new project, start with the delivery sequence, then the PRD, then the branch and CI policy. Start the RTM with the PRD and keep both matrices current during development.
+For a new project, start with the delivery sequence, then the PRD, then the branch and CI policy. Build the RTM from `req.md` and keep both matrices current during development.
 
 Each template's **Related** line names its phase in the delivery sequence and the templates that go with it. Follow it when the task reaches further than one row above.
 
@@ -36,18 +36,20 @@ Ask before adding any of these, and never overwrite an existing file.
 
 **On GitHub** (these need nothing from the local tools):
 
-- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. It opens a setup issue.
-- `templates/github/build-register.yml`: once there is a PRD, save as `.github/workflows/build-register.yml`. It proposes `docs/requirements.yaml` as a pull request. The person must first turn on *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*".
+- `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It proposes `docs/prd.md` and `docs/req.md` from the templates and opens a setup issue. Disable or delete it afterward.
+- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request.
 
-Both must be on the default branch to run.
+Both need *Settings* → *Actions* → *General* → "*Allow GitHub Actions to create and approve pull requests*", which the person turns on.
+
+Start here: save both files, get them onto the default branch, then run setup with `gh workflow run setup-project.yml`, or the person uses the **Actions** tab. Once `docs/req.md` holds real requirements and is merged, run `gh workflow run build-register.yml`. If it already does, run both now.
 
 **Local, GitLab or offline:**
 
-- `templates/local/build_register.py`: save as `scripts/build_register.py`. It writes the requirements register and a page to read it.
+- `templates/local/build_register.py`: save as `scripts/build_register.py`. It reads `docs/req.md` and writes the RTM, `docs/rtm.yaml`, with a page to read it.
 - `templates/local/issues.py`: save as `scripts/issues.py`, only where there is no issue tracker. It writes, checks and shows `docs/issues.yaml`.
 - `templates/local/hooks/`: save into `.githooks/` and run `git config core.hooksPath .githooks`. Never skip a hook.
 
-`templates/local/registers.md` lists the commands. Where `docs/issues.yaml` exists, follow the steps at the top of that file. Record new or changed requirements with `add` and `set`, not by rebuilding. Only the person approves a requirement.
+`templates/local/registers.md` lists the commands. Where `docs/issues.yaml` exists, follow the steps at the top of that file. A new requirement goes in `req.md` or in through `add`; change an existing record with `set`. Only the person approves a requirement.
 
 ## How to apply it
 
@@ -55,9 +57,10 @@ Both must be on the default branch to run.
 - These are starting points. Copy only what applies; leave out empty sections and unused options.
 - Fill every `{{DOUBLE_BRACES}}` placeholder from the project or by asking. Do not guess.
 - In the branch and CI policy, keep each default unless an alternate fits better, and record why.
+- A `docs/prd.md` or `docs/req.md` that is still the unfilled template may be filled in. Ask rather than guess.
 - The PRD template describes what exists ("As-Is"). For a new product, write those sections as the intended v1 and label them as planned.
 - `diagrams/app-planning-process.puml` is only an example of ticket-based intake. The delivery sequence takes precedence.
-- Do not copy the Markdown templates into the target project. Draft its documents from them; those drafts are its source of truth. The files in `templates/github/` and `templates/local/`, and `openapi-starter.yaml`, are meant to be copied.
+- Copy only `Standard_PRD_Template.md` (as `docs/prd.md`) and `Requirements_Template.md` (as `docs/req.md`), then fill them in. Do not copy the other Markdown templates; draft the project's documents from them, and those drafts are its source of truth. The files in `templates/github/` and `templates/local/`, and `openapi-starter.yaml`, are meant to be copied.
 
 ## Reading order and formats
 

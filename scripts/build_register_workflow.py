@@ -19,10 +19,10 @@ def block(source, name):
     return source[source.index(f"# --- {name}"):source.index(end) + len(end)]
 
 
-# The workflow only builds from the PRD: no page and no add or set commands.
+# The workflow builds the RTM and its page: no add or set commands.
 code = script[script.index("import argparse"):]
-for name in ("shared", "commands"):
-    code = code.replace(block(script, name), "")
+shared = block(script, "shared")
+code = code.replace(shared, shared[:shared.index("def set_field(")]).replace(block(script, "commands"), "")
 if "--check" in sys.argv and block(script, "shared") != block((root / "templates/local/issues.py").read_text(encoding="utf-8"), "shared"):
     sys.exit("The shared block differs between build_register.py and issues.py")
 built = head + "<<'PY'\n" + textwrap.indent(code, " " * 10) + tail

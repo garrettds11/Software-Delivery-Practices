@@ -37,10 +37,12 @@ defaults:
     values: {title: "Application intake", nav_exclude: true}
   - scope: {path: "templates/spec-driven.md"}
     values: {title: "Spec-driven development", nav_order: 2}
-  - scope: {path: "templates/prd.md"}
+  - scope: {path: "templates/Standard_PRD_Template.md"}
     values: {title: "Product requirements (PRD)", nav_order: 3}
-  - scope: {path: "templates/rtm.md"}
+  - scope: {path: "templates/requirements_traceability.md"}
     values: {title: "Requirements traceability (RTM)", nav_order: 4}
+  - scope: {path: "templates/Requirements_Template.md"}
+    values: {title: "Requirements template", nav_order: 3.5}
   - scope: {path: "templates/data-flow.md"}
     values: {title: "Data flow", nav_order: 5}
   - scope: {path: "templates/threat-model.md"}

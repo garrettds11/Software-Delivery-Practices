@@ -2,7 +2,7 @@
 
 How to write tests and how much is enough. When each test runs, and which results block a merge, is set in the [branch and continuous integration (CI) policy](branch-and-ci-policy.md) (sections 4 and 5).
 
-**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [RTM](rtm.md) · [API design](api.md) · [CI and tool examples](ci-and-tool-examples.md)
+**Related:** delivery sequence phases 5, Build, and 6, Integrate ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [branch and CI policy](branch-and-ci-policy.md) · [RTM](requirements_traceability.md) · [API design](api.md) · [CI and tool examples](ci-and-tool-examples.md)
 
 ## Kinds of test
 
@@ -25,7 +25,7 @@ How to write tests and how much is enough. When each test runs, and which result
 
 ## How much is enough
 
-- Every requirement has at least one test, named in the [RTM](rtm.md).
+- Every requirement has at least one test, named in the [RTM](requirements_traceability.md).
 - New and changed code is covered at {{80}}% of lines or more.
 - Coverage shows what was never run, not that the checks are good. Do not write tests with no meaningful assert to raise it.
 

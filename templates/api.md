@@ -2,7 +2,7 @@
 
 How to design, describe and check an HTTP API (application programming interface). The description is an [OpenAPI](https://spec.openapis.org/oas/v3.1.1.html) 3.1 file that people review and tools read.
 
-**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [testing](testing.md) · [RTM](rtm.md)
+**Related:** delivery sequence phase 3, Design ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](Standard_PRD_Template.md) · [data flow](data-flow.md) · [threat model](threat-model.md) · [testing](testing.md) · [RTM](requirements_traceability.md)
 
 ## Start from the description
 
@@ -47,4 +47,4 @@ The starter passes with one warning, for its `example.com` server address. Repla
 
 ## Traceability
 
-Put the `operationId` in the Design column of the [RTM](rtm.md), and name it in the tests that cover it.
+Put the `operationId` in the Design column of the [RTM](requirements_traceability.md), and name it in the tests that cover it.

@@ -2,7 +2,7 @@
 
 Two things to track, in any system: **work items** and the **groups** that hold them.
 
-**Related:** delivery sequence phases 1, Intake, and 4, Plan ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](prd.md) · [RTM](rtm.md) · [branch and CI policy](branch-and-ci-policy.md)
+**Related:** delivery sequence phases 1, Intake, and 4, Plan ([diagram](https://garrettds11.github.io/Software-Delivery-Practices/diagrams/software-delivery-sequence.svg), [source](../diagrams/software-delivery-sequence.puml)) · [PRD](Standard_PRD_Template.md) · [RTM](requirements_traceability.md) · [branch and CI policy](branch-and-ci-policy.md)
 
 ## Terms
 
@@ -46,4 +46,4 @@ GitHub uses one thing, the issue, and tells kinds apart with labels. Jira has a 
 
 1. Fill in the "Another system" column: its work item, its way of marking a type and its way of grouping.
 2. If it has no types, use a tag or a title prefix. If it has no groups, use a tag for each group.
-3. When moving, create the groups first, then the work items. Put the new ID in each title, keep the old ID in the item's description and update the [RTM](rtm.md).
+3. When moving, create the groups first, then the work items. Put the new ID in each title, keep the old ID in the item's description and update the [RTM](requirements_traceability.md).

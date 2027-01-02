@@ -1,6 +1,8 @@
-# Opens one issue in YOUR project that sets up requirements-driven development.
+# Sets up requirements-driven development in YOUR project. It proposes docs/prd.md and
+# docs/req.md, copied from the templates, as a pull request, and opens one setup issue.
 # Copy this file to .github/workflows/setup-project.yml on your default branch,
-# then run it from the Actions tab. It changes no files. Issues must be enabled.
+# then run it from the Actions tab. It never overwrites a file. Issues must be enabled, and
+# Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 name: Set up requirements-driven development
 
@@ -8,15 +10,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
   issues: write
 
 jobs:
-  issue:
+  setup:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Open the setup issue
+      - name: Propose the files and open the setup issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -29,37 +32,74 @@ jobs:
           fi
 
           found() {
-            files=$(git ls-files | grep -iE "$1" | grep -v 'setup-project\.yml$' | head -n 3 | paste -sd ' ' -)
+            files=$(git ls-files | grep -iE "$1" | grep -vE '(setup-project|build-register)\.yml$' | head -n 3 | paste -sd ' ' -)
             if [ -n "$files" ]; then echo "found \`$files\`"; else echo "not found"; fi
           }
           prd=$(found '(^|/)[^/]*prd[^/]*\.md$')
-          reg=$(found '(^|/)requirements\.ya?ml$')
-          rtm=$(found '(^|/)[^/]*(rtm|traceability)[^/]*\.md$')
+          req=$(found '(^|/)req(uirements)?\.md$')
+          rtm=$(found '(^|/)rtm\.ya?ml$')
           agents=$(found '(^|/)(agents|claude)\.md$')
           ci=$(found '^\.github/workflows/[^/]+\.ya?ml$')
 
+          # Copy the templates for whatever is missing, on a branch of their own.
+          templates=${TEMPLATES:-https://raw.githubusercontent.com/garrettds11/Software-Delivery-Practices/main/templates}
+          branch=setup-requirements
+          add() {  # add <found text> <template> <path>
+            if [ "$1" = "not found" ] && [ ! -e "$3" ]; then
+              mkdir -p docs
+              curl -fsSL "$templates/$2" -o "$3"
+              git add -- "$3"
+            fi
+          }
+          proposed=""
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            proposed="Proposed earlier on the \`$branch\` branch."
+          else
+            git switch -q -c "$branch"
+            add "$prd" Standard_PRD_Template.md docs/prd.md
+            add "$req" Requirements_Template.md docs/req.md
+            if ! git diff --cached --quiet; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              files=$(git diff --cached --name-only | paste -sd ' ' -)
+              git commit -q -m "Add requirements templates"
+              git push -q origin "$branch"
+              if url=$(gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --title "Add requirements templates" \
+                  --body "Adds \`$files\`, copied from the templates and still to be filled in."); then
+                proposed="Merge $url first: it adds \`$files\`."
+              else
+                proposed="\`$files\` are on the \`$branch\` branch. Open a pull request for it."
+                echo "::warning::$proposed Allow Actions to create pull requests to have this done for you."
+              fi
+            fi
+          fi
+
           base=https://github.com/garrettds11/Software-Delivery-Practices/blob/main
           cat > "$RUNNER_TEMP/issue.md" <<BODY
+          $proposed
+
           Give this to your agent, or work through it yourself.
 
           \`\`\`text
           Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-          Set up this project from it: draft a PRD, RTM, agents file and CI workflow that fit what is already here.
+          Set up this project from it: draft a PRD, req.md, agents file and CI workflow that fit what is already here.
+          Fill in docs/prd.md and docs/req.md if they are still templates.
           Never overwrite an existing file, don't guess--ask--and show the plan before writing.
           \`\`\`
 
           ## Identify the requirements
-          - [ ] [PRD]($base/templates/prd.md): requirements with IDs (REQ-001) and an acceptance criterion for each. Now: $prd
-          - [ ] [Requirements register]($base/templates/github/build-register.yml): a YAML file built from the PRD by that workflow. Now: $reg
-          - [ ] [RTM]($base/templates/rtm.md): each requirement traced to code and tests. Now: $rtm
+          - [ ] [PRD]($base/templates/Standard_PRD_Template.md) in \`docs/prd.md\`: fill it in; it guides the conversation. Before this run: $prd
+          - [ ] [Requirements]($base/templates/Requirements_Template.md) in \`docs/req.md\`: one block each, with an acceptance criterion. Before this run: $req
+          - [ ] [RTM]($base/templates/requirements_traceability.md) in \`docs/rtm.yaml\`: once \`docs/req.md\` is filled in and merged, run **Build the requirements traceability matrix** (save [build-register.yml]($base/templates/github/build-register.yml) in \`.github/workflows/\` if it is not there). Before this run: $rtm
 
           ## Keep development to them
           - [ ] [Agents file]($base/templates/branch-and-ci-policy.md) states these rules. Now: $agents
             - Every work item and pull request names its requirement IDs
-            - A change in behavior updates the PRD and RTM in the same change
+            - A change in behavior updates the RTM in the same change; a new requirement gets a record there
             - Work with no requirement is raised with the owner before it is built
           - [ ] CI runs [tests]($base/templates/testing.md) and [security checks]($base/templates/code-security.md) on every pull request. Now: $ci
           - [ ] Open questions are listed for the owner
+          - [ ] This setup is a one-time step: disable or delete \`setup-project.yml\`
 
           ## Protect the branches
           - [ ] Choose the [branch model]($base/templates/branch-and-ci-policy.md). Default: feature, then \`dev\`, then \`main\`
