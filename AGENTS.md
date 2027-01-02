@@ -14,7 +14,7 @@ Asked to set a repository up, on GitHub:
 1. Show the plan, including what the person must do by hand, and wait for approval.
 2. Save `templates/github/setup-project.yml` and `build-register.yml`, unchanged, in `.github/workflows/` on the default branch.
 3. Run setup with `gh workflow run setup-project.yml`. **If you cannot run it, ask the person to select Run workflow in the Actions tab, and wait. Do not do its work by hand**, neither the files nor the issue.
-4. Add the agents file, CI and branches as `templates/branch-and-ci-policy.md` describes. Say what CI checks while there is no code; no check may pass while testing nothing. The agents file must state these rules:
+4. Add the agents file, CI and branches as `templates/branch-and-ci-policy.md` describes. Say what CI checks while there is no code; no check may pass while testing nothing. On GitHub, name the CI jobs `quick-checks` (pull requests into `dev`) and `full-suite` (into `main`); the branch rules require those names. The agents file must state these rules:
    - Every work item and pull request names its requirement IDs.
    - A change in behavior updates the RTM in the same change; a new requirement gets a record there.
    - Work with no requirement is raised with the owner before it is built.
@@ -28,7 +28,7 @@ Under *Settings* → *Actions* → *General*, which the person controls:
 - **Before setup runs:** *Actions permissions* must allow actions created by GitHub. The workflows use `actions/checkout`, and a repository limited to its owner's actions ends each run in `startup_failure`.
 - **Before the first RTM build:** "*Allow GitHub Actions to create and approve pull requests*" must be on.
 
-The person also sets the branch rules.
+The person also sets the branch rules, by importing [best_practices_main.json](templates/github/best_practices_main.json) and [best_practices_dev.json](templates/github/best_practices_dev.json) once `dev` exists and CI is in place.
 
 Anywhere else, use the local tools below. Never overwrite a file. Do not guess: ask.
 

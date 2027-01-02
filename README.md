@@ -48,6 +48,7 @@ It follows [Setting up a project](AGENTS.md#setting-up-a-project). To do it your
 2. Under **Settings → Actions → General → Actions permissions**, allow actions created by GitHub, or the workflows will not start. Then open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**. Run it once, then disable or delete it.
 3. Give the new issue to your agent, or work through it yourself.
 4. Before the first build, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. **Build the requirements traceability matrix** then runs whenever `docs/req.md` changes on `main` or `dev`, and you can run it yourself. It proposes `docs/rtm.yaml` and `docs/rtm_register.html`, a page for reading it, as a pull request, into `dev` if you have one. It adds new requirements; edits and deletions are reported for you to apply to the RTM.
+5. Once CI has jobs named `quick-checks` and `full-suite` and `dev` exists, import the branch rules, <a href="templates/github/best_practices_main.json" download>best_practices_main.json</a> and <a href="templates/github/best_practices_dev.json" download>best_practices_dev.json</a>, under **Settings → Rules → Rulesets → New ruleset → Import a ruleset**.
 
 ### Local, GitLab or offline
 
@@ -91,6 +92,6 @@ diagrams/    all diagrams, with their PlantUML, YAML or pytm sources
 
 Copyright 2027 garrettds11.
 
-- **Templates** in `templates/`, including their exports, fill-in text and the workflow files in `templates/github/`: [CC0 1.0](LICENSE-TEMPLATES). Fill them in and reuse them with no credit needed.
+- **Templates** in `templates/`, including their exports, fill-in text and the workflow and ruleset files in `templates/github/`: [CC0 1.0](LICENSE-TEMPLATES). Fill them in and reuse them with no credit needed.
 - **Other documents and diagrams**, including their YAML and PlantUML sources: [CC BY 4.0](LICENSE). Reuse and adapt them with credit.
-- **Code examples**, meaning scripts, program code and configuration samples, including those inside templates, and `.py` files, except the workflow files above: [MIT](LICENSE-CODE).
+- **Code examples**, meaning scripts, program code and configuration samples, including those inside templates, and `.py` files, except the workflow and ruleset files above: [MIT](LICENSE-CODE).
