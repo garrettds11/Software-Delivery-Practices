@@ -11,7 +11,7 @@ nodes:
   review: {label: Review, detail: of the last commit}
   clean: {label: "Clean?", type: decision}
   fix: {label: Fix on the same branch, detail: A new commit}
-  merge: {label: Merge into dev, detail: Delete the branch}
+  merge: {label: Squash into dev, detail: Delete the branch}
 edges:
   - {from: issue, to: branch}
   - {from: branch, to: build}
