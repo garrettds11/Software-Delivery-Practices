@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: CC0-1.0
 # Sets up requirements-driven development in YOUR project. It commits docs/prd.md and
 # docs/req.md, copied from the templates, where they are missing, and opens one setup issue.
 # Copy this file to .github/workflows/setup-project.yml on your default branch,
@@ -72,10 +73,7 @@ jobs:
           Give this to your agent, or work through it yourself.
 
           \`\`\`text
-          Read https://github.com/garrettds11/Software-Delivery-Practices, starting with AGENTS.md.
-          Set up this project space from it: the templates, workflows, agents file and CI.
-          Leave the PRD and requirements blank for now.
-          Never overwrite an existing file, don't guess--ask--and show the plan before writing.
+          I'm working in https://github.com/$GITHUB_REPOSITORY and need to set it up for spec-driven development, using https://github.com/garrettds11/Software-Delivery-Practices as the reference.
           \`\`\`
 
           ## Identify the requirements

@@ -1,8 +1,9 @@
+# SPDX-License-Identifier: CC0-1.0
 # Builds the requirements traceability matrix (RTM) in YOUR project and proposes it as a pull request.
 # Copy this file to .github/workflows/build-register.yml on your default branch,
 # then run it from the Actions tab. It needs no other file. Needs Settings > Actions > General >
 # "Allow GitHub Actions to create and approve pull requests".
-# It works on dev if dev has the requirements file, otherwise on the branch you run it
+# It works on dev if dev holds real requirements, otherwise on the branch you run it
 # from, and opens the pull request into that branch. For other branch names, pick yours
 # in "Use workflow from".
 # It reads docs/req.md and writes docs/rtm.yaml and docs/rtm_register.html. Run it again
@@ -38,7 +39,10 @@ jobs:
         run: |
           base=$GITHUB_REF_NAME
           if [ "$base" = "$DEFAULT_BRANCH" ] && git fetch -q --depth=1 origin dev 2>/dev/null &&
-             git cat-file -e "FETCH_HEAD:${SOURCE:-docs/req.md}" 2>/dev/null; then
+             git show "FETCH_HEAD:${SOURCE:-docs/req.md}" 2>/dev/null | awk '
+               /^#/ { block = /^##[[:space:]]+[*]*REQ-[0-9]+/ }
+               block && /^[[:space:]]*[-*+][[:space:]]+[*]*Requirement[*]*[[:space:]]*:/ && !/[{][{]/ { real = 1 }
+               END { exit !real }'; then
             git switch -q -C dev FETCH_HEAD
             base=dev
           fi
