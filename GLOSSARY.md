@@ -22,9 +22,11 @@ Acronyms and terms used in these pages.
 | ADR | Architecture decision record |
 | API | Application programming interface |
 | CTM | Code traceability matrix |
+| ID | Identifier, such as a requirement or issue number |
 | IEC | International Electrotechnical Commission |
 | IEEE | Institute of Electrical and Electronics Engineers |
 | ISO | International Organization for Standardization |
+| ISS | Issue, as the prefix of an issue ID |
 | ITSM | IT service management |
 | MVP | Minimum viable product |
 | PRD | Product requirements document |
@@ -40,6 +42,7 @@ Acronyms and terms used in these pages.
 |---|---|
 | ASVS | Application Security Verification Standard (OWASP) |
 | DAST | Dynamic application security testing: tests the running application |
+| DORA | DevOps Research and Assessment, a research program on software delivery performance |
 | GDPR | General Data Protection Regulation (European Union) |
 | HIPAA | Health Insurance Portability and Accountability Act (United States) |
 | MFA | Multi-factor authentication |
@@ -49,6 +52,7 @@ Acronyms and terms used in these pages.
 | PCI DSS | Payment Card Industry Data Security Standard |
 | SAQ | Self-Assessment Questionnaire (PCI DSS) |
 | SAST | Static application security testing: checks the source code |
+| SP | Special Publication, as in NIST SP 800-218 |
 | SSDF | Secure Software Development Framework (NIST SP 800-218) |
 | STRIDE | Spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege |
 | TLS | Transport Layer Security |
@@ -61,19 +65,31 @@ Acronyms and terms used in these pages.
 |---|---|
 | AI | Artificial intelligence |
 | AWS | Amazon Web Services |
+| CC BY | Creative Commons Attribution, a license that asks for credit |
+| CC0 | Creative Commons dedication to the public domain: no credit needed |
 | CDN | Content delivery network |
 | CLI | Command-line interface |
+| CSS | Cascading Style Sheets |
 | CSV | Comma-separated values |
 | ECS | Elastic Container Service (AWS) |
+| GCC | GNU Compiler Collection |
 | HTML | HyperText Markup Language |
 | HTTP, HTTPS | Hypertext Transfer Protocol, and its encrypted form |
+| ISE | Industry Solutions Engineering, a Microsoft engineering group |
 | JSON | JavaScript Object Notation |
 | LLM | Large language model |
+| MIT | Massachusetts Institute of Technology; here, the MIT License for code |
+| MSVC | Microsoft Visual C++, a compiler |
+| PDF | Portable Document Format |
+| PNG | Portable Network Graphics, an image format |
 | PR | Pull request |
 | PWA | Progressive web app |
+| QR | Quick Response, as in a QR code |
 | RDS | Relational Database Service (AWS) |
 | S3 | Simple Storage Service (AWS) |
 | SQL | Structured Query Language |
 | SVG | Scalable Vector Graphics |
+| URL | Uniform Resource Locator, a web address |
 | UTC | Coordinated Universal Time |
+| XML | Extensible Markup Language |
 | YAML | A plain-text data format (the name stands for "YAML Ain't Markup Language") |
