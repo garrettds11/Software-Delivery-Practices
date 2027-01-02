@@ -7,7 +7,7 @@
 # Needs Python 3 and PyYAML. Runs offline and works with any git host, or none.
 # It reads docs/req.md and writes docs/rtm.yaml. It never reads your PRD and never
 # changes req.md. Run it again to add new requirements: existing records are not
-# rewritten, and differences from req.md are reported. "add" records a requirement
+# rewritten, and differences from req.md, deletions included, are reported. "add" records a requirement
 # straight into the RTM and "set" changes one field. Run "add --help" or "set --help".
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 import argparse, html, json, pathlib, re, sys
@@ -355,6 +355,13 @@ for item in found:
              "design": "", "work_item": "", "code": "", "tests": "", "status": "Proposed"}
     text = append_record(text, "requirements", entry)
     new.append(entry)
+
+if source.is_file():
+    listed = set(re.findall(r"(?m)^##\s+\**(REQ-\d+)\b", source.read_text(encoding="utf-8-sig")))
+    gone = [e["id"] for e in entries if e["id"] not in listed and e.get("status") != "Dropped"]
+    if gone:
+        notes.append(f"In the RTM but not in {source.as_posix()}: {', '.join(gone)}. "
+                     "If a requirement was deleted, mark its record Dropped.")
 
 missing = [e["id"] for e in entries + new if not e.get("acceptance")]
 if missing:

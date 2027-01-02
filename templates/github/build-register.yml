@@ -1,19 +1,23 @@
 # SPDX-License-Identifier: CC0-1.0
 # Builds the requirements traceability matrix (RTM) in YOUR project and proposes it as a pull request.
 # Copy this file to .github/workflows/build-register.yml on your default branch,
-# then run it from the Actions tab. It needs no other file. Needs Settings > Actions > General >
+# It runs when docs/req.md changes on main or dev (edit "branches" for other names),
+# or when you run it from the Actions tab. It needs no other file. Needs Settings > Actions > General >
 # "Allow GitHub Actions to create and approve pull requests".
 # It works on dev if dev holds real requirements, otherwise on the branch you run it
 # from, and opens the pull request into that branch. For other branch names, pick yours
 # in "Use workflow from".
 # It reads docs/req.md and writes docs/rtm.yaml and docs/rtm_register.html. Run it again
 # to add new requirements or refresh the page: existing records are not rewritten,
-# and differences are reported.
+# and differences, deletions included, are reported in the run summary.
 # The Python below is generated from templates/local/build_register.py.
 # Source: https://github.com/garrettds11/Software-Delivery-Practices
 name: Build the requirements traceability matrix
 
 on:
+  push:
+    branches: [main, dev]
+    paths: [docs/req.md]
   workflow_dispatch:
     inputs:
       source:
@@ -26,6 +30,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
+
+concurrency:
+  group: rtm
 
 jobs:
   register:
@@ -301,6 +308,13 @@ jobs:
                        "design": "", "work_item": "", "code": "", "tests": "", "status": "Proposed"}
               text = append_record(text, "requirements", entry)
               new.append(entry)
+
+          if source.is_file():
+              listed = set(re.findall(r"(?m)^##\s+\**(REQ-\d+)\b", source.read_text(encoding="utf-8-sig")))
+              gone = [e["id"] for e in entries if e["id"] not in listed and e.get("status") != "Dropped"]
+              if gone:
+                  notes.append(f"In the RTM but not in {source.as_posix()}: {', '.join(gone)}. "
+                               "If a requirement was deleted, mark its record Dropped.")
 
           missing = [e["id"] for e in entries + new if not e.get("acceptance")]
           if missing:
