@@ -164,55 +164,14 @@ jobs:
 
 
 
-          def write_view(rows, path):
-              """A read-only page for people. The YAML stays the official list."""
-              def cell(entry, name):
-                  return html.escape(str(entry.get(name) or ""))
-
-              counts = {}
-              for entry in rows:
-                  status = str(entry.get("status") or "No status")
-                  counts[status] = counts.get(status, 0) + 1
-              totals = ", ".join(f"{n} {html.escape(s)}" for s, n in counts.items())
-              table = "".join(
-                  "<tr>" + "".join(f"<td>{cell(e, k)}</td>" for k in ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")) + "</tr>\n"
-                  for e in rows)
-              path.write_text(f"""<!DOCTYPE html>
-          <html lang="en">
-          <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Requirements register</title>
-          <style>
-          body {{ font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }}
-          h1 {{ margin-bottom: 0; }}
-          p {{ color: #555; }}
-          .wrap {{ overflow-x: auto; }}
-          table {{ border-collapse: collapse; width: 100%; min-width: 40rem; }}
-          th, td {{ border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; vertical-align: top; }}
-          th {{ background: #f5f3ff; }}
-          td:first-child {{ white-space: nowrap; font-weight: 600; }}
-          </style>
-          </head>
-          <body>
-          <h1>Requirements register</h1>
-          <p>{len(rows)} requirement(s){": " + totals if totals else ""}.
-          Generated from {html.escape(register.name)}; edit that file, not this page.</p>
-          <div class="wrap">
-          <table>
-          <thead><tr><th>ID</th><th>Requirement</th><th>Acceptance criterion</th><th>Source</th><th>Design</th><th>Work item</th><th>Code</th><th>Tests</th><th>Status</th></tr></thead>
-          <tbody>
-          {table}</tbody>
-          </table>
-          </div>
-          </body>
-          </html>
-          """, encoding="utf-8")
-
 
           view = register.with_suffix(".html")
           if not args.no_view:
-              write_view(list(entries) + new, view)
+              columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
+                         ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
+              keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
+              write_page(view, "Requirements register", register.name, columns,
+                         [[e.get(k) for k in keys] for e in list(entries) + new])
 
           summary = [f"{len(new)} requirement(s) added to {register.as_posix()}."] + [f"- {n}" for n in notes]
           if args.summary:

@@ -13,7 +13,15 @@ workflow = root / "templates/github/build-register.yml"
 text = workflow.read_text(encoding="utf-8")
 head, rest = text.split("<<'PY'\n", 1)
 tail = rest[rest.index("          PY\n"):]
-code = script[script.index("import argparse"):]
+
+def page_block(source):
+    return source[source.index("# --- page:"):source.index("# --- end page ---")]
+
+
+# The workflow writes no page, so the page code stays out of it.
+code = script[script.index("import argparse"):].replace(page_block(script) + "# --- end page ---\n", "")
+if "--check" in sys.argv and page_block(script) != page_block((root / "templates/local/issues.py").read_text(encoding="utf-8")):
+    sys.exit("The page block differs between build_register.py and issues.py")
 built = head + "<<'PY'\n" + textwrap.indent(code, " " * 10) + tail
 if "--check" in sys.argv:
     sys.exit(0 if built == text else "build-register.yml is out of date: run scripts/build_register_workflow.py")

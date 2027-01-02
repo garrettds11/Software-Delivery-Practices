@@ -97,54 +97,135 @@ for issue in issues:
             problems.append(f"{name}: is Done, but {rid} names no tests.")
 
 
-def write_view(view):
-    """A read-only page for people. The YAML stays the official list."""
-    rows = ""
-    for issue in issues:
-        cells = [issue.get("id"), issue.get("title"), issue.get("type"), issue.get("wanted"),
-                 "; ".join(map(str, listed(issue.get("done_when")))),
-                 ", ".join(map(str, listed(issue.get("requirements")))),
-                 issue.get("group"), issue.get("status"), issue.get("branch")]
-        rows += "<tr>" + "".join(f"<td>{html.escape(str(c or ''))}</td>" for c in cells) + "</tr>\n"
-    found = "".join(f"<li>{html.escape(p)}</li>" for p in problems)
-    view.write_text(f"""<!DOCTYPE html>
+# --- page: keep this block identical in build_register.py and issues.py ---
+PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Issues register</title>
+<title>__TITLE__</title>
 <style>
-body {{ font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #222; }}
-h1 {{ margin-bottom: 0; }}
-p {{ color: #555; }}
-ul {{ color: #b00020; }}
-.wrap {{ overflow-x: auto; }}
-table {{ border-collapse: collapse; width: 100%; min-width: 50rem; }}
-th, td {{ border: 1px solid #ddd; padding: .5rem .7rem; text-align: left; vertical-align: top; }}
-th {{ background: #f5f3ff; }}
-td:first-child {{ white-space: nowrap; font-weight: 600; }}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column;
+       font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1f2328; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px;
+         padding: 8px 12px; border-top: 3px solid #2f3e4e; }
+h1 { margin: 0; font-size: 16px; }
+header span, footer { color: #636c76; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 12px 8px; }
+input, select { font: inherit; padding: 3px 8px; border: 1px solid #c4cad1; border-radius: 3px; background: #fff; }
+input { width: 22rem; max-width: 100%; }
+.problems { margin: 0 12px 8px; padding: 4px 10px 4px 28px; max-height: 20vh; overflow: auto;
+            border: 1px solid #d9dde1; border-left: 3px solid #b42318; }
+.grid { flex: 1; overflow: auto; border-top: 1px solid #c4cad1; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #dfe3e7; padding: 3px 8px; text-align: left; vertical-align: top; }
+th { position: sticky; top: 0; background: #edeff2; border-top: 0; white-space: nowrap;
+     cursor: pointer; user-select: none; box-shadow: 0 1px 0 #c4cad1; }
+th[aria-sort=ascending]::after { content: " \\25B2"; font-size: 9px; }
+th[aria-sort=descending]::after { content: " \\25BC"; font-size: 9px; }
+tbody tr:nth-child(even) { background: #f8f9fa; }
+tbody tr:hover { background: #eef4fb; }
+.id { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+.text { min-width: 16rem; }
+.short { overflow-wrap: break-word; }
+.status { white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px;
+                  border-radius: 50%; background: #9aa4ae; }
+.in-progress::before { background: #b7791f; }
+.approved::before, .open::before { background: #2563a8; }
+.implemented::before, .verified::before, .done::before { background: #2e7d4f; }
+.empty { color: #a8b0b8; }
+tr.flag td:first-child { box-shadow: inset 3px 0 0 #b42318; }
+footer { padding: 4px 12px; border-top: 1px solid #c4cad1; font-size: 12px; }
+@media print { body { height: auto; display: block; } .bar { display: none; } .grid { overflow: visible; }
+               th { position: static; } @page { size: landscape; } }
 </style>
 </head>
 <body>
-<h1>Issues register</h1>
-<p>{len(issues)} issue(s), {len(problems)} problem(s).
-Generated from {html.escape(register.name)}; edit that file, not this page.</p>
-<ul>{found}</ul>
-<div class="wrap">
+<header><h1>__TITLE__</h1><span>__NOTE__</span></header>
+<div class="bar">
+<input id="find" type="search" placeholder="Search all columns" aria-label="Search all columns">
+<select id="only" aria-label="Status"><option value="">All statuses</option>__OPTIONS__</select>
+<span id="count"></span>
+</div>
+__PROBLEMS__<div class="grid">
 <table>
-<thead><tr><th>ID</th><th>Title</th><th>Type</th><th>Wanted</th><th>Done when</th><th>Requirements</th><th>Group</th><th>Status</th><th>Branch</th></tr></thead>
+<thead><tr>__HEAD__</tr></thead>
 <tbody>
-{rows}</tbody>
+__ROWS__</tbody>
 </table>
 </div>
+<footer>__FOOT__</footer>
+<script>
+const body = document.querySelector("tbody"), rows = [...body.rows];
+const find = document.getElementById("find"), only = document.getElementById("only");
+function filter() {
+  const words = find.value.toLowerCase();
+  let shown = 0;
+  for (const row of rows) {
+    row.hidden = !(row.textContent.toLowerCase().includes(words) && (!only.value || row.dataset.status === only.value));
+    if (!row.hidden) shown++;
+  }
+  document.getElementById("count").textContent = shown + " of " + rows.length + " records";
+}
+find.addEventListener("input", filter);
+only.addEventListener("change", filter);
+document.querySelectorAll("th").forEach((th, column) => th.addEventListener("click", () => {
+  const down = th.getAttribute("aria-sort") === "ascending";
+  document.querySelectorAll("th").forEach(other => other.removeAttribute("aria-sort"));
+  th.setAttribute("aria-sort", down ? "descending" : "ascending");
+  rows.sort((a, b) => a.cells[column].textContent.localeCompare(b.cells[column].textContent, undefined, {numeric: true}) * (down ? -1 : 1));
+  body.append(...rows);
+}));
+filter();
+</script>
 </body>
 </html>
-""", encoding="utf-8")
+"""
+
+
+def write_page(path, title, source, columns, records, problems=(), flagged=()):
+    """A read-only page for people. columns are (heading, class); records are lists of values."""
+    statuses, lines = [], []
+    for record in records:
+        cells, state = [], ""
+        for (heading, kind), value in zip(columns, record):
+            text = html.escape(str(value)) if value else '<span class="empty">&ndash;</span>'
+            if kind == "status" and value:
+                state = str(value)
+                kind = "status " + html.escape(state.lower().replace(" ", "-"))
+                if state not in statuses:
+                    statuses.append(state)
+            cells.append(f'<td class="{kind}">{text}</td>')
+        flag = ' class="flag"' if str(record[0]) in flagged else ""
+        lines.append(f'<tr data-status="{html.escape(state)}"{flag}>' + "".join(cells) + "</tr>\n")
+    items = "".join(f"<li>{html.escape(p)}</li>" for p in problems)
+    parts = {
+        "TITLE": title,
+        "NOTE": f"{len(records)} record(s)" + (f", {len(problems)} problem(s)" if problems else ""),
+        "OPTIONS": "".join(f"<option>{html.escape(s)}</option>" for s in statuses),
+        "PROBLEMS": f'<ul class="problems">{items}</ul>\n' if items else "",
+        "HEAD": "".join(f"<th>{heading}</th>" for heading, _ in columns),
+        "FOOT": f"Generated from {html.escape(source)}. Edit that file, not this page.",
+        "ROWS": "".join(lines),
+    }
+    page = PAGE
+    for name, value in parts.items():  # ROWS goes last, so record text is never substituted
+        page = page.replace(f"__{name}__", value)
+    path.write_text(page, encoding="utf-8")
+# --- end page ---
 
 
 if not args.check:
     view = register.with_suffix(".html")
-    write_view(view)
+    columns = [("ID", "id"), ("Title", "text"), ("Type", "short"), ("Status", "status"), ("Requirements", "short"),
+               ("Wanted", "text"), ("Done when", "text"), ("Group", "short"), ("Branch", "short")]
+    records = [[i.get("id"), i.get("title"), i.get("type"), i.get("status"),
+                ", ".join(map(str, listed(i.get("requirements")))), i.get("wanted"),
+                "; ".join(map(str, listed(i.get("done_when")))), i.get("group"), i.get("branch")] for i in issues]
+    write_page(view, "Issues register", register.name, columns, records, problems,
+               {p.split(":")[0] for p in problems})
     print(f"View: {view.as_posix()}")
 for problem in problems:
     print(problem)
