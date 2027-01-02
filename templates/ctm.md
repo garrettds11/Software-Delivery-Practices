@@ -12,6 +12,7 @@ See the [traceability map](https://garrettds11.github.io/Software-Delivery-Pract
 - Point each row to its `REQ-NNN` IDs in the RTM. Shared code lists every requirement it serves. **If there is none, leave the cell blank.** Do not invent one.
 - A blank cell is a finding: trace it to a requirement, add the requirement through the normal approval, or remove the code.
 - Update the row in the same change as the code.
+- Leave merge and release status out. It goes stale in a file; issues and pull requests already record it.
 - Where possible, put the ID in test names, commit messages or pull requests, so that a search can check the table.
 
 ## Matrix

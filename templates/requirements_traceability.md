@@ -40,7 +40,7 @@ requirements:
     status: "Proposed"
 ```
 
-**Status:** `Proposed`, `Approved`, `In progress`, `Implemented`, `Verified`, `Dropped`. Only a person approves. `Verified` means its tests passed on the commit being released.
+**Status:** `Proposed`, `Approved`, `In progress`, `Implemented`, `Verified`, `Dropped`. Only a person approves. `Verified` means its tests passed on the commit being released. Set it on `dev` once the full tests pass, and merge that change before `dev` goes into `main`; the full tests then run again on the new commit.
 
 ## Check before a release
 
