@@ -18,6 +18,7 @@ Asked to set a repository up, on GitHub:
    - Every work item and pull request names its requirement IDs.
    - A change in behavior updates the RTM in the same change; a new requirement gets a record there.
    - Work with no requirement is raised with the owner before it is built.
+   - A change that makes the agents file wrong fixes it in the same pull request.
 5. Leave `docs/prd.md` and `docs/req.md` blank. Setup needs no application intake and no product description.
 6. Add no other files beyond what the workflows and the branch and CI policy call for.
 
