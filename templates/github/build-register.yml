@@ -2,6 +2,9 @@
 # Copy this file to .github/workflows/build-register.yml on your default branch,
 # then run it from the Actions tab. It needs no other file. Needs Settings > Actions > General >
 # "Allow GitHub Actions to create and approve pull requests".
+# It works on dev if dev has the requirements file, otherwise on the branch you run it
+# from, and opens the pull request into that branch. For other branch names, pick yours
+# in "Use workflow from".
 # It reads docs/req.md and writes docs/rtm.yaml and docs/rtm_register.html. Run it again
 # to add new requirements or refresh the page: existing records are not rewritten,
 # and differences are reported.
@@ -28,6 +31,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Pick the branch
+        env:
+          SOURCE: ${{ inputs.source }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          base=$GITHUB_REF_NAME
+          if [ "$base" = "$DEFAULT_BRANCH" ] && git fetch -q --depth=1 origin dev 2>/dev/null &&
+             git cat-file -e "FETCH_HEAD:${SOURCE:-docs/req.md}" 2>/dev/null; then
+            git switch -q -C dev FETCH_HEAD
+            base=dev
+          fi
+          echo "BASE=$base" >> "$GITHUB_ENV"
+          echo "Working on $base." >> "$GITHUB_STEP_SUMMARY"
       - run: python3 -m pip install --quiet pyyaml==6.0.2
       - name: Read req.md and update the RTM
         env:
@@ -330,6 +346,6 @@ jobs:
           git add -- "$file" "$page"
           git commit -m "Update the requirements traceability matrix"
           git push origin "$branch"
-          gh pr create --head "$branch" --title "Update the requirements traceability matrix" \
+          gh pr create --base "$BASE" --head "$branch" --title "Update the requirements traceability matrix" \
             --body-file "$RUNNER_TEMP/summary.md" ||
             echo "::warning::The branch $branch was pushed, but the pull request was not created. Allow Actions to create pull requests, or open it yourself."

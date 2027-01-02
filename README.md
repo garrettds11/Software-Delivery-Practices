@@ -34,12 +34,12 @@ Use the part that matches where your project lives. The GitHub workflows need no
 
 ### On GitHub
 
-A GitHub Actions workflow proposes `docs/prd.md` and `docs/req.md`, copied from the templates, as a pull request. It then opens an issue with the setup prompt and a checklist. It never overwrites a file and needs no API key. First turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+A GitHub Actions workflow adds `docs/prd.md` and `docs/req.md`, copied from the templates, and opens an issue with the setup prompt and a checklist. It never overwrites a file and needs no API key.
 
 1. Save <a href="templates/github/setup-project.yml" download>setup-project.yml</a> and <a href="templates/github/build-register.yml" download>build-register.yml</a> in `.github/workflows/` on your project's default branch. An agent can do this and run them for you.
 2. In your project, open **Actions**, choose **Set up requirements-driven development** and select **Run workflow**. Run it once, then disable or delete it.
-3. Merge the pull request, then give the new issue to your agent, or work through it yourself.
-4. When `docs/req.md` is filled in, run **Build the requirements traceability matrix**. It proposes `docs/rtm.yaml` and `docs/rtm_register.html`, a page for reading it, as a pull request. Run it again whenever requirements are added.
+3. Give the new issue to your agent, or work through it yourself.
+4. Before the first build, turn on **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**. When `docs/req.md` is filled in, run **Build the requirements traceability matrix**. It proposes `docs/rtm.yaml` and `docs/rtm_register.html`, a page for reading it, as a pull request, into `dev` if you have one. Run it again whenever requirements are added.
 
 ### Local, GitLab or offline
 
