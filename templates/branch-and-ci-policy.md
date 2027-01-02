@@ -80,7 +80,7 @@ feature   one issue, started from dev    <- the tests of what changes
 - The heavy tests run once for everything `dev` has collected, not once for each issue.
 - `dev` is merged to `main` often enough that a failure can still be traced to one change.
 - After an urgent fix reaches `main`, it is merged back into `dev` the same day, with a merge commit and never a squash.
-- `dev` and `main` must keep one history. Never squash `dev` into `main`: the next merge would show old changes as new.
+- `dev` and `main` must keep one history. Never squash `dev` into `main`, or `main` into `dev`: the next merge would show old changes as new. So `dev` allows merge commits as well as squash.
 
 **Branch names:** `feat/{{issue}}-short-name`, `fix/...`, `docs/...`, `chore/...`. Delete a branch once it is merged.
 
@@ -114,6 +114,8 @@ A gate says what must be true before a merge. Write down the evidence, not only 
 | **`dev` into `main`** | Everything above. The full suite passes on every supported system, on the exact commit. Tests on throwaway machines pass when installing, updating or data migration changed | Results linked or pasted: commit, system, passed, failed, skipped and why |
 | **Urgent fix into `main`** | The same as `dev` into `main`. Smaller, not looser | The same, and the merge back into `dev` |
 | **Release** | `main` at that commit passed its gate. Version, changelog and way back are ready | Tag, checksums, release notes |
+
+**Nobody else to approve?** An author cannot approve their own pull request, and an agent working under your account is you. Require pull requests with **0 approvals**, and record who reviews instead.
 
 Rules that hold at every gate:
 
@@ -348,11 +350,11 @@ Dependabot's `target-branch` setting covers version updates only. Its security u
 ## 12. Setup checklist
 
 - [ ] Profile filled in and decisions written down, with reasons for each alternate
-- [ ] `main` and `dev` exist, and the default branch is set
+- [ ] `main` and `dev` exist, and the default branch is set. After the setup commits reach `main`, create `dev` from it, or bring an existing `dev` up to it with a merge, before the branch rules go on
 - [ ] One command for each test tier works on a fresh copy of the repository
 - [ ] Agents file drafted and read by whoever will work with it
-- [ ] Gates switched on: branch rules, or hooks for a local repository
-- [ ] CI files call the scripts, have time limits and read-only access
+- [ ] Gates switched on: branch rules, or hooks for a local repository. Require a check or scan only after it has run once
+- [ ] CI files call the scripts, have time limits and read-only access, and every job has its own name, so a required check means one thing
 - [ ] Spending limit set
 - [ ] Dependency bot goes to the right branch
 - [ ] Each gate tried with a change that should be refused, and it was refused
