@@ -61,6 +61,12 @@ jobs:
           - [ ] CI runs [tests]($base/templates/testing.md) and [security checks]($base/templates/code-security.md) on every pull request. Now: $ci
           - [ ] Open questions are listed for the owner
 
+          ## Protect the branches
+          - [ ] Choose the [branch model]($base/templates/branch-and-ci-policy.md). Default: feature, then \`dev\`, then \`main\`
+          - [ ] Owner turns on rules for \`main\` and \`dev\`: pull requests only, no direct pushes
+          - [ ] Quick checks are required into \`dev\`, the full test suite into \`main\`
+          - [ ] Try a change that should be refused, and confirm it is
+
           "Found" means a file with a matching name exists, not that it is complete.
           Add a CTM, threat model or API design only if the project calls for one.
           BODY
