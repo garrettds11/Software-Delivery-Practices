@@ -2,7 +2,7 @@
 
 Templates and process notes for starting and running a software project. They are starting points: copy what applies into the new project and fill it in.
 
-Together they cover the DevOps lifecycle, including continuous integration and continuous delivery (CI/CD). Acronyms are spelled out in the [glossary](GLOSSARY.md).
+The approach is [spec-driven development](templates/spec-driven.md) (SDD): write down what the software must do, then build and test against it. Together the pages cover the DevOps lifecycle, including continuous integration and continuous delivery (CI/CD). Acronyms are spelled out in the [glossary](GLOSSARY.md).
 
 AI agents: see [AGENTS.md](AGENTS.md) for how to apply this material to your project.
 
