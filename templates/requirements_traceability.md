@@ -20,7 +20,7 @@ Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 A script builds the RTM from `req.md`: on GitHub the [RTM workflow](github/build-register.yml), elsewhere the [local registers](local/registers.md). It never changes `req.md`, so the two do not need to be kept in step.
 
 - A new requirement goes in `req.md`, or straight into the RTM with `add`.
-- After a record exists, change it in the RTM only. Differences from `req.md` are reported, not applied.
+- After a record exists, change it in the RTM only. Differences from `req.md`, deletions included, are reported, not applied.
 - A requirement that is dropped stays, with status `Dropped`. Never reuse or renumber an ID.
 - Without either script, keep `docs/rtm.yaml` by hand in the form below.
 

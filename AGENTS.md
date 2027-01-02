@@ -18,6 +18,7 @@ Asked to set a repository up, on GitHub:
    - Every work item and pull request names its requirement IDs.
    - A change in behavior updates the RTM in the same change; a new requirement gets a record there.
    - Work with no requirement is raised with the owner before it is built.
+   - A requirement edited or deleted in `docs/req.md` has its RTM record updated in the same pull request.
    - A change that makes the agents file wrong fixes it in the same pull request.
 5. Leave `docs/prd.md` and `docs/req.md` blank. Setup needs no application intake and no product description.
 6. Add no other files beyond what the workflows and the branch and CI policy call for.
@@ -54,7 +55,7 @@ Ask before adding any of these, and never overwrite an existing file.
 **On GitHub** (these need nothing from the local tools):
 
 - `templates/github/setup-project.yml`: save as `.github/workflows/setup-project.yml`. Run it once. It commits `docs/prd.md` and `docs/req.md` from the templates where they are missing, and opens a setup issue. Disable or delete it afterward.
-- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. Run it whenever `docs/req.md` gains requirements. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request, into `dev` where `dev` holds the real requirements.
+- `templates/github/build-register.yml`: save as `.github/workflows/build-register.yml`. It runs when `docs/req.md` changes on `main` or `dev`, and by hand. It proposes `docs/rtm.yaml` and `docs/rtm_register.html` as a pull request, into `dev` where `dev` holds the real requirements.
 
 Once `docs/req.md` holds real requirements and is committed, run `gh workflow run build-register.yml`, or ask the person to.
 
