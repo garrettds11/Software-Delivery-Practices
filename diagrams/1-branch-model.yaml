@@ -9,6 +9,6 @@ nodes:
 edges:
   - {from: main, to: dev, action: "dev starts from main"}
   - {from: dev, to: feature, action: "branch for one issue"}
-  - {from: feature, to: dev, action: merge, gate: "Quick checks and review"}
+  - {from: feature, to: dev, action: squash merge, gate: "Quick checks and review"}
   - {from: dev, to: main, action: merge, gate: "Full tests on every system"}
   - {from: main, to: release}
