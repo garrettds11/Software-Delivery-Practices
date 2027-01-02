@@ -180,12 +180,16 @@ def set_field(text, name, rid, field, value):
 
 STATUSES = ("Proposed", "Approved", "In progress", "Implemented", "Verified", "Dropped")
 
+def page_of(register):
+    return register.with_name("rtm_register.html")
+
+
 def show(register, rows):
     """The HTML page for people."""
     columns = [("ID", "id"), ("Requirement", "text"), ("Acceptance criterion", "text"), ("Source", "short"),
                ("Design", "short"), ("Work item", "short"), ("Code", "short"), ("Tests", "short"), ("Status", "status")]
     keys = ("id", "requirement", "acceptance", "source", "design", "work_item", "code", "tests", "status")
-    write_page(register.with_suffix(".html"), "Requirements traceability matrix", register.name,
+    write_page(page_of(register), "Requirements traceability matrix", register.name,
                "python3 scripts/build_register.py", columns, [[e.get(k) for k in keys] for e in rows])
 
 
@@ -363,7 +367,7 @@ if new:
     register.parent.mkdir(parents=True, exist_ok=True)
     register.write_text(text, encoding="utf-8")
 
-view = register.with_suffix(".html")
+view = page_of(register)
 written = register.exists()
 if written and not args.no_view:
     show(register, entries + new)

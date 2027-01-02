@@ -15,7 +15,7 @@ Spec for agents: [`traceability-map.yaml`](../diagrams/traceability-map.yaml).
 | `docs/prd.md` | Your copy of the [PRD template](Standard_PRD_Template.md). It frames the product and goes stale | People, early on |
 | `docs/req.md` | Requirements, from the [requirements template](Requirements_Template.md) | You |
 | `docs/rtm.yaml` | The RTM: the living record of every requirement | The script adds records; you fill them in |
-| `docs/rtm.html` | A page for reading the RTM | The script |
+| `docs/rtm_register.html` | A page for reading the RTM | The script |
 
 A script builds the RTM from `req.md`: on GitHub the [RTM workflow](github/build-register.yml), elsewhere the [local registers](local/registers.md). It never changes `req.md`, so the two do not need to be kept in step.
 

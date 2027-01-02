@@ -4,7 +4,7 @@ Requirements and issues registers for projects on your own computer, on GitLab o
 
 | File | What it holds | Page to read it |
 |---|---|---|
-| `docs/rtm.yaml` | The [requirements traceability matrix](../requirements_traceability.md) (RTM) | `docs/rtm.html` |
+| `docs/rtm.yaml` | The [requirements traceability matrix](../requirements_traceability.md) (RTM) | `docs/rtm_register.html` |
 | `docs/issues.yaml` | Work items. Use it only where there is no issue tracker | `docs/issues.html` |
 
 The YAML files are the records. The pages are read-only and are rebuilt by the scripts.
